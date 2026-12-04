@@ -2,6 +2,12 @@
 
 > 目标：MC 1.21.1 / NeoForge 21.1.251。已按「Vv 优先复用」处理，下表只列**仍然缺、且需要外部 jar** 的模组。
 
+## 零、当前口径（2026-12-04 确认）
+
+- **没有 1.21.1 对应版本的模组，直接空着，不找替代品、不硬塞旧版。**下文「仍缺」清单保留仅作记录，不再要求补齐。
+- **Tetra 生态以 `F:\tetra-ecosystem` 为准**：该目录里与整合包同名的 23 个组件已全部同步为修复版（`more_mod_tetra` 恢复 IronUtil/WardenKiller 等内容、`tetracompat` 恢复 MixinPlugin、`art_of_forging` 补回 35 个 zh_cn 键）。
+- `F:\tetra-ecosystem` 中整合包原本**没有**的 6 个组件（`extraholopage`、`jeitetra`、`morerequirement`、`tetra_gateways`、`universalscroll`、`vvaddon`）已移出到 `mods-disabled\tetra-extra\`，不入包。
+
 ## 一、已从 Vv 直接复用（已放入实例 mods，无需再提供）
 
 | 模组 | 命名空间 | 来源 jar |
