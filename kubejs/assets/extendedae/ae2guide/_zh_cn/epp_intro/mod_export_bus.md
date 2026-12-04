@@ -2,11 +2,11 @@
 navigation:
     parent: epp_intro/epp_intro-index.md
     title: ME模组输出总线
-    icon: expatternprovider:mod_export_bus
+    icon: extendedae:mod_export_bus
 categories:
 - extended devices
 item_ids:
-- expatternprovider:mod_export_bus
+- extendedae:mod_export_bus
 ---
 
 # ME模组输出总线

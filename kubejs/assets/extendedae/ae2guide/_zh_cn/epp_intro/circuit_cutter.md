@@ -2,17 +2,17 @@
 navigation:
     parent: epp_intro/epp_intro-index.md
     title: 电路板切片机
-    icon: expatternprovider:circuit_cutter
+    icon: extendedae:circuit_cutter
 categories:
 - extended devices
 item_ids:
-- expatternprovider:circuit_cutter
+- extendedae:circuit_cutter
 ---
 
 # 电路板切片机
 
 <Row gap="20">
-<BlockImage id="expatternprovider:circuit_cutter" scale="8"></BlockImage>
+<BlockImage id="extendedae:circuit_cutter" scale="8"></BlockImage>
 </Row>
 
 不能忍受缓慢的压印速度？现在我们有了电路板切片机！它可以直接将材料切割成电路板，所以大多数情况它比压印机快9倍。

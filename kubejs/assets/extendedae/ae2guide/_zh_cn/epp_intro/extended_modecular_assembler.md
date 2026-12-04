@@ -2,17 +2,17 @@
 navigation:
     parent: epp_intro/epp_intro-index.md
     title: 扩展分子装配室
-    icon: expatternprovider:ex_molecular_assembler
+    icon: extendedae:ex_molecular_assembler
 categories:
 - extended devices
 item_ids:
-- expatternprovider:ex_molecular_assembler
+- extendedae:ex_molecular_assembler
 ---
 
 # 扩展分子装配室
 
 <Row gap="20">
-<BlockImage id="expatternprovider:ex_molecular_assembler" scale="8"></BlockImage>
+<BlockImage id="extendedae:ex_molecular_assembler" scale="8"></BlockImage>
 </Row>
 
 扩展分子装配室是一种更高级的<ItemLink id="ae2:molecular_assembler" />。
