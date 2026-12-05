@@ -20,20 +20,20 @@ function combination(event, inputs, output, count) {
   if (inputs.length == 2)
     event.recipes.create
       .deploying(output, inputs)
-      .id(`createdelight:deploying/${output.split(':')[1]}`);
+      .id(`createdelightcore:deploying/${output.split(':')[1]}`);
   else if (inputs.length > 2) {
     let deploy_list = [];
     for (let index = 1; index < inputs.length; index++) {
       let ingr = inputs[index];
       deploy_list.push(event.recipes.create.deploying(inputs[0], [inputs[0], ingr]));
     }
-    let trans = Item.of(`createdelight:incomplete_${output.split(':')[1]}`);
+    let trans = Item.of(`createdelightcore:incomplete_${output.split(':')[1]}`);
     if (trans.isEmpty()) trans = inputs[0];
     event.recipes.create
       .sequenced_assembly(output, inputs[0], deploy_list)
       .loops(1)
       .transitionalItem(trans)
-      .id(`createdelight:sequenced_assembly/${output.split(':')[1]}`);
+      .id(`createdelightcore:sequenced_assembly/${output.split(':')[1]}`);
   }
 }
 
@@ -51,14 +51,14 @@ function baking(event, input, output, count, category, time) {
       type: 'refurbished_furniture:oven_baking',
       category: category,
       ingredient: { item: input },
-      result: { count: count, item: output },
+      result: { count: count, id: output },
       time: time,
     })
-    .id(`createdelight:baking/${output.split(':')[1]}_from_${input.split(':')[1]}`);
+    .id(`createdelightcore:baking/${output.split(':')[1]}_from_${input.split(':')[1]}`);
   event.recipes.ratatouille
     .baking(Item.of(output, count), input)
     .processingTime(time || 200)
-    .id(`createdelight:baking/${output.split(':')[1]}`);
+    .id(`createdelightcore:baking/${output.split(':')[1]}`);
 }
 
 /**
@@ -77,5 +77,5 @@ function toasting(event, input, output, category, time) {
       result: output,
       time: time,
     })
-    .id(`createdelight:toasting/${input.split(':')[1]}_2_${output.split(':')[1]}`);
+    .id(`createdelightcore:toasting/${input.split(':')[1]}_2_${output.split(':')[1]}`);
 }

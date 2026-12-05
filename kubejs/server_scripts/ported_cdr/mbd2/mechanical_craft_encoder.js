@@ -1,4 +1,4 @@
-MBDMachineEvents.onLoad('createdelight:mechanical_craft_encoder', (e) => {
+MBDMachineEvents.onLoad('createdelightcore:mechanical_craft_encoder', (e) => {
   let event = e.event;
   const { machine } = event;
   const { customData } = machine;
@@ -160,7 +160,7 @@ function handleChanged(machine, level) {
   }
 }
 
-MBDMachineEvents.onTick('createdelight:mechanical_craft_encoder', (e) => {
+MBDMachineEvents.onTick('createdelightcore:mechanical_craft_encoder', (e) => {
   let event = e.event;
   const { machine } = event;
   const { level, customData } = machine;
@@ -176,13 +176,13 @@ MBDMachineEvents.onTick('createdelight:mechanical_craft_encoder', (e) => {
   if (level.time % 30 == 0 && level.hasNeighborSignal(machine.pos)) handleChanged(machine, level);
 });
 
-MBDMachineEvents.onNeighborChanged('createdelight:mechanical_craft_encoder', (e) => {
+MBDMachineEvents.onNeighborChanged('createdelightcore:mechanical_craft_encoder', (e) => {
   let event = e.event;
   const { machine } = event;
   const { level, customData } = machine;
   if (level.hasNeighborSignal(machine.pos)) handleChanged(machine, level);
 });
-MBDMachineEvents.onUI('createdelight:mechanical_craft_encoder', (e) => {
+MBDMachineEvents.onUI('createdelightcore:mechanical_craft_encoder', (e) => {
   let event = e.event;
   const { machine, root } = event;
   /**@type {TextFieldWidget} */

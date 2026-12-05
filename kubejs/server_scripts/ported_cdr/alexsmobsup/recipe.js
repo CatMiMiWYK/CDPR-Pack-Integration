@@ -5,7 +5,7 @@ ServerEvents.recipes((e) => {
       'festival_delicacies:mugwort',
       '2x neapolitan:roasted_adzuki_beans',
     ])
-    .id('createdelight:mosquito_repellent_stew_from_artemisia_argyi');
+    .id('createdelightcore:mosquito_repellent_stew_from_artemisia_argyi');
   e.recipes.kubejs
     .shapeless('createdelightcore:fragment_of_border', [
       'alexsmobs:shattered_dimensional_carver',
@@ -20,7 +20,7 @@ ServerEvents.recipes((e) => {
       '#forge:salad_ingredients/cabbage',
       'minecraft:carrot',
     ])
-    .id('createdelight:kangaroo_burger');
+    .id('createdelightcore:kangaroo_burger');
   remove_recipes_id(e, [
     'alexsmobs:banana_crate',
     'alexsmobs:bananas',

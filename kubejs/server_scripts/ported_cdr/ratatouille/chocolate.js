@@ -78,7 +78,7 @@ ServerEvents.recipes((e) => {
       'ratatouille:cocoa_powder',
     ])
     .heated()
-    .id('createdelight:mixing/hot_cocoa');
+    .id('createdelightcore:mixing/hot_cocoa');
   e.recipes.farmersrespite
     .brewing(
       { fluid: 'minecraft:milk', count: 1000 },
@@ -87,7 +87,7 @@ ServerEvents.recipes((e) => {
       200,
       0.35
     )
-    .id('createdelight:brewing/hot_cocoa_from_milk');
+    .id('createdelightcore:brewing/hot_cocoa_from_milk');
   // 巧克力
   create
     .mixing(Fluid.of('create:chocolate', 250), [
@@ -97,7 +97,7 @@ ServerEvents.recipes((e) => {
       'minecraft:sugar',
     ])
     .heated()
-    .id('createdelight:mixing/chocolate');
+    .id('createdelightcore:mixing/chocolate');
   // 黑巧
   create
     .mixing(Fluid.of('create_confectionery:black_chocolate', 250), [
@@ -106,19 +106,19 @@ ServerEvents.recipes((e) => {
       Fluid.of('minecraft:milk', 250),
     ])
     .heated()
-    .id('createdelight:black_chocolate_recipe');
+    .id('createdelightcore:black_chocolate_recipe');
   create
     .filling('createdelightcore:black_chocolate_mold_filled', [
       Fluid.of('create_confectionery:black_chocolate', 250),
       'ratatouille:chocolate_mold',
     ])
-    .id('createdelight:filling/black_chocolate_mold_filled');
+    .id('createdelightcore:filling/black_chocolate_mold_filled');
   ratatouille
     .demolding(
       ['create_confectionery:bar_of_black_chocolate', 'ratatouille:chocolate_mold'],
       'createdelightcore:black_chocolate_mold_solid'
     )
-    .id('createdelight:bar_of_black_chocolate_recipe');
+    .id('createdelightcore:bar_of_black_chocolate_recipe');
   // 白巧
   create
     .mixing(Fluid.of('create_confectionery:white_chocolate', 250), [
@@ -127,19 +127,19 @@ ServerEvents.recipes((e) => {
       'minecraft:sugar',
     ])
     .heated()
-    .id('createdelight:white_chocolate_recipe');
+    .id('createdelightcore:white_chocolate_recipe');
   create
     .filling('createdelightcore:white_chocolate_mold_filled', [
       Fluid.of('create_confectionery:white_chocolate', 250),
       'ratatouille:chocolate_mold',
     ])
-    .id('createdelight:filling/white_chocolate_mold_filled');
+    .id('createdelightcore:filling/white_chocolate_mold_filled');
   ratatouille
     .demolding(
       ['create_confectionery:bar_of_white_chocolate', 'ratatouille:chocolate_mold'],
       'createdelightcore:white_chocolate_mold_solid'
     )
-    .id('createdelight:bar_of_white_chocolate_recipe');
+    .id('createdelightcore:bar_of_white_chocolate_recipe');
   // 红宝石巧克力
   create
     .mixing(Fluid.of('create_confectionery:ruby_chocolate', 250), [
@@ -149,19 +149,19 @@ ServerEvents.recipes((e) => {
       'minecraft:sugar',
     ])
     .heated()
-    .id('createdelight:ruby_chocolate_recipe');
+    .id('createdelightcore:ruby_chocolate_recipe');
   create
     .filling('createdelightcore:ruby_chocolate_mold_filled', [
       Fluid.of('create_confectionery:ruby_chocolate', 250),
       'ratatouille:chocolate_mold',
     ])
-    .id('createdelight:filling/ruby_chocolate_mold_filled');
+    .id('createdelightcore:filling/ruby_chocolate_mold_filled');
   ratatouille
     .demolding(
       ['create_confectionery:bar_of_ruby_chocolate', 'ratatouille:chocolate_mold'],
       'createdelightcore:ruby_chocolate_mold_solid'
     )
-    .id('createdelight:bar_of_ruby_chocolate_recipe');
+    .id('createdelightcore:bar_of_ruby_chocolate_recipe');
   // 热巧克力
   create
     .mixing(Fluid.of('create_confectionery:hot_chocolate', 250), [
@@ -170,7 +170,7 @@ ServerEvents.recipes((e) => {
       'create:bar_of_chocolate',
     ])
     .heated()
-    .id('createdelight:hot_chocolate_recipe');
+    .id('createdelightcore:hot_chocolate_recipe');
   freezing(e, 'ratatouille:chocolate_mold_filled', 'ratatouille:chocolate_mold_solid', 60);
   freezing(
     e,

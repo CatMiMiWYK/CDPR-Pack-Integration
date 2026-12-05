@@ -1,4 +1,4 @@
-MoreJSEvents.villagerTrades((e) => {
+MoreJS.villagerTrades((e) => {
   e.removeModdedTrades('iceandfire:scribe', 2);
   TradeUtil.replaceVillageTradeIndex(
     e,

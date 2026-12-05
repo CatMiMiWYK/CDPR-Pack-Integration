@@ -6,17 +6,17 @@ ServerEvents.recipes((e) => {
   remove_recipes_id(e, ['create_enchantment_industry:compacting/experience_cake_base']);
 
   create
-    .mixing(Fluid.of('createdelight:experience_cake_batter', 1000), [
-      Fluid.of('createdelight:cake_batter', 1000),
+    .mixing(Fluid.of('createdelightcore:experience_cake_batter', 1000), [
+      Fluid.of('createdelightcore:cake_batter', 1000),
       '2x minecraft:lapis_lazuli',
     ])
-    .id('createdelight:mixing/experience_cake_batter');
+    .id('createdelightcore:mixing/experience_cake_batter');
 
   create
     .compacting('4x create_enchantment_industry:experience_cake_base', [
-      Fluid.of('createdelight:experience_cake_batter', 1000),
+      Fluid.of('createdelightcore:experience_cake_batter', 1000),
     ])
-    .id('createdelight:compacting/experience_cake_base');
+    .id('createdelightcore:compacting/experience_cake_base');
 
   //同名覆盖原配方，以便与本包其他蛋糕胚注液配方保持一致
   create
@@ -33,5 +33,5 @@ ServerEvents.recipes((e) => {
       C: 'minecraft:dried_kelp',
       D: 'create:iron_sheet',
     })
-    .id('createdelight:crafting/printer');
+    .id('createdelightcore:crafting/printer');
 });

@@ -1,6 +1,6 @@
 const ORDER_MARKET_SYNC_PACKET = 'createdelight_order_market_saturation';
 
-global.syncOrderMarketSaturation = function (player) {
+function syncOrderMarketSaturation(player) {
   if (player == null) return;
 
   global.Order.ensureDataLoaded();
@@ -10,26 +10,27 @@ global.syncOrderMarketSaturation = function (player) {
     data: raw == null ? '' : raw,
     day: global.Order.marketSaturation.getDay(player),
   });
-};
+}
 
 PlayerEvents.loggedIn((e) => {
   global.Order.reputation.ensureCertificate(e.player);
-  global.syncOrderMarketSaturation(e.player);
+  syncOrderMarketSaturation(e.player);
 });
 
 PlayerEvents.tick((e) => {
   if (e.level.time % 200 != 0) return;
-  global.syncOrderMarketSaturation(e.player);
+  syncOrderMarketSaturation(e.player);
 });
 
-ItemEvents.rightClicked('createdelight:unopened_order', (e) => {
+ItemEvents.rightClicked('createdelightcore:unopened_order', (e) => {
   let draftStack = e.player.getItemInHand(e.hand);
   let otherStack = `${e.hand}` == 'MAIN_HAND' ? e.player.offHandItem : e.player.mainHandItem;
 
   // 配对操作只由主手事件处理，避免副手事件再次添加同一份材料。
   if (
     `${e.hand}` != 'MAIN_HAND' &&
-    (otherStack.is('createdelight:order_seal') || otherStack.is('createdelight:order_clause'))
+    (otherStack.is('createdelightcore:order_seal') ||
+      otherStack.is('createdelightcore:order_clause'))
   )
     return;
 
@@ -43,7 +44,7 @@ ItemEvents.rightClicked('createdelight:unopened_order', (e) => {
     return;
   }
 
-  if (otherStack.is('createdelight:order_seal')) {
+  if (otherStack.is('createdelightcore:order_seal')) {
     if (!global.Order.applyDraftSeal(draftStack, otherStack)) {
       e.player.tell(Text.translate('message.createdelight.order_draft_material_failed'));
       e.cancel();
@@ -55,7 +56,7 @@ ItemEvents.rightClicked('createdelight:unopened_order', (e) => {
     return;
   }
 
-  if (otherStack.is('createdelight:order_clause')) {
+  if (otherStack.is('createdelightcore:order_clause')) {
     if (!global.Order.applyDraftClause(draftStack, otherStack)) {
       e.player.tell(Text.translate('message.createdelight.order_draft_clause_failed'));
       e.cancel();
@@ -71,11 +72,11 @@ ItemEvents.rightClicked('createdelight:unopened_order', (e) => {
   e.cancel();
 });
 
-ItemEvents.rightClicked('createdelight:order_seal', (e) => {
+ItemEvents.rightClicked('createdelightcore:order_seal', (e) => {
   let sealStack = e.player.getItemInHand(e.hand);
   let draftStack = `${e.hand}` == 'MAIN_HAND' ? e.player.offHandItem : e.player.mainHandItem;
 
-  if (!draftStack.is('createdelight:unopened_order')) return;
+  if (!draftStack.is('createdelightcore:unopened_order')) return;
   if (`${e.hand}` != 'MAIN_HAND') return;
 
   if (!global.Order.applyDraftSeal(draftStack, sealStack)) {
@@ -89,11 +90,11 @@ ItemEvents.rightClicked('createdelight:order_seal', (e) => {
   e.cancel();
 });
 
-ItemEvents.rightClicked('createdelight:order_clause', (e) => {
+ItemEvents.rightClicked('createdelightcore:order_clause', (e) => {
   let clauseStack = e.player.getItemInHand(e.hand);
   let draftStack = `${e.hand}` == 'MAIN_HAND' ? e.player.offHandItem : e.player.mainHandItem;
 
-  if (!draftStack.is('createdelight:unopened_order')) return;
+  if (!draftStack.is('createdelightcore:unopened_order')) return;
   if (`${e.hand}` != 'MAIN_HAND') return;
   if (!global.Order.applyDraftClause(draftStack, clauseStack)) {
     e.player.tell(Text.translate('message.createdelight.order_draft_clause_failed'));
@@ -106,7 +107,7 @@ ItemEvents.rightClicked('createdelight:order_clause', (e) => {
   e.cancel();
 });
 
-ItemEvents.rightClicked('createdelight:order_reputation_certificate', (e) => {
+ItemEvents.rightClicked('createdelightcore:order_reputation_certificate', (e) => {
   let certificate = e.player.getItemInHand(e.hand);
   if (!global.Order.reputation.isOwnedCertificate(e.player, certificate)) {
     let hasOwner = certificate.nbt != null && certificate.nbt.OrderCertificateOwner != null;

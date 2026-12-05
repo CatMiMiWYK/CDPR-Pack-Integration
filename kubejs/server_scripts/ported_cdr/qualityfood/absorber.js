@@ -1,4 +1,4 @@
-ItemEvents.rightClicked('createdelight:quality_absorber', (e) => {
+ItemEvents.rightClicked('createdelightcore:quality_absorber', (e) => {
   const { player } = e;
   if (player == null || !player.isPlayer()) return;
 
@@ -15,7 +15,7 @@ ItemEvents.rightClicked('createdelight:quality_absorber', (e) => {
 
   if (amount == 0) return;
 
-  player.give(Item.of('createdelight:life_matter', amount));
+  player.give(Item.of('createdelightcore:life_matter', amount));
   player.tell(Component.of(`将物品栏中的指定品质原材料提取为 ${amount} 个生命质。`));
 });
 

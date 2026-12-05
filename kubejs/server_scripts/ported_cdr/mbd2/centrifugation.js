@@ -1,4 +1,4 @@
-MBDMachineEvents.onAfterRecipeModify('createdelight:big_centrifuge', (e) => {
+MBDMachineEvents.onAfterRecipeModify('createdelightcore:big_centrifuge', (e) => {
   /**
    * @type {Internal.MBDMultiblockMachine}
    */
@@ -9,7 +9,7 @@ MBDMachineEvents.onAfterRecipeModify('createdelight:big_centrifuge', (e) => {
      * @type {Internal.MBDPartMachine}
      */
     let partMachine = part;
-    if (partMachine.definition.id() == 'createdelight:create_in') {
+    if (partMachine.definition.id() == 'createdelightcore:create_in') {
       /**
        * @type {Internal.KineticBlockEntity}
        */

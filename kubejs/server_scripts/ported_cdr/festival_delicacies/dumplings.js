@@ -199,7 +199,7 @@ ServerEvents.recipes((e) => {
   );
   dumpling(
     e,
-    ['createdelight:raw_calamari', 'minecraft:brown_mushroom'],
+    ['createdelightcore:raw_calamari', 'minecraft:brown_mushroom'],
     '2x dumplings_delight:calamari_boiled_dumpling'
   );
   dumpling(

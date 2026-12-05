@@ -102,7 +102,7 @@ let order_clause_trade_unlocks = [
 ];
 
 function cdOrderClauseTradeStack(clause) {
-  return Item.of('createdelight:order_clause', 1, { OrderClause: clause });
+  return Item.of('createdelightcore:order_clause', 1, { OrderClause: clause });
 }
 
 function cdUnlockOrderClauseTrades(player, minimumExclusiveLevel, currentLevel, notify) {

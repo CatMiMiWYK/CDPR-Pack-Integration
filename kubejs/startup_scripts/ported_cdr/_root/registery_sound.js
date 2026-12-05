@@ -1,3 +1,3 @@
 StartupEvents.registry('minecraft:sound_event', (e) => {
-  e.create('createdelight:machine.fission_reactor');
+  global.cdSafeCreate(e, 'createdelightcore:machine.fission_reactor');
 });

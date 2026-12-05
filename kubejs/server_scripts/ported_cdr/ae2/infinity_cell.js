@@ -1,7 +1,7 @@
 /** @format */
 
 // 无限盘
-const transitionalItem = 'createdelight:incomplete_infinity_cell';
+const transitionalItem = 'createdelightcore:incomplete_infinity_cell';
 const Inf_Fluid = [
   'minecraft:water',
   'minecraft:lava',
@@ -9,9 +9,9 @@ const Inf_Fluid = [
   'alexscaves:purple_soda',
   'vintageimprovements:sulfuric_acid',
   'ratatouille:cocoa_liquor',
-  'createdelight:egg_yolk',
+  'createdelightcore:egg_yolk',
   'create:honey',
-  'createdelight:vinegar',
+  'createdelightcore:vinegar',
   'createmetallurgy:molten_iron',
   'createmetallurgy:molten_gold',
   'createmetallurgy:molten_copper',
@@ -49,6 +49,6 @@ ServerEvents.recipes((event) => {
       )
       .loops(4096)
       .transitionalItem(transitionalItem)
-      .id(`createdelight:infinity_cell_${f.replace(/[^a-zA-Z0-9_]/g, '_')}`);
+      .id(`createdelightcore:infinity_cell_${f.replace(/[^a-zA-Z0-9_]/g, '_')}`);
   });
 });

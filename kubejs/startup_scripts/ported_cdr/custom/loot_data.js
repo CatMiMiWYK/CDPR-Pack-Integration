@@ -1,5 +1,5 @@
 let difficultyLoots = {
-  'createdelight:dread_heart': [
+  'createdelightcore:dread_heart': [
     {
       entity: 'iceandfire:dread_lich',
       tier: 3,

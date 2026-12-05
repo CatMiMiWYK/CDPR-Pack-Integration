@@ -18,7 +18,7 @@ ServerEvents.recipes((e) => {
       'kinetic_pixel:graycotton',
       Item.of('kinetic_pixel:graycotton').withChance(0.25),
     ])
-    .id('createdelight:cutting/graycotton_fd');
+    .id('createdelightcore:cutting/graycotton_fd');
   kubejs
     .shapeless('miners_delight:vegan_hamburger', [
       'some_assembly_required:burger_bun',
@@ -27,5 +27,5 @@ ServerEvents.recipes((e) => {
       '#forge:vegetables/tomato',
       '#forge:vegetables/onion',
     ])
-    .id('createdelight:vegan_hamburger');
+    .id('createdelightcore:vegan_hamburger');
 });

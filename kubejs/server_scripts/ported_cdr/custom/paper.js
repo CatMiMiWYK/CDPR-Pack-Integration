@@ -10,53 +10,53 @@ ServerEvents.recipes((e) => {
   e.replaceInput({ id: 'minecraft:paper' }, 'minecraft:sugar_cane', 'minecraft:bamboo');
   //待发酵的纸浆
   e.recipes.create
-    .mixing(Fluid.of('createdelight:unfermented_paper_pulp', 1000), [
+    .mixing(Fluid.of('createdelightcore:unfermented_paper_pulp', 1000), [
       'minecraft:bamboo',
       Fluid.of('minecraft:water', 1000),
     ])
     .heated()
-    .id('createdelight:mixing/unfermented_paper_pulp');
+    .id('createdelightcore:mixing/unfermented_paper_pulp');
   e.recipes.create
-    .mixing(Fluid.of('createdelight:unfermented_paper_pulp', 500), [
+    .mixing(Fluid.of('createdelightcore:unfermented_paper_pulp', 500), [
       '#forge:papers_raw_material',
       Fluid.of('minecraft:water', 500),
     ])
-    .id('createdelight:mixing/unfermented_paper_pulp/papers_raw_material');
+    .id('createdelightcore:mixing/unfermented_paper_pulp/papers_raw_material');
   //纸浆
   fermenting(
     e,
-    Fluid.of('createdelight:paper_pulp', 1000),
-    Fluid.of('createdelight:unfermented_paper_pulp', 1000),
+    Fluid.of('createdelightcore:paper_pulp', 1000),
+    Fluid.of('createdelightcore:unfermented_paper_pulp', 1000),
     200
   );
   // e.custom({
   //     "type": "createdieselgenerators:basin_fermenting",
   //     "ingredients": [
   //       {
-  //         "fluid": "createdelight:unfermented_paper_pulp",
+  //         "fluid": "createdelightcore:unfermented_paper_pulp",
   //         "amount": 1000
   //       }
   //     ],
   //     "processingTime": 200,
   //     "results": [
   //       {
-  //         "fluid": "createdelight:paper_pulp",
+  //         "fluid": "createdelightcore:paper_pulp",
   //         "amount": 1000
   //       }
   //     ]
   //   })
-  //     .id("createdelight:turning/paper_pulp")
+  //     .id("createdelightcore:turning/paper_pulp")
   //未完成的纸
   e.recipes.vintageimprovements
     .vacuumizing(
-      ['createdelight:incomplete_paper', Fluid.of('minecraft:water', 50)],
-      Fluid.of('createdelight:paper_pulp', 50)
+      ['createdelightcore:incomplete_paper', Fluid.of('minecraft:water', 50)],
+      Fluid.of('createdelightcore:paper_pulp', 50)
     )
     .secondaryFluidOutput(0)
     .heated()
-    .id('createdelight:vacuumizing/incomplete_paper');
+    .id('createdelightcore:vacuumizing/incomplete_paper');
   //纸
   e.recipes.create
-    .pressing('minecraft:paper', 'createdelight:incomplete_paper')
-    .id('createdelight:pressing/paper');
+    .pressing('minecraft:paper', 'createdelightcore:incomplete_paper')
+    .id('createdelightcore:pressing/paper');
 });

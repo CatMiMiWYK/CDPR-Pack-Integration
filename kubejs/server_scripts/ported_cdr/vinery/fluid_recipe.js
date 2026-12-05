@@ -11,7 +11,7 @@ function id_path(id) {
 function vinery_juice_fluid_id(juiceType) {
   const [grape, variant] = String(juiceType).split('_');
 
-  if (grape == 'apple') return 'createdelight:apple_juice';
+  if (grape == 'apple') return 'createdelightcore:apple_juice';
   if (variant == 'general') return `createdelightcore:${grape}_grapejuice`;
   if (variant == 'warped' || variant == 'crimson') return `createdelightcore:${variant}_grapejuice`;
   if (variant) return `createdelightcore:${variant}_${grape}_grapejuice`;
@@ -23,7 +23,7 @@ function vinery_fluid_ingredient(item) {
   if (item.is('minecraft:honey_bottle')) return Fluid.of('create:honey', 250);
   if (item.is('minecraft:lava_bucket')) return Fluid.lava(1000);
 
-  const fluid = Fluid.of(`createdelight:${id_path(item.id)}`, 250);
+  const fluid = Fluid.of(`createdelightcore:${id_path(item.id)}`, 250);
   return fluid.empty ? Ingredient.of(item) : fluid;
 }
 
@@ -35,15 +35,15 @@ ServerEvents.recipes((e) => {
     const recipe = r.getOriginalRecipe();
     const res = recipe.getResultItem(null);
     const resPath = id_path(res.id);
-    const resFluidId = `createdelight:${resPath}`;
+    const resFluidId = `createdelightcore:${resPath}`;
     const resFluid = Fluid.of(resFluidId, 1000);
     const resFluid_250 = Fluid.of(resFluidId, 250);
     e.recipes.create
       .filling(res, ['vinery:wine_bottle', resFluid_250])
-      .id(`createdelight:filling/${resPath}`);
+      .id(`createdelightcore:filling/${resPath}`);
     e.recipes.create
       .emptying(['vinery:wine_bottle', resFluid_250], res)
-      .id(`createdelight:emptying/${resPath}`);
+      .id(`createdelightcore:emptying/${resPath}`);
     pouring(e, res, resFluid.id, 'vinery:wine_bottle');
 
     const fluidId = vinery_juice_fluid_id(recipe.getJuiceType());
@@ -63,7 +63,7 @@ ServerEvents.recipes((e) => {
       });
     });
     brewinandchewin_fermenting(e, resFluid, originIngrs, Fluid.of(fluidId, 1000)).id(
-      `createdelight:fermenting/${resPath}`
+      `createdelightcore:fermenting/${resPath}`
     );
     r.remove();
     if (VINERY_SKIP_BASIN_FERMENTING.some((id) => res.is(id))) return;
@@ -73,21 +73,21 @@ ServerEvents.recipes((e) => {
   });
   e.recipes.create
     .pressing('2x vinery:apple_mash', 'minecraft:apple')
-    .id('createdelight:pressing/apple_mash');
+    .id('createdelightcore:pressing/apple_mash');
   e.recipes.create
-    .compacting(Fluid.of('createdelight:apple_juice', 250), 'vinery:apple_mash')
-    .id('createdelight:compacting/apple_juice');
+    .compacting(Fluid.of('createdelightcore:apple_juice', 250), 'vinery:apple_mash')
+    .id('createdelightcore:compacting/apple_juice');
   e.recipes.create
     .filling('vinery:apple_juice', [
       'vinery:wine_bottle',
-      Fluid.of('createdelight:apple_juice', 250),
+      Fluid.of('createdelightcore:apple_juice', 250),
     ])
-    .id('createdelight:filling/apple_juice');
+    .id('createdelightcore:filling/apple_juice');
   e.recipes.create
     .emptying(
-      ['vinery:wine_bottle', Fluid.of('createdelight:apple_juice', 250)],
+      ['vinery:wine_bottle', Fluid.of('createdelightcore:apple_juice', 250)],
       'vinery:apple_juice'
     )
-    .id('createdelight:emptying/apple_juice');
-  pouring(e, 'vinery:apple_juice', 'createdelight:apple_juice', 'vinery:wine_bottle', 250);
+    .id('createdelightcore:emptying/apple_juice');
+  pouring(e, 'vinery:apple_juice', 'createdelightcore:apple_juice', 'vinery:wine_bottle', 250);
 });

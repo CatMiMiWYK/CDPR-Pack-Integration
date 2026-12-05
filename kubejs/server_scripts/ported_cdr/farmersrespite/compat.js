@@ -15,7 +15,7 @@ ServerEvents.recipes((e) => {
       'fruitsdelight:peach',
     ])
     .heated()
-    .id('createdelight:mixing/flowing_peach_tea');
+    .id('createdelightcore:mixing/flowing_peach_tea');
   brewingAndPouring(
     e,
     'farmersrespite:yellow_tea',
@@ -29,7 +29,7 @@ ServerEvents.recipes((e) => {
       'fruitsdelight:mango',
     ])
     .heated()
-    .id('createdelight:mixing/flowing_mango_tea');
+    .id('createdelightcore:mixing/flowing_mango_tea');
   brewingAndPouring(
     e,
     'farmersrespite:black_tea',
@@ -43,7 +43,7 @@ ServerEvents.recipes((e) => {
       'fruitsdelight:mangosteen',
     ])
     .heated()
-    .id('createdelight:mixing/flowing_mangosteen_tea');
+    .id('createdelightcore:mixing/flowing_mangosteen_tea');
   brewingAndPouring(
     e,
     'farmersrespite:green_tea',
@@ -58,7 +58,7 @@ ServerEvents.recipes((e) => {
       '#forge:fruits/lychee',
     ])
     .heated()
-    .id('createdelight:mixing/flowing_lychee_cherry_tea');
+    .id('createdelightcore:mixing/flowing_lychee_cherry_tea');
   brewingAndPouring(
     e,
     'farmersrespite:green_tea',
@@ -72,7 +72,7 @@ ServerEvents.recipes((e) => {
       'fruitsdelight:hawberry',
     ])
     .heated()
-    .id('createdelight:mixing/flowing_hawberry_tea');
+    .id('createdelightcore:mixing/flowing_hawberry_tea');
   brewingAndPouring(
     e,
     'farmersrespite:yellow_tea',
@@ -86,7 +86,7 @@ ServerEvents.recipes((e) => {
       'ends_delight:dried_chorus_flower',
     ])
     .heated()
-    .id('createdelight:mixing/chorus_flower_tea');
+    .id('createdelightcore:mixing/chorus_flower_tea');
   brewingAndPouring(
     e,
     'minecraft:water',
@@ -99,25 +99,25 @@ ServerEvents.recipes((e) => {
       'minecraft:glass_bottle',
       Fluid.of('create_central_kitchen:chorus_flower_tea', 250),
     ])
-    .id('createdelight:filling/chorus_flower_tea');
+    .id('createdelightcore:filling/chorus_flower_tea');
   e.recipes.create
     .haunting('farmersrespite:yellow_tea_leaves', 'farmersrespite:green_tea_leaves')
-    .id('createdelight:haunting/yellow_tea_leaves');
+    .id('createdelightcore:haunting/yellow_tea_leaves');
   e.recipes.create
     .haunting('farmersrespite:black_tea_leaves', 'farmersrespite:yellow_tea_leaves')
-    .id('createdelight:haunting/black_tea_leaves');
+    .id('createdelightcore:haunting/black_tea_leaves');
   e.recipes.farmersdelight
     .cooking(
       [
         '#forge:cooked_fishes/cod',
         'farmersrespite:black_tea_leaves',
         '#festival_delicacies:cabbage',
-        'createdelight:empty_riceball',
+        'createdelightcore:empty_riceball',
       ],
       'farmersrespite:black_cod',
       0.5,
       200,
       'minecraft:bowl'
     )
-    .id('createdelight:black_cod');
+    .id('createdelightcore:black_cod');
 });

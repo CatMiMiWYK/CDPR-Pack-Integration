@@ -76,19 +76,18 @@ ItemEvents.modifyTooltips((e) => {
     'bakeries:mould_pound_cake',
   ]);
   clearAddShiftCtrlTooltip(e, ['brewinandchewin:keg']);
-  addAir(e, [
-    'create:netherite_backtank',
-    'create:copper_backtank',
-    'create_jetpack:jetpack',
-    'create_jetpack:netherite_jetpack',
-  ]);
 });
 
-ItemEvents.modifyTooltips((e) => {
-  e.addAdvancedToAll((item, advanced, text) => {
-    if (!item.hasTag('createdelightcore:life_matter_sources')) return;
-    text.add(Text.translatable('tooltip.createdelight.life_matter_source'));
-  });
+ItemEvents.dynamicTooltips('createdelightcore:life_matter_source', (e) => {
+  const item = e.item;
+  if (item == null) return;
+  let ok = false;
+  try {
+    ok = item.hasTag('createdelightcore:life_matter_sources');
+  } catch (err) {
+    ok = false;
+  }
+  if (ok) e.add(Text.translatable('tooltip.createdelight.life_matter_source'));
 });
 
 ItemEvents.modifyTooltips((e) => {
@@ -149,8 +148,8 @@ ItemEvents.modifyTooltips((e) => {
   e.add('alexscavesup:block_of_azure_neodymium', '§b 16');
   e.add('alexscavesup:block_of_scarlet_neodymium', '§b 16');
   // ATM卡
-  e.addAdvanced('lightmanscurrency:atm_card', (item, advanced, text) => {
-    text.remove(1);
+  e.modify('lightmanscurrency:atm_card', (tooltip) => {
+    tooltip.removeLine(1);
   });
   // e.addAdvancedToAll((item, advanced, text) => {
   //     if (item.item instanceof $ModularItem && TetraUtil.itemHasEffect(item, "createdelightcore:charge")){
@@ -175,84 +174,92 @@ ItemEvents.modifyTooltips((e) => {
 function getDifficultyTierName(tierIndex) {
   return Text.translatable(`difficulty.createdelight.tier.${tierIndex}`);
 }
-ItemEvents.modifyTooltips((e) => {
-  e.addAdvancedToAll((itemStack, advanced, text) => {
-    if (!global.isAcceptableToSellBin(itemStack)) {
-      return;
-    }
+ItemEvents.dynamicTooltips('createdelightcore:sell_bin_price', (e) => {
+  const item = e.item;
+  if (item == null) return;
+  if (!global.isAcceptableToSellBin(item)) return;
 
-    let value = global.MoneyUtil.calculateFoodValue(itemStack);
-    if (value > 0) {
-      if (!e.shift) {
-        if (value < 1) {
-          text.add(
-            Component.translate(
-              'tooltip.createdelight.single_price',
-              (Math.round(value * 10) / 10).toString()
-            ).append(global.MoneyUtil.convertBaseValueToString(-1))
-          );
-        } else {
-          text.add(
-            Component.translate(
-              'tooltip.createdelight.single_price',
-              global.MoneyUtil.convertBaseValueToString(value)
-            )
-          );
-        }
-      } else {
-        if (value * itemStack.count < 1) {
-          text.add(
-            Component.translate(
-              'tooltip.createdelight.total_price',
-              (Math.round(value * itemStack.count * 10) / 10).toString()
-            ).append(global.MoneyUtil.convertBaseValueToString(-1))
-          );
-        } else {
-          text.add(
-            Component.translate(
-              'tooltip.createdelight.total_price',
-              global.MoneyUtil.convertBaseValueToString(value * itemStack.count)
-            )
-          );
-        }
-      }
-    }
-  });
-  e.addAdvanced('createdelightcore:sell_bin', (item, advanced, text) => {
-    if (!e.ctrl) {
-      text.add(1, Text.translatable('tooltip.createdelight.hold_ctrl_to_see_more_info'));
+  let value = global.MoneyUtil.calculateFoodValue(item);
+  if (!(value > 0)) return;
+  if (!e.shift) {
+    if (value < 1) {
+      e.add(
+        Component.translate(
+          'tooltip.createdelight.single_price',
+          (Math.round(value * 10) / 10).toString()
+        ).append(global.MoneyUtil.convertBaseValueToString(-1))
+      );
     } else {
-      text.add(1, Text.translatable('tooltip.createdelight.hold_ctrl'));
-      text.add(
-        2,
-        Text.translatable(
-          `tooltip.createdelight.ctrl_${item.getId().split(':')[1]}`,
-          global.MoneyUtil.convertBaseValueToString(1)
+      e.add(
+        Component.translate(
+          'tooltip.createdelight.single_price',
+          global.MoneyUtil.convertBaseValueToString(value)
         )
       );
     }
-  });
-  e.addAdvancedToAll((item, advanced, text) => {
-    if (
+  } else {
+    if (value * item.count < 1) {
+      e.add(
+        Component.translate(
+          'tooltip.createdelight.total_price',
+          (Math.round(value * item.count * 10) / 10).toString()
+        ).append(global.MoneyUtil.convertBaseValueToString(-1))
+      );
+    } else {
+      e.add(
+        Component.translate(
+          'tooltip.createdelight.total_price',
+          global.MoneyUtil.convertBaseValueToString(value * item.count)
+        )
+      );
+    }
+  }
+});
+
+// 序列装配物品的提示需要读物品数据组件，同样走 dynamicTooltips
+ItemEvents.dynamicTooltips('createdelightcore:sequenced_assembly', (e) => {
+  const item = e.item;
+  if (item == null) return;
+  let hit = false;
+  try {
+    hit =
       item.hasNBT() &&
       item.nbt.contains('SequencedAssembly') &&
-      !(item.item instanceof global.CDClientJavaClasses.$SequencedAssemblyItem)
-    ) {
-      text.add(Text.translatable('tooltip.createdelight.sequenced_assembly_explanation'));
+      !(item.item instanceof global.CDClientJavaClasses.$SequencedAssemblyItem);
+  } catch (err) {
+    hit = false;
+  }
+  if (hit) e.add(Text.translatable('tooltip.createdelight.sequenced_assembly_explanation'));
+});
+
+ItemEvents.modifyTooltips((e) => {
+  e.modify('createdelightcore:sell_bin', (tooltip) => {
+    if (!cdCtrl()) {
+      tooltip.insert(1, [Text.translatable('tooltip.createdelight.hold_ctrl_to_see_more_info')]);
+    } else {
+      tooltip.insert(1, [Text.translatable('tooltip.createdelight.hold_ctrl')]);
+      tooltip.insert(2, [
+        Text.translatable(
+          'tooltip.createdelight.ctrl_sell_bin',
+          global.MoneyUtil.convertBaseValueToString(1)
+        ),
+      ]);
     }
   });
+
   for (const key in global.difficultyLoots) {
     let element = global.difficultyLoots[key];
     element.forEach((val) => {
       let entitys = val.entity.split(':');
-      e.addAdvanced(key, (item, advanced, text) => {
-        text.add(
+      if (!cdItemExists(key)) return;
+      e.modify(key, (tooltip) => {
+        tooltip.add([
           Text.translatable(
             'tooltip.createdelight.difficulty_loot',
             Text.translatable(`entity.${entitys[0]}.${entitys[1]}`),
             getDifficultyTierName(val.tier)
-          )
-        );
+          ),
+        ]);
       });
     });
   }

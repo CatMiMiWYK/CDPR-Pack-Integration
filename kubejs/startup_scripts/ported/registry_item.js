@@ -2,7 +2,7 @@
 // 由 CDR 启动脚本移植：registry_item.js（缺失的物品才注册，已存在则跳过）
 StartupEvents.registry('item', (e) => {
   const register = (id, fn) => {
-    if (global.itemExists(id)) return;
+    if (global.cdRegistryAnyExists(id) || global.itemExists(id)) return;
     try {
       fn();
     } catch (err) {

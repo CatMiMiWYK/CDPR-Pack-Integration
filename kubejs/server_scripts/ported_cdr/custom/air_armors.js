@@ -5,7 +5,7 @@ ServerEvents.recipes((event) => {
   ['helmet', 'chestplate', 'leggings', 'boots'].forEach((a) => {
     vintageimprovements
       .pressurizing(
-        [Item.of(`createdelight:air_${a}`, 1, { Damage: 0, Unbreakable: 1 })],
+        [Item.of(`createdelightcore:air_${a}`, 1, { Damage: 0, Unbreakable: 1 })],
         [
           `minecraft:leather_${a}`,
           'ae2:quantum_entangled_singularity',
@@ -13,6 +13,6 @@ ServerEvents.recipes((event) => {
         ]
       )
       .superheated()
-      .id(`createdelight:air_${a}`);
+      .id(`createdelightcore:air_${a}`);
   });
 });

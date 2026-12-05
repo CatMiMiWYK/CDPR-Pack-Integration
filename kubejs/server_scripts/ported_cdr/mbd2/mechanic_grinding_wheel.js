@@ -1,4 +1,4 @@
-MBDMachineEvents.onTick('createdelight:mechanic_grinding_wheel', (e) => {
+MBDMachineEvents.onTick('createdelightcore:mechanic_grinding_wheel', (e) => {
   let event = e.event;
   const { machine } = event;
   const { level, holder } = machine;
@@ -26,25 +26,4 @@ MBDMachineEvents.onTick('createdelight:mechanic_grinding_wheel', (e) => {
   }
 });
 //打磨武器
-MBDMachineEvents.onRightClick('createdelight:mechanic_grinding_wheel', (e) => {
-  let event = e.event;
-  const { heldItem, player, hand, machine } = event;
-  const { holder, level } = machine;
-  if (heldItem.damageableItem) {
-    let damage = Math.floor(Math.sqrt(Math.abs(holder.speed)) / 4 + 0.5);
-    player.playSound('minecraft:block.grindstone.use');
-    player.swing();
-    let itemClass = TetraUtil.getItem(heldItem);
-    if (itemClass != null) {
-      if (!itemClass.isBroken(heldItem)) {
-        let multipler =
-          Math.max(
-            0,
-            itemClass.getHoningProgress(heldItem) / itemClass.getHoningLimit(heldItem) - 0.2
-          ) / 0.8;
-        itemClass.tickHoningProgression(player, heldItem, Math.ceil(damage * multipler));
-      }
-    }
-    heldItem.hurtAndBreak(damage, player, (player) => player.broadcastBreakEvent(hand));
-  }
-});
+// [CDPort 1.21] MBDMachineEvents.onRightClick 在本版本不存在，KubeJS 会记 Unknown event 错误，此段已停用

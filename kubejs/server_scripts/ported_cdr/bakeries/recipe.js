@@ -98,128 +98,133 @@ ServerEvents.recipes((e) => {
   e.replaceInput({ id: 'bakeries:menu_blcok' }, 'minecraft:gray_wool', 'minecraft:item_frame');
 
   e.replaceInput({}, 'bakeries:bottle_cream', 'bakeries:foamed_cream');
-  e.replaceInput({}, 'bakeries:cake_paste_bucket', 'createdelight:cake_batter_bucket');
+  e.replaceInput({}, 'bakeries:cake_paste_bucket', 'createdelightcore:cake_batter_bucket');
   e.replaceInput(
     { id: 'bakeries:compat/raw_yuntui_mooncake' },
     'bakeries:crispy_dough',
-    'createdelight:oil_dough'
+    'createdelightcore:oil_dough'
   );
   create
     .mixing('4x bakeries:honey_butter', [
       FluidIngredients('neoforge:honey', 250),
-      '2x createdelight:butter',
+      '2x createdelightcore:butter',
     ])
-    .id('createdelight:mixing/honey_butter');
+    .id('createdelightcore:mixing/honey_butter');
   // 模具
   vintageimprovements
     .curving('bakeries:mould', 'createdeco:industrial_iron_sheet')
     .mode(4)
-    .id('createdelight:mould');
+    .id('createdelightcore:mould');
   // 粗盐块
   kubejs
     .shapeless('vintagedelight:salt_dust', 'bakeries:raw_salt_block')
-    .id('createdelight:shapeless/salt_dust');
+    .id('createdelightcore:shapeless/salt_dust');
   //面粉
   create
     .milling(Item.of('bakeries:flour').withChance(0.85), 'create:wheat_flour')
-    .id('createdelight:integration/create/milling/whole_wheat_flour');
+    .id('createdelightcore:integration/create/milling/whole_wheat_flour');
   //酵母
   fermenting(
     e,
-    Fluid.of('createdelight:yeast', 250),
+    Fluid.of('createdelightcore:yeast', 250),
     ['#forge:mushrooms', 'create:wheat_flour', 'minecraft:sugar', Fluid.water(250)],
     300
   );
   fermenting(
     e,
-    Fluid.of('createdelight:yeast', 500),
-    [Fluid.of('createdelight:yeast', 250), 'create:wheat_flour'],
+    Fluid.of('createdelightcore:yeast', 500),
+    [Fluid.of('createdelightcore:yeast', 250), 'create:wheat_flour'],
     300
   );
   fermenting(
     e,
-    Fluid.of('createdelight:yeast', 500),
-    ['createdelight:dry_yeast', 'create:wheat_flour', Fluid.water(500)],
+    Fluid.of('createdelightcore:yeast', 500),
+    ['createdelightcore:dry_yeast', 'create:wheat_flour', Fluid.water(500)],
     300
   );
   vintageimprovements
     .vacuumizing(
-      [Fluid.water(200), 'createdelight:dry_yeast'],
-      Fluid.of('createdelight:yeast', 250)
+      [Fluid.water(200), 'createdelightcore:dry_yeast'],
+      Fluid.of('createdelightcore:yeast', 250)
     )
     .secondaryFluidOutput(0)
-    .id('createdelight:vacuumizing/dry_yeast');
+    .id('createdelightcore:vacuumizing/dry_yeast');
   create
-    .mixing(Fluid.of('createdelight:yeast', 250), [Fluid.water(200), 'createdelight:dry_yeast'])
-    .id('createdelight:mixing/yeast_fluid');
+    .mixing(Fluid.of('createdelightcore:yeast', 250), [
+      Fluid.water(200),
+      'createdelightcore:dry_yeast',
+    ])
+    .id('createdelightcore:mixing/yeast_fluid');
   create
     .filling('bakeries:bottle_yeast', [
       'minecraft:glass_bottle',
-      Fluid.of('createdelight:yeast', 250),
+      Fluid.of('createdelightcore:yeast', 250),
     ])
-    .id('createdelight:filling/bottle_yeast');
+    .id('createdelightcore:filling/bottle_yeast');
   create
     .emptying(
-      ['minecraft:glass_bottle', Fluid.of('createdelight:yeast', 250)],
+      ['minecraft:glass_bottle', Fluid.of('createdelightcore:yeast', 250)],
       'bakeries:bottle_yeast'
     )
-    .id('createdelight:emptying/bottle_yeast');
+    .id('createdelightcore:emptying/bottle_yeast');
 
   //面团
   create
     .mixing('bakeries:whole_wheat_dough', [Fluid.of('minecraft:water', 50), 'create:wheat_flour'])
-    .id('createdelight:mixing/whole_wheat_dough');
+    .id('createdelightcore:mixing/whole_wheat_dough');
   create
     .splashing('bakeries:whole_wheat_dough', 'create:wheat_flour')
-    .id('createdelight:splashing/whole_wheat_dough');
+    .id('createdelightcore:splashing/whole_wheat_dough');
   fermenting(
     e,
     '5x create:dough',
-    ['createdelight:dry_yeast'].concat(multi_item('bakeries:flour', 5)).concat(Fluid.water(250)),
+    ['createdelightcore:dry_yeast']
+      .concat(multi_item('bakeries:flour', 5))
+      .concat(Fluid.water(250)),
     400
   );
   fermenting(
     e,
     '5x farmersdelight:wheat_dough',
-    ['createdelight:dry_yeast']
+    ['createdelightcore:dry_yeast']
       .concat(multi_item('bakeries:flour', 5))
-      .concat(Fluid.of('createdelight:egg_yolk', 250)),
+      .concat(Fluid.of('createdelightcore:egg_yolk', 250)),
     400
   );
   fermenting(
     e,
     '5x farmersdelight:wheat_dough',
-    ['createdelight:dry_yeast']
+    ['createdelightcore:dry_yeast']
       .concat(multi_item('bakeries:flour', 5))
-      .concat(Fluid.of('createdelight:artificial_egg_yolk', 250)),
+      .concat(Fluid.of('createdelightcore:artificial_egg_yolk', 250)),
     400
   );
   fermenting(
     e,
     '5x bakeries:sweet_dough',
-    ['createdelight:dry_yeast', 'minecraft:sugar']
+    ['createdelightcore:dry_yeast', 'minecraft:sugar']
       .concat(multi_item('bakeries:flour', 5))
-      .concat(Fluid.of('createdelight:egg_yolk', 250)),
+      .concat(Fluid.of('createdelightcore:egg_yolk', 250)),
     400
   );
   fermenting(
     e,
     '5x bakeries:sweet_dough',
-    ['createdelight:dry_yeast', 'minecraft:sugar']
+    ['createdelightcore:dry_yeast', 'minecraft:sugar']
       .concat(multi_item('bakeries:flour', 5))
-      .concat(Fluid.of('createdelight:artificial_egg_yolk', 250)),
+      .concat(Fluid.of('createdelightcore:artificial_egg_yolk', 250)),
     400
   );
   create
     .mixing('bakeries:sweet_dough', ['farmersdelight:wheat_dough', 'minecraft:sugar'])
-    .id('createdelight:mixing/sweet_dough');
+    .id('createdelightcore:mixing/sweet_dough');
   create
     .mixing('4x bakeries:meat_floss', ['minecraft:cooked_porkchop', 'minecraft:sugar'])
     .processingTime(200)
-    .id('createdelight:mixing/meat_floss');
+    .id('createdelightcore:mixing/meat_floss');
   e.recipes.minecraft
     .smoking('minecraft:bread', 'bakeries:whole_wheat_dough', 0.7, 100)
-    .id('createdelight:bread_from_whole_wheat_dough');
+    .id('createdelightcore:bread_from_whole_wheat_dough');
 
   e.recipes.kubejs
     .shaped('minecraft:bread', ['AAA'], {
@@ -228,8 +233,11 @@ ServerEvents.recipes((e) => {
     .id('minecraft:shapeless/bread');
   //酥皮
   kubejs
-    .shapeless('createdelight:puff_pastry', ['#forge:animal_oil', 'createdelight:oil_dough'])
-    .id('createdelight:puff_pastry');
+    .shapeless('createdelightcore:puff_pastry', [
+      '#forge:animal_oil',
+      'createdelightcore:oil_dough',
+    ])
+    .id('createdelightcore:puff_pastry');
 
   //面胚
   {
@@ -241,16 +249,16 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/round_bread_dough');
+      .id('createdelightcore:sequenced_assembly/round_bread_dough');
   }
   vintageimprovements
     .curving('2x bakeries:bagel_dough', 'bakeries:sweet_dough')
     .mode(1)
-    .id('createdelight:curving/bagel_dough');
+    .id('createdelightcore:curving/bagel_dough');
   vintageimprovements
     .curving('2x bakeries:whole_wheat_bagel_dough', 'bakeries:whole_wheat_dough')
     .mode(1)
-    .id('createdelight:curving/whole_wheat_bagel_dough');
+    .id('createdelightcore:curving/whole_wheat_bagel_dough');
   {
     let iner = 'ratatouille:salty_dough';
     create
@@ -260,94 +268,94 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/ciabatta_dough');
+      .id('createdelightcore:sequenced_assembly/ciabatta_dough');
   }
   vintageimprovements
     .curving('bakeries:country_bread_dough', 'ratatouille:salty_dough')
     .mode(2)
-    .id('createdelight:curving/country_bread_dough');
+    .id('createdelightcore:curving/country_bread_dough');
   createaddition
-    .rolling('createdelight:puff_pastry', 'bakeries:croissant_dough')
-    .id('createdelight:rolling/croissant_dough');
+    .rolling('createdelightcore:puff_pastry', 'bakeries:croissant_dough')
+    .id('createdelightcore:rolling/croissant_dough');
   createaddition
     .rolling('ratatouille:salty_dough', 'bakeries:baguette_dough')
-    .id('createdelight:rolling/baguette_dough');
+    .id('createdelightcore:rolling/baguette_dough');
   kubejs
     .shapeless('bakeries:berry_bread_dough', [
       'bakeries:round_bread_dough',
       'minecraft:sweet_berries',
     ])
-    .id('createdelight:berry_bread_dough_manual_only');
+    .id('createdelightcore:berry_bread_dough_manual_only');
   create
     .deploying('bakeries:berry_bread_dough', [
       'bakeries:round_bread_dough',
       'minecraft:sweet_berries',
     ])
-    .id('createdelight:deploying/berry_bread_dough');
+    .id('createdelightcore:deploying/berry_bread_dough');
   kubejs
     .shapeless('bakeries:salt_croissant_dough', [
       'bakeries:croissant_dough',
       'vintagedelight:salt_dust',
     ])
-    .id('createdelight:salt_croissant_dough_manual_only');
+    .id('createdelightcore:salt_croissant_dough_manual_only');
   create
     .deploying('bakeries:salt_croissant_dough', [
       'bakeries:croissant_dough',
       'vintagedelight:salt_dust',
     ])
-    .id('createdelight:deploying/salt_croissant_dough');
+    .id('createdelightcore:deploying/salt_croissant_dough');
   kubejs
     .shapeless('bakeries:meat_floss_bread_roll', ['bakeries:sliced_toast', 'bakeries:meat_floss'])
-    .id('createdelight:meat_floss_bread_roll_manual_only');
+    .id('createdelightcore:meat_floss_bread_roll_manual_only');
   create
     .deploying('bakeries:meat_floss_bread_roll', ['bakeries:sliced_toast', 'bakeries:meat_floss'])
-    .id('createdelight:deploying/meat_floss_bread_roll');
+    .id('createdelightcore:deploying/meat_floss_bread_roll');
   kubejs
     .shapeless('bakeries:pineapple_bun_dough', [
       'bakeries:round_bread_dough',
-      'createdelight:butter',
+      'createdelightcore:butter',
       'minecraft:sugar',
     ])
-    .id('createdelight:pineapple_bun_dough_manual_only');
+    .id('createdelightcore:pineapple_bun_dough_manual_only');
   {
     let iner = 'bakeries:round_bread_dough';
     create
       .sequenced_assembly('bakeries:pineapple_bun_dough', 'bakeries:round_bread_dough', [
         create.deploying(iner, [iner, 'minecraft:sugar']),
-        create.deploying(iner, [iner, 'createdelight:butter']),
+        create.deploying(iner, [iner, 'createdelightcore:butter']),
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/pineapple_bun_dough');
+      .id('createdelightcore:sequenced_assembly/pineapple_bun_dough');
   }
   kubejs
     .shapeless('bakeries:brown_sugar_roll_dough', [
       'bakeries:round_bread_dough',
-      'createdelight:butter',
+      'createdelightcore:butter',
       'bakeries:brown_sugar_cube',
     ])
-    .id('createdelight:brown_sugar_roll_dough_manual_only');
+    .id('createdelightcore:brown_sugar_roll_dough_manual_only');
   {
     let iner = 'bakeries:round_bread_dough';
     create
       .sequenced_assembly('bakeries:brown_sugar_roll_dough', iner, [
         create.deploying(iner, [iner, 'bakeries:brown_sugar_cube']),
-        create.deploying(iner, [iner, 'createdelight:butter']),
+        create.deploying(iner, [iner, 'createdelightcore:butter']),
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/brown_sugar_roll_dough');
+      .id('createdelightcore:sequenced_assembly/brown_sugar_roll_dough');
   }
   kubejs
     .shapeless('bakeries:mould_toast_dough', ['3x bakeries:round_bread_dough', 'bakeries:mould'])
-    .id('createdelight:mould_toast_dough_manual_only');
+    .id('createdelightcore:mould_toast_dough_manual_only');
   kubejs
     .shapeless('bakeries:mould_cheese_cocoa_toast_dough', [
       'bakeries:mould_toast_dough',
       '3x trailandtales_delight:cheese_slice',
       '3x ratatouille:cocoa_powder',
     ])
-    .id('createdelight:cheese_cocoa_toast_dough_manual_only');
+    .id('createdelightcore:cheese_cocoa_toast_dough_manual_only');
   {
     let iner = 'bakeries:mould';
     create
@@ -358,7 +366,7 @@ ServerEvents.recipes((e) => {
       ])
       .loops(3)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/mould_cheese_cocoa_toast_dough');
+      .id('createdelightcore:sequenced_assembly/mould_cheese_cocoa_toast_dough');
   }
   {
     let iner = 'bakeries:mould_toast_dough';
@@ -369,7 +377,7 @@ ServerEvents.recipes((e) => {
       ])
       .loops(3)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/mould_cheese_cocoa_toast_dough_2');
+      .id('createdelightcore:sequenced_assembly/mould_cheese_cocoa_toast_dough_2');
   }
   {
     let iner = 'bakeries:baguette';
@@ -382,7 +390,7 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/baguette_with_filling');
+      .id('createdelightcore:sequenced_assembly/baguette_with_filling');
   }
   {
     let iner = 'bakeries:croissant';
@@ -394,7 +402,7 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/tomato_cheese_croissant_sandwich');
+      .id('createdelightcore:sequenced_assembly/tomato_cheese_croissant_sandwich');
   }
 
   //烤面包
@@ -433,7 +441,7 @@ ServerEvents.recipes((e) => {
   //             "item": "bakeries:mould"
   //         }
   //     ]
-  // }).id("createdelight:demolding/mould_toast")
+  // }).id("createdelightcore:demolding/mould_toast")
   // e.custom({
   //     "type": "ratatouille:demolding",
   //     "ingredients": [
@@ -449,7 +457,7 @@ ServerEvents.recipes((e) => {
   //             "item": "bakeries:mould"
   //         }
   //     ]
-  // }).id("createdelight:demolding/mould_cheese_cocoa_toast")
+  // }).id("createdelightcore:demolding/mould_cheese_cocoa_toast")
 
   kubejs
     .shaped('bakeries:focaccia_dough', ['ABC', ' D '], {
@@ -458,7 +466,7 @@ ServerEvents.recipes((e) => {
       C: 'northeast_china_delight:cooking_oil',
       D: 'ratatouille:salty_dough',
     })
-    .id('createdelight:focaccia');
+    .id('createdelightcore:focaccia');
   create
     .mixing('bakeries:focaccia_dough', [
       Fluid.of('createdieselgenerators:plant_oil', 250),
@@ -466,7 +474,7 @@ ServerEvents.recipes((e) => {
       '#forge:vegetables/tomato',
       'ratatouille:salty_dough',
     ])
-    .id('createdelight:mixing/focaccia');
+    .id('createdelightcore:mixing/focaccia');
   //其他
   vintageimprovements
     .vacuumizing(
@@ -475,25 +483,27 @@ ServerEvents.recipes((e) => {
     )
     .secondaryFluidOutput(0)
     .heated()
-    .id('createdelight:vacuumizing/brown_sugar_cube');
+    .id('createdelightcore:vacuumizing/brown_sugar_cube');
   //面包切割
   cutting(e, 'bakeries:toast', '4x bakeries:sliced_toast');
   cutting(e, 'bakeries:cheese_cocoa_toast', '4x bakeries:sliced_cheese_cocoa_toast');
   cutting(e, 'bakeries:country_bread', '6x bakeries:country_bread_slice');
-  create.cutting('4x bakeries:sliced_toast', 'bakeries:toast').id('createdelight:cutting/toast');
+  create
+    .cutting('4x bakeries:sliced_toast', 'bakeries:toast')
+    .id('createdelightcore:cutting/toast');
   create
     .cutting('4x bakeries:sliced_cheese_cocoa_toast', 'bakeries:cheese_cocoa_toast')
-    .id('createdelight:cutting/cheese_cocoa_toast');
+    .id('createdelightcore:cutting/cheese_cocoa_toast');
   create
     .cutting('6x bakeries:country_bread_slice', 'bakeries:country_bread')
-    .id('createdelight:cutting/country_bread');
+    .id('createdelightcore:cutting/country_bread');
 
   create
     .filling('bakeries:paper_cup_cake_paste', [
       'bakeries:paper_cup',
-      Fluid.of('createdelight:cake_batter', 250),
+      Fluid.of('createdelightcore:cake_batter', 250),
     ])
-    .id('createdelight:filling/paper_cup_cake_paste');
+    .id('createdelightcore:filling/paper_cup_cake_paste');
 
   baking(e, 'bakeries:paper_cup_cake_paste', 'bakeries:cup_cake', 1, 'food', 100);
 
@@ -501,41 +511,41 @@ ServerEvents.recipes((e) => {
   create
     .filling('bakeries:soak_coffee_cut_cake_base', [
       'bakeries:cut_cake_base',
-      Fluid.of('createdelight:espresso_fluid', 250),
+      Fluid.of('createdelightcore:espresso_fluid', 250),
     ])
-    .id('createdelight:filling/soak_coffee_cut_cake_base');
+    .id('createdelightcore:filling/soak_coffee_cut_cake_base');
   create
     .compacting('bakeries:foamed_cream', [Fluid.of('cosmopolitan:cream', 250)])
     .heated()
-    .id('createdelight:compacting/foamed_cream');
+    .id('createdelightcore:compacting/foamed_cream');
   create
     .mixing('2x bakeries:cheese_cream', ['bakeries:foamed_cream', '#forge:cheese'])
-    .id('createdelight:mixing/cheese_cream');
-  // create.filling("bakeries:crispy_dough", ["createdelight:oil_dough", FluidIngredients("neoforge:milk", 250)])
-  //     .id("createdelight:filling/crispy_dough")
+    .id('createdelightcore:mixing/cheese_cream');
+  // create.filling("bakeries:crispy_dough", ["createdelightcore:oil_dough", FluidIngredients("neoforge:milk", 250)])
+  //     .id("createdelightcore:filling/crispy_dough")
   create
-    .cutting('8x bakeries:scone_dough', 'createdelight:puff_pastry')
-    .id('createdelight:cutting/scone_dough');
+    .cutting('8x bakeries:scone_dough', 'createdelightcore:puff_pastry')
+    .id('createdelightcore:cutting/scone_dough');
   cutting(e, 'bakeries:pound_cake', '4x bakeries:sliced_pound_cake');
   e.recipes.bakeries
-    .dough_crafting_table('bakeries:scone_dough', 'createdelight:puff_pastry', 8)
-    .id('createdelight:dough_crafting_table/scone_dough');
+    .dough_crafting_table('bakeries:scone_dough', 'createdelightcore:puff_pastry', 8)
+    .id('createdelightcore:dough_crafting_table/scone_dough');
   e.recipes.bakeries
     .dough_crafting_table('bakeries:pizza_flatbread', 'ratatouille:salty_dough', 1)
-    .id('createdelight:dough_crafting_table/pizza_flatbread');
+    .id('createdelightcore:dough_crafting_table/pizza_flatbread');
   create
     .pressing('2x bakeries:pizza_flatbread', 'ratatouille:salty_dough')
-    .id('createdelight:pressing/pizza_flatbread');
+    .id('createdelightcore:pressing/pizza_flatbread');
   {
     let iner = 'bakeries:mould';
     create
       .sequenced_assembly('bakeries:mould_pound_cake_paste', 'bakeries:mould', [
-        create.filling(iner, [iner, Fluid.of('createdelight:cake_batter', 500)]),
+        create.filling(iner, [iner, Fluid.of('createdelightcore:cake_batter', 500)]),
         create.deploying(iner, [iner, '#forge:animal_oil']),
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequence_assembly/mould_pound_cake_paste');
+      .id('createdelightcore:sequence_assembly/mould_pound_cake_paste');
   }
 
   baking(e, 'bakeries:mould_pound_cake_paste', 'bakeries:mould_pound_cake', 1, 'food', 100);
@@ -550,7 +560,7 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequence_assembly/cream_cake');
+      .id('createdelightcore:sequence_assembly/cream_cake');
   }
   {
     let iner = 'bakeries:soak_coffee_cut_cake_base';
@@ -563,55 +573,55 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequence_assembly/tiramisu');
+      .id('createdelightcore:sequence_assembly/tiramisu');
   }
   // {
   //     let iner = "bakeries:mould_two"
   //     create.sequenced_assembly("bakeries:mould_carrot_cake_paste", "bakeries:mould_two", [
-  //         create.filling(iner, [iner, Fluid.of("createdelight:cake_batter", 500)]),
+  //         create.filling(iner, [iner, Fluid.of("createdelightcore:cake_batter", 500)]),
   //         create.deploying(iner, [iner, "bakeries:brown_sugar_cube"]),
   //         create.deploying(iner, [iner, "minecraft:carrots"])
   //     ])
   //     .loops(1)
   //     .transitionalItem(iner)
-  //     .id("createdelight:sequence_assembly/mould_carrot_cake_paste")
+  //     .id("createdelightcore:sequence_assembly/mould_carrot_cake_paste")
   // }
 
   // baking(e, "bakeries:mould_carrot_cake_paste", "bakeries:mould_carrot_cake", 1, "food", 100)
   vintageimprovements
     .curving(['bakeries:mould', 'bakeries:toast'], 'bakeries:mould_toast')
     .mode(2)
-    .id('createdelight:curving/mould_toast');
+    .id('createdelightcore:curving/mould_toast');
   vintageimprovements
     .curving(['bakeries:mould', 'bakeries:cheese_cocoa_toast'], 'bakeries:mould_cheese_cocoa_toast')
     .mode(2)
-    .id('createdelight:curving/mould_cheese_cocoa_toast');
+    .id('createdelightcore:curving/mould_cheese_cocoa_toast');
   vintageimprovements
     .curving(['bakeries:mould', 'bakeries:pound_cake'], 'bakeries:mould_pound_cake')
     .mode(2)
-    .id('createdelight:curving/mould_pound_cake');
+    .id('createdelightcore:curving/mould_pound_cake');
   kubejs
     .shaped('4x bakeries:paper_cup', ['   ', 'A A', ' A '], {
       A: 'bakeries:silicone_paper',
     })
-    .id('createdelight:paper_cup');
+    .id('createdelightcore:paper_cup');
 
   create
     .filling('bakeries:bagel_filled_sauce', [
       Fluid.of('create_bic_bit:mayonnaise', 250),
       'bakeries:bagel',
     ])
-    .id('createdelight:filling/bagel_filled_sauce');
+    .id('createdelightcore:filling/bagel_filled_sauce');
   create
     .pressing('bakeries:flat_croissant', 'bakeries:croissant')
-    .id('createdelight:pressing/flat_croissant');
+    .id('createdelightcore:pressing/flat_croissant');
   kubejs
     .shapeless('bakeries:dirty_choco_croissant', [
       'bakeries:croissant',
       '#forge:cream',
       'ratatouille:cocoa_powder',
     ])
-    .id('createdelight:shapeless/dirty_choco_croissant_manual_only');
+    .id('createdelightcore:shapeless/dirty_choco_croissant_manual_only');
   create
     .sequenced_assembly('bakeries:dirty_choco_croissant', 'bakeries:croissant', [
       create.deploying('bakeries:croissant', ['bakeries:croissant', '#forge:cream']),
@@ -619,7 +629,7 @@ ServerEvents.recipes((e) => {
     ])
     .loops(1)
     .transitionalItem('bakeries:croissant')
-    .id('createdelight:sequence_assembly/dirty_choco_croissant');
+    .id('createdelightcore:sequence_assembly/dirty_choco_croissant');
   create
     .sequenced_assembly('bakeries:dirty_choco_croissant', 'bakeries:croissant', [
       create.filling('bakeries:croissant', [
@@ -630,41 +640,41 @@ ServerEvents.recipes((e) => {
     ])
     .loops(1)
     .transitionalItem('bakeries:croissant')
-    .id('createdelight:sequence_assembly/dirty_choco_croissant_2');
+    .id('createdelightcore:sequence_assembly/dirty_choco_croissant_2');
   create
     .sequenced_assembly('bakeries:pineapple_oil', 'bakeries:pineapple_bun', [
       create.cutting('bakeries:pineapple_bun', 'bakeries:pineapple_bun'),
       create.deploying('bakeries:pineapple_bun', [
         'bakeries:pineapple_bun',
-        'createdelight:butter',
+        'createdelightcore:butter',
       ]),
     ])
     .loops(1)
     .transitionalItem('bakeries:pineapple_bun')
-    .id('createdelight:sequence_assembly/pineapple_oil');
+    .id('createdelightcore:sequence_assembly/pineapple_oil');
   create
-    .mixing(Fluid.of('createdelight:red_velvet_cake_batter', 1000), [
+    .mixing(Fluid.of('createdelightcore:red_velvet_cake_batter', 1000), [
       Fluid.of('butchercraft:blood_fluid', 1000),
       'minecraft:sugar',
       '2x bakeries:flour',
     ])
-    .id('createdelight:mixing/red_velvet_cake_batter');
+    .id('createdelightcore:mixing/red_velvet_cake_batter');
   create
-    .mixing(Fluid.of('createdelight:red_velvet_cake_batter', 1000), [
-      Fluid.of('createdelight:cake_batter', 1000),
+    .mixing(Fluid.of('createdelightcore:red_velvet_cake_batter', 1000), [
+      Fluid.of('createdelightcore:cake_batter', 1000),
       '2x some_assembly_required:chopped_beetroot',
     ])
-    .id('createdelight:mixing/red_velvet_cake_batter_2');
+    .id('createdelightcore:mixing/red_velvet_cake_batter_2');
   create
-    .filling('createdelight:red_velvet_cake_mold_filled', [
-      Fluid.of('createdelight:red_velvet_cake_batter', 1000),
+    .filling('createdelightcore:red_velvet_cake_mold_filled', [
+      Fluid.of('createdelightcore:red_velvet_cake_batter', 1000),
       'ratatouille:cake_mold',
     ])
-    .id('createdelight:filling/red_velvet_cake_mold_filled');
+    .id('createdelightcore:filling/red_velvet_cake_mold_filled');
   baking(
     e,
-    'createdelight:red_velvet_cake_mold_filled',
-    'createdelight:red_velvet_cake_mold_baked',
+    'createdelightcore:red_velvet_cake_mold_filled',
+    'createdelightcore:red_velvet_cake_mold_baked',
     1,
     'food',
     600
@@ -672,26 +682,26 @@ ServerEvents.recipes((e) => {
   e.recipes.ratatouille
     .demolding(
       ['bakeries:red_velvet_cake_base', 'ratatouille:cake_mold'],
-      'createdelight:red_velvet_cake_mold_baked'
+      'createdelightcore:red_velvet_cake_mold_baked'
     )
-    .id('createdelight:demolding/red_velvet_cake_mold_baked');
+    .id('createdelightcore:demolding/red_velvet_cake_mold_baked');
   create
     .sequenced_assembly('bakeries:mould_basque_cake_paste', 'bakeries:mould_two', [
       create.filling('bakeries:mould_basque_cake_paste', [
         'bakeries:mould_two',
-        Fluid.of('createdelight:cake_batter', 500),
+        Fluid.of('createdelightcore:cake_batter', 500),
       ]),
       create.deploying('bakeries:mould_basque_cake_paste', ['bakeries:mould_two', '#forge:cheese']),
     ])
     .loops(1)
     .transitionalItem('bakeries:mould_two')
-    .id('createdelight:sequence_assembly/mould_basque_cake_paste');
+    .id('createdelightcore:sequence_assembly/mould_basque_cake_paste');
   baking(e, 'bakeries:mould_basque_cake_paste', 'bakeries:mould_basque_cake', 1, 'food', 100);
   baking(e, 'bakeries:rice_bread_dough', 'bakeries:rice_bread', 1, 'food', 100);
   vintageimprovements
     .curving(['bakeries:mould_two', 'bakeries:basque_cake'], 'bakeries:mould_basque_cake')
     .mode(2)
-    .id('createdelight:curving/mould_basque_cake');
+    .id('createdelightcore:curving/mould_basque_cake');
 
   // 面团台配方（原为 kubejs/data/bakeries/recipes/dough_crafting_table/ 下的数据包配方）
   e.recipes.bakeries
@@ -707,7 +717,7 @@ ServerEvents.recipes((e) => {
     .dough_crafting_table('bakeries:country_bread_dough', 'ratatouille:salty_dough', 1)
     .id('bakeries:dough_crafting_table/country_bread_dough');
   e.recipes.bakeries
-    .dough_crafting_table('bakeries:croissant_dough', 'createdelight:puff_pastry', 1)
+    .dough_crafting_table('bakeries:croissant_dough', 'createdelightcore:puff_pastry', 1)
     .id('bakeries:dough_crafting_table/croissant_dough');
   e.recipes.bakeries
     .dough_crafting_table('bakeries:round_bread_dough', 'bakeries:sweet_dough', 4)

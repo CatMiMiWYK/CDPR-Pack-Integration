@@ -163,7 +163,7 @@ function cdOrderCommandShowMarket(source, player) {
 function cdOrderCommandResetMarket(source, player) {
   let market = global.Order.marketSaturation;
   market.write(player, market.createData(market.getDay(player)));
-  global.syncOrderMarketSaturation(player);
+  syncOrderMarketSaturation(player);
   cdOrderCommandSend(
     source,
     Text.translate(
@@ -227,7 +227,7 @@ function cdOrderCommandGenerate(source, player, grade) {
     return 0;
   }
 
-  player.give(Item.of('createdelight:order', 1, { createdelightOrderInfo: order }));
+  player.give(Item.of('createdelightcore:order', 1, { createdelightOrderInfo: order }));
   cdOrderCommandSend(
     source,
     Text.translate(

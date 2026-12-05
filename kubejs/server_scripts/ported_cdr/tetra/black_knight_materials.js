@@ -1,4 +1,4 @@
-global.CDBlackKnightTetraEffectConfig = {
+let CDBlackKnightTetraEffectConfig = {
   solarRechargeTicks: 140,
   solarMaxCharges: 3,
   solarReductionPerLevel: 0.04,
@@ -19,7 +19,7 @@ global.CDBlackKnightTetraEffectConfig = {
  *
  * @param {Internal.LivingHurtEvent} e
  */
-global.TetraBlackKnightMaterialAttackEffects = function (e) {
+function TetraBlackKnightMaterialAttackEffects(e) {
   if (e.source.indirect) return;
 
   let player = e.getSource().getPlayer();
@@ -29,19 +29,19 @@ global.TetraBlackKnightMaterialAttackEffects = function (e) {
   if (TetraUtil.getItem(item) == null) return;
 
   let target = e.entity;
-  let config = global.CDBlackKnightTetraEffectConfig;
+  let config = CDBlackKnightTetraEffectConfig;
 
   // Any attack breaks ghoststeel's disengaged state.
-  if (TetraUtil.getArmorEffectLevel(player, 'createdelight:ghoststeel') > 0)
+  if (TetraUtil.getArmorEffectLevel(player, 'createdelightcore:ghoststeel') > 0)
     player.persistentData.putLong('tetra_ghoststeel_last_activity', player.level.time);
 
-  if (TetraUtil.itemHasEffect(item, 'createdelight:dark_flame')) {
-    let level = TetraUtil.getEffectLevel(item, 'createdelight:dark_flame');
+  if (TetraUtil.itemHasEffect(item, 'createdelightcore:dark_flame')) {
+    let level = TetraUtil.getEffectLevel(item, 'createdelightcore:dark_flame');
     target.setSecondsOnFire(Math.min(12, 2 + level));
   }
 
-  if (TetraUtil.itemHasEffect(item, 'createdelight:rage_soul')) {
-    let level = TetraUtil.getEffectLevel(item, 'createdelight:rage_soul');
+  if (TetraUtil.itemHasEffect(item, 'createdelightcore:rage_soul')) {
+    let level = TetraUtil.getEffectLevel(item, 'createdelightcore:rage_soul');
     let missingHealth = Math.max(0, 1 - player.health / player.maxHealth);
     let missingHealthSteps = Math.min(
       config.rageBonusStepsCap,
@@ -51,21 +51,21 @@ global.TetraBlackKnightMaterialAttackEffects = function (e) {
     if (bonus > 0) e.setAmount(e.amount * (1 + bonus));
   }
 
-  if (TetraUtil.itemHasEffect(item, 'createdelight:frost_tooth')) {
+  if (TetraUtil.itemHasEffect(item, 'createdelightcore:frost_tooth')) {
     let frozen = false;
     global.CDServerJavaClasses.$EntityDataProvider.getCapability(target).ifPresent((data) => {
       frozen = data.frozenData.isFrozen || data.frozenData.frozenTicks > 0;
     });
 
     if (frozen) {
-      let level = TetraUtil.getEffectLevel(item, 'createdelight:frost_tooth');
+      let level = TetraUtil.getEffectLevel(item, 'createdelightcore:frost_tooth');
       let bonus = Math.min(config.frostBonusCap, level * config.frostBonusPerLevel);
       e.setAmount(e.amount * (1 + bonus));
       target.knockback(Math.min(0.6, level * 0.1), player.x - target.x, player.z - target.z);
     }
   }
 
-  if (TetraUtil.itemHasEffect(item, 'createdelight:dragon_fire')) {
+  if (TetraUtil.itemHasEffect(item, 'createdelightcore:dragon_fire')) {
     let fullyCharged = false;
     try {
       fullyCharged = player.getAttackStrengthScale(0.5) >= 0.95;
@@ -74,34 +74,34 @@ global.TetraBlackKnightMaterialAttackEffects = function (e) {
     }
 
     if (player.isSprinting() || fullyCharged) {
-      let level = TetraUtil.getEffectLevel(item, 'createdelight:dragon_fire');
+      let level = TetraUtil.getEffectLevel(item, 'createdelightcore:dragon_fire');
       let bonus = Math.min(config.dragonFireBonusCap, level * config.dragonFireBonusPerLevel);
       e.setAmount(e.amount * (1 + bonus));
       target.setSecondsOnFire(Math.min(12, 4 + level));
       player.potionEffects.add('minecraft:fire_resistance', 40, 0, true, false);
     }
   }
-};
+}
 
 /**
  * Consumes a charged solar guard layer before the incoming damage is applied.
  *
  * @param {Internal.LivingHurtEvent} e
  */
-global.TetraSolarGuardDefenseEffect = function (e) {
+function TetraSolarGuardDefenseEffect(e) {
   let player = e.entity;
   if (player == null || !player.isPlayer()) return;
 
   let now = player.level.time;
-  let ghostLevel = TetraUtil.getArmorEffectLevel(player, 'createdelight:ghoststeel');
+  let ghostLevel = TetraUtil.getArmorEffectLevel(player, 'createdelightcore:ghoststeel');
   if (ghostLevel > 0) player.persistentData.putLong('tetra_ghoststeel_last_activity', now);
 
   let level =
-    TetraUtil.getArmorEffectLevel(player, 'createdelight:solar_guard') +
-    TetraUtil.getHeldEffectLevel(player, 'createdelight:solar_guard');
+    TetraUtil.getArmorEffectLevel(player, 'createdelightcore:solar_guard') +
+    TetraUtil.getHeldEffectLevel(player, 'createdelightcore:solar_guard');
   if (level <= 0) return;
 
-  let config = global.CDBlackKnightTetraEffectConfig;
+  let config = CDBlackKnightTetraEffectConfig;
   let charges = player.persistentData.getInt('tetra_solar_guard_charges');
   player.persistentData.putLong('tetra_solar_guard_next_charge', now + config.solarRechargeTicks);
   if (charges <= 0) return;
@@ -122,17 +122,17 @@ global.TetraSolarGuardDefenseEffect = function (e) {
     attacker.attack(player.damageSources().magic(), reflectedDamage);
     attacker.setSecondsOnFire(1);
   }
-};
+}
 
 PlayerEvents.tick((e) => {
   let player = e.player;
   let now = e.level.time;
   if (now % 10 != 0) return;
 
-  let config = global.CDBlackKnightTetraEffectConfig;
+  let config = CDBlackKnightTetraEffectConfig;
   let solarLevel =
-    TetraUtil.getArmorEffectLevel(player, 'createdelight:solar_guard') +
-    TetraUtil.getHeldEffectLevel(player, 'createdelight:solar_guard');
+    TetraUtil.getArmorEffectLevel(player, 'createdelightcore:solar_guard') +
+    TetraUtil.getHeldEffectLevel(player, 'createdelightcore:solar_guard');
   if (solarLevel > 0) {
     let maxCharges = Math.min(config.solarMaxCharges, Math.max(1, Math.ceil(solarLevel / 2)));
     let charges = Math.min(maxCharges, player.persistentData.getInt('tetra_solar_guard_charges'));
@@ -148,13 +148,13 @@ PlayerEvents.tick((e) => {
     player.persistentData.putInt('tetra_solar_guard_charges', charges);
     player.persistentData.putLong('tetra_solar_guard_next_charge', nextCharge);
     if (charges > 0)
-      player.potionEffects.add('createdelight:solar_guard', 30, charges - 1, false, true);
+      player.potionEffects.add('createdelightcore:solar_guard', 30, charges - 1, false, true);
   } else {
     player.persistentData.putInt('tetra_solar_guard_charges', 0);
     player.persistentData.putLong('tetra_solar_guard_next_charge', now + config.solarRechargeTicks);
   }
 
-  let ghostLevel = TetraUtil.getArmorEffectLevel(player, 'createdelight:ghoststeel');
+  let ghostLevel = TetraUtil.getArmorEffectLevel(player, 'createdelightcore:ghoststeel');
   if (ghostLevel <= 0) {
     player.persistentData.putLong('tetra_ghoststeel_last_activity', now);
     return;

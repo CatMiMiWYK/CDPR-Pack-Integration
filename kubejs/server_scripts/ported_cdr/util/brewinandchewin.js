@@ -36,14 +36,14 @@ function brewinandchewin_cdg_fermenting(
 
   event
     .custom(Object.assign({ type: 'createdieselgenerators:basin_fermenting' }, recipe))
-    .id(`createdelight:basin_fermenting/${recipeId}`);
+    .id(`createdelightcore:basin_fermenting/${recipeId}`);
   event
     .custom(
       Object.assign({ type: 'createdieselgenerators:bulk_fermenting' }, recipe, {
         processingTime: time * 0.5,
       })
     )
-    .id(`createdelight:bulk_fermenting/${recipeId}`);
+    .id(`createdelightcore:bulk_fermenting/${recipeId}`);
 }
 
 /**
@@ -83,12 +83,12 @@ function frementing_2(event, base, inputs, fluid, output, container, temperature
   };
   event
     .custom(frementing_receipe)
-    .id(`createdelight:fermenting/${output.split(':')[1]}_from_${base.split(':')[1]}`);
+    .id(`createdelightcore:fermenting/${output.split(':')[1]}_from_${base.split(':')[1]}`);
   brewinandchewin_cdg_fermenting(event, base, inputs, fluid, output, time, amount);
   // keg_pouring(fluid, output, amount, filling, container, strict)
   event.recipes.brewinandchewin
     .keg_pouring(fluid, output, 250, true, container, false)
-    .id(`createdelight:pouring/${output.split(':')[1]}`);
+    .id(`createdelightcore:pouring/${output.split(':')[1]}`);
 }
 
 /**
@@ -144,6 +144,6 @@ function frementing_3(
   }
   event
     .custom(frementing_receipe)
-    .id(`createdelight:fermenting/${output.split(':')[1]}_from_${base.split(':')[1]}`);
+    .id(`createdelightcore:fermenting/${output.split(':')[1]}_from_${base.split(':')[1]}`);
   brewinandchewin_cdg_fermenting(event, base, inputs, fluid, output, time, amount, conditions);
 }

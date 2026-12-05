@@ -33,19 +33,19 @@ ServerEvents.recipes((e) => {
       ['3x netherexp:banshee_powder', Item.of('netherexp:banshee_powder', 3).withChance(0.5)],
       'netherexp:banshee_rod'
     )
-    .id('createdelight:crushing/banshee_rod');
+    .id('createdelightcore:crushing/banshee_rod');
   kubejs
     .shapeless('netherexp:wither_bone_block', '9x iceandfire:wither_shard')
-    .id('createdelight:wither_bone_block');
+    .id('createdelightcore:wither_bone_block');
   kubejs
     .shapeless('9x iceandfire:wither_shard', 'netherexp:wither_bone_block')
-    .id('createdelight:compat/wither_shard');
+    .id('createdelightcore:compat/wither_shard');
   create
     .mixing(Fluid.of('create_bic_bit:curdled_milk', 1000), [
       '2x #netherexp:glowspores',
       Fluid.of('minecraft:milk', 1000),
     ])
-    .id('createdelight:compat/curdled_milk');
+    .id('createdelightcore:compat/curdled_milk');
 
   farmersdelight
     .cooking(
@@ -55,19 +55,19 @@ ServerEvents.recipes((e) => {
       200,
       'minecraft:bone'
     )
-    .id('createdelight:cooking/roasted_bone');
+    .id('createdelightcore:cooking/roasted_bone');
 
   create
     .compacting(Fluid.of('netherexp:ectoplasm', 200), 'netherexp:wraithing_flesh')
-    .id('createdelight:compating/wraithing_flesh');
+    .id('createdelightcore:compating/wraithing_flesh');
   centrifugation(
     e,
     ['minecraft:rotten_flesh', Fluid.of('netherexp:ectoplasm', 100)],
     'netherexp:wraithing_flesh'
-  ).id('createdelight:centrifugation/wraithing_flesh');
+  ).id('createdelightcore:centrifugation/wraithing_flesh');
   centrifugation(
     e,
     ['minecraft:pumpkin', Fluid.of('netherexp:ectoplasm', 500)],
     'netherexp:sorrowsquash'
-  ).id('createdelight:centrifugation/sorrowsquash');
+  ).id('createdelightcore:centrifugation/sorrowsquash');
 });

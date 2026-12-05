@@ -1,4 +1,4 @@
-ItemEvents.rightClicked('createdelight:debug_reload_tool', (e) => {
+ItemEvents.rightClicked('createdelightcore:debug_reload_tool', (e) => {
   const { server, player } = e;
   if (player.isCrouching()) {
     player.swing();
@@ -12,7 +12,7 @@ ItemEvents.rightClicked('createdelight:debug_reload_tool', (e) => {
   return;
 });
 
-ItemEvents.rightClicked('createdelight:debug_info_tool', (e) => {
+ItemEvents.rightClicked('createdelightcore:debug_info_tool', (e) => {
   const { level, player } = e;
   let playerPos = player.block.pos;
   if (player.isCrouching()) {
@@ -40,7 +40,7 @@ ItemEvents.rightClicked('createdelight:debug_info_tool', (e) => {
 });
 BlockEvents.rightClicked((e) => {
   const { block, level, player } = e;
-  if (player.mainHandItem.id == 'createdelight:debug_info_tool') {
+  if (player.mainHandItem.id == 'createdelightcore:debug_info_tool') {
     let blockpos = block.pos;
     try {
       let blockEntityID = block.getEntityId();

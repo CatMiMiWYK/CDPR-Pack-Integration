@@ -327,7 +327,7 @@ const INTEGRATED_VILLAGE_THEMES = {
       '_treasure',
     ],
     crops: [
-      'createdelight:adzuki_beans_seed',
+      'createdelightcore:adzuki_beans_seed',
       'festival_delicacies:chinese_cabbage_seeds',
       'festival_delicacies:fennel_seeds',
     ],

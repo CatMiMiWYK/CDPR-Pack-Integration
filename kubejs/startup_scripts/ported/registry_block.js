@@ -2,7 +2,7 @@
 // 由 CDR 启动脚本移植：registry_block.js（缺失的方块才注册，已存在则跳过）
 StartupEvents.registry('block', (e) => {
   const register = (id, fn) => {
-    if (BuiltInRegistries.BLOCK.containsKey(id)) return;
+    if (global.cdRegistryAnyExists(id) || global.blockExists(id)) return;
     try {
       fn();
     } catch (err) {

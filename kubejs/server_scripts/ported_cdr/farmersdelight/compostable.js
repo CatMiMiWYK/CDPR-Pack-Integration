@@ -1,12 +1,12 @@
 ServerEvents.compostableRecipes((e) => {
   let compostables = [
-    ['createdelight:adzuki_beans_seed', 0.3],
+    ['createdelightcore:adzuki_beans_seed', 0.3],
     ['festival_delicacies:eggplant_seeds', 0.3],
     ['festival_delicacies:chinese_cabbage_seeds', 0.3],
     ['festival_delicacies:garlic_chive_seeds', 0.3],
     ['festival_delicacies:fennel_seeds', 0.3],
-    ['createdelight:artemisia_argyi_seed', 0.3],
-    ['createdelight:graycotton_seed', 0.3],
+    ['createdelightcore:artemisia_argyi_seed', 0.3],
+    ['createdelightcore:graycotton_seed', 0.3],
     ['festival_delicacies:chinese_cabbage', 0.65],
     ['festival_delicacies:garlic_chive', 0.65],
     ['festival_delicacies:fennel', 0.65],
@@ -21,6 +21,12 @@ ServerEvents.compostableRecipes((e) => {
     ['createcafe:cassava_root', 0.3],
   ];
   compostables.forEach((compostable) => {
+    // 1.21 里部分 CDR 时期的物品已改名/移除，不存在的 id 会直接抛错
+    try {
+      if (!BuiltInRegistries.ITEM.containsKey(String(compostable[0]))) return;
+    } catch (err) {
+      return;
+    }
     e.add(compostable[0], compostable[1]);
   });
 });

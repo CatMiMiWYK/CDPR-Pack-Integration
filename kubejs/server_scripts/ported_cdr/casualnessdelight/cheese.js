@@ -24,7 +24,7 @@ ServerEvents.recipes((e) => {
       1.0,
       200
     )
-    .id('createdelight:cooking/phantom_puff');
+    .id('createdelightcore:cooking/phantom_puff');
   // 奶酪相关
   e.replaceInput({ id: 'culturaldelights:cooking/elote' }, '#forge:milk', '#forge:cheese');
   e.replaceInput({ id: 'corn_delight:cooking/nachos_block' }, '#forge:milk', '#forge:cheese');

@@ -1,11 +1,11 @@
-MoreJSEvents.villagerTrades((e) => {
+MoreJS.villagerTrades((e) => {
   TradeUtil.replaceVillageTradeIndex(
     e,
     'bakeries:pistrinamaster',
     [
       [['8x createdelightcore:copper_coin'], '2x vintagedelight:salt_dust'],
       [['4x createdelightcore:copper_coin'], '2x bakeries:flour'],
-      [['4x createdelightcore:copper_coin'], '2x createdelight:corn_flour'],
+      [['4x createdelightcore:copper_coin'], '2x createdelightcore:corn_flour'],
     ],
     1
   );
@@ -14,7 +14,7 @@ MoreJSEvents.villagerTrades((e) => {
     'bakeries:pistrinamaster',
     [
       [['6x createdelightcore:copper_coin'], 'bakeries:bottle_yeast'],
-      [['8x createdelightcore:copper_coin'], 'createdelight:dry_yeast'],
+      [['8x createdelightcore:copper_coin'], 'createdelightcore:dry_yeast'],
     ],
     2
   );
@@ -22,7 +22,7 @@ MoreJSEvents.villagerTrades((e) => {
     e,
     'bakeries:pistrinamaster',
     [
-      [['4x createdelight:butter'], '2x createdelightcore:copper_coin'],
+      [['4x createdelightcore:butter'], '2x createdelightcore:copper_coin'],
       [['4x bakeries:brown_sugar_cube'], 'createdelightcore:copper_coin'],
       [['cosmopolitan:cream'], 'createdelightcore:copper_coin'],
       [['bakeries:foamed_cream'], 'createdelightcore:copper_coin'],

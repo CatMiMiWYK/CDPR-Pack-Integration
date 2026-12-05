@@ -156,7 +156,7 @@ function getOrderClauseReward(orderInfo, qualityScore, marketModifier) {
 
   let timeRoll = Utils.random.nextFloat();
   if (timeRoll < urgentChance && !usedClauses.urgent_delivery)
-    return Item.of('createdelight:order_clause', 1, {
+    return Item.of('createdelightcore:order_clause', 1, {
       OrderClause: 'urgent_delivery',
       ClauseReturnReason: 'timeliness',
     });
@@ -172,7 +172,7 @@ function getOrderClauseReward(orderInfo, qualityScore, marketModifier) {
   );
   return clauseKey == null
     ? null
-    : Item.of('createdelight:order_clause', 1, {
+    : Item.of('createdelightcore:order_clause', 1, {
         OrderClause: clauseKey,
         ClauseReturnReason: getOrderClauseReturnReason(orderInfo, qualityScore, clauseKey),
       });
@@ -182,7 +182,7 @@ function buildOrderRewardBundles(level, orderInfo, qualityScore, marketModifier)
   global.Order.ensureDataLoaded();
   let customer = global.Order.customerProperties[orderInfo.type];
   let reward = customer.reward;
-  if (reward == null) reward = [`createdelight:orders/${orderInfo.type}`, 1];
+  if (reward == null) reward = [`createdelightcore:orders/${orderInfo.type}`, 1];
 
   let list = Utils.newList();
   list.add(global.Order.getGuildVoucher(1));
@@ -288,11 +288,11 @@ function clearOrderSegment(level, pos, direction, start, end) {
 }
 
 function findOrderInStack(item) {
-  if (item.is('createdelight:order')) return item;
+  if (item.is('createdelightcore:order')) return item;
   if (!item.hasTag('create:packages')) return null;
   let found = null;
   global.CDServerJavaClasses.$PackageItem.getContents(item).allItems.forEach((content) => {
-    if (found == null && content.is('createdelight:order')) found = content;
+    if (found == null && content.is('createdelightcore:order')) found = content;
   });
   return found;
 }
@@ -356,7 +356,7 @@ function recordOrderSettlement(level, orderInfo, qualityScore, marketModifier, s
   if (market.saturated) summary.saturatedCount++;
 
   global.Order.marketSaturation.recordCompletion(result.player, orderInfo, 1);
-  global.syncOrderMarketSaturation(result.player);
+  syncOrderMarketSaturation(result.player);
 }
 
 function flushOrderSettlementSummaries(summaries) {
@@ -426,7 +426,7 @@ function settleOrderSegment(level, pos, direction, start, end, orderStack, packa
   return true;
 }
 
-global.OrderDeliverySettlement = {
+Object.assign(global.OrderDeliverySettlement, {
   buildRewardBundles: buildOrderRewardBundles,
   getGiftRolls: getOrderGiftRolls,
   getClauseReward: getOrderClauseReward,
@@ -434,9 +434,9 @@ global.OrderDeliverySettlement = {
   getMarketModifier: getOrderMarketModifier,
   recordSettlement: recordOrderSettlement,
   flushSummaries: flushOrderSettlementSummaries,
-};
+});
 
-MBDMachineEvents.onTick('createdelight:order_deliverer', (e) => {
+MBDMachineEvents.onTick('createdelightcore:order_deliverer', (e) => {
   let event = e.event;
   const { machine } = event;
   const { level, customData, pos } = machine;
@@ -526,8 +526,8 @@ MBDMachineEvents.onTick('createdelight:order_deliverer', (e) => {
 });
 BlockEvents.rightClicked('create:white_table_cloth', (e) => {
   const { player, block, item } = e;
-  if (player.mainHandItem.is('createdelight:order_deliverer_item')) {
-    block.set('createdelight:order_deliverer');
+  if (player.mainHandItem.is('createdelightcore:order_deliverer_item')) {
+    block.set('createdelightcore:order_deliverer');
     if (!player.isCreative()) {
       item.count--;
     }
@@ -535,7 +535,7 @@ BlockEvents.rightClicked('create:white_table_cloth', (e) => {
   }
 });
 LootJS.modifiers((e) => {
-  e.addBlockLootModifier('createdelight:order_deliverer')
+  e.addBlockLootModifier('createdelightcore:order_deliverer')
     .addLoot('create:white_table_cloth')
-    .addLoot('createdelight:order_deliverer_item');
+    .addLoot('createdelightcore:order_deliverer_item');
 });

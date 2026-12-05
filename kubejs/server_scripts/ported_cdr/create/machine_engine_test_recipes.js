@@ -2,12 +2,12 @@ ServerEvents.recipes((e) => {
   const { create, minecraft } = e.recipes;
 
   const C = {
-    andesite: 'createdelight:andesite_structure_component',
-    copper: 'createdelight:copper_fluid_component',
-    brass: 'createdelight:brass_control_component',
-    transmission: 'createdelight:kinetic_transmission_component',
-    sealed: 'createdelight:sealed_joint_component',
-    logic: 'createdelight:logic_component',
+    andesite: 'createdelightcore:andesite_structure_component',
+    copper: 'createdelightcore:copper_fluid_component',
+    brass: 'createdelightcore:brass_control_component',
+    transmission: 'createdelightcore:kinetic_transmission_component',
+    sealed: 'createdelightcore:sealed_joint_component',
+    logic: 'createdelightcore:logic_component',
   };
 
   const readTomlBool = (key, fallback) => {
@@ -41,7 +41,7 @@ ServerEvents.recipes((e) => {
   const componentSmithing = (result, template, base, addition, name) => {
     minecraft
       .smithing_transform(`2x ${result}`, template, base, addition)
-      .id(`createdelight:test/component_smithing/${name}`);
+      .id(`createdelightcore:test/component_smithing/${name}`);
   };
 
   const componentAssembly = (result, start, component, addition, name) => {
@@ -54,7 +54,7 @@ ServerEvents.recipes((e) => {
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id(`createdelight:test/component_assembly/${name}`);
+      .id(`createdelightcore:test/component_assembly/${name}`);
   };
 
   const componentMachine = (enabled, result, assemblyResult, template, base, addition, name) => {
@@ -71,7 +71,7 @@ ServerEvents.recipes((e) => {
       '#forge:spring/between_500_2_1000',
       '#minecraft:planks',
     ])
-    .id('createdelight:test/component/andesite_structure');
+    .id('createdelightcore:test/component/andesite_structure');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.copper}`, [
@@ -80,7 +80,7 @@ ServerEvents.recipes((e) => {
       'minecraft:dried_kelp',
       '#forge:ingots/iron',
     ])
-    .id('createdelight:test/component/copper_fluid');
+    .id('createdelightcore:test/component/copper_fluid');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.brass}`, [
@@ -89,7 +89,7 @@ ServerEvents.recipes((e) => {
       'create:electron_tube',
       '#forge:nuggets/gold',
     ])
-    .id('createdelight:test/component/brass_control');
+    .id('createdelightcore:test/component/brass_control');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.transmission}`, [
@@ -98,7 +98,7 @@ ServerEvents.recipes((e) => {
       'create:andesite_alloy',
       '#forge:ingots/iron',
     ])
-    .id('createdelight:test/component/kinetic_transmission');
+    .id('createdelightcore:test/component/kinetic_transmission');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.sealed}`, [
@@ -107,7 +107,7 @@ ServerEvents.recipes((e) => {
       'minecraft:dried_kelp',
       'minecraft:slime_ball',
     ])
-    .id('createdelight:test/component/sealed_joint');
+    .id('createdelightcore:test/component/sealed_joint');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.logic}`, [
@@ -116,29 +116,29 @@ ServerEvents.recipes((e) => {
       'minecraft:paper',
       'create:transmitter',
     ])
-    .id('createdelight:test/component/logic');
+    .id('createdelightcore:test/component/logic');
 
   // Batch routes for small attachments: components improve throughput, not the base recipe identity.
   // Engine disassembly stays within the engine's own component family.
 
   minecraft
     .stonecutting(`8x ${C.andesite}`, 'create_sa:heat_engine')
-    .id('createdelight:test/component/andesite_structure_from_heat_engine');
+    .id('createdelightcore:test/component/andesite_structure_from_heat_engine');
   minecraft
     .stonecutting(`8x ${C.copper}`, 'create_sa:hydraulic_engine')
-    .id('createdelight:test/component/copper_fluid_from_hydraulic_engine');
+    .id('createdelightcore:test/component/copper_fluid_from_hydraulic_engine');
   minecraft
     .stonecutting(`8x ${C.sealed}`, 'create_sa:hydraulic_engine')
-    .id('createdelight:test/component/sealed_joint_from_hydraulic_engine');
+    .id('createdelightcore:test/component/sealed_joint_from_hydraulic_engine');
   minecraft
     .stonecutting(`8x ${C.brass}`, 'create_sa:steam_engine')
-    .id('createdelight:test/component/brass_control_from_steam_engine');
+    .id('createdelightcore:test/component/brass_control_from_steam_engine');
   minecraft
     .stonecutting(`4x ${C.transmission}`, 'create_sa:heat_engine')
-    .id('createdelight:test/component/kinetic_transmission_from_heat_engine');
+    .id('createdelightcore:test/component/kinetic_transmission_from_heat_engine');
   minecraft
     .stonecutting(`8x ${C.transmission}`, 'create_sa:steam_engine')
-    .id('createdelight:test/component/kinetic_transmission_from_steam_engine');
+    .id('createdelightcore:test/component/kinetic_transmission_from_steam_engine');
 
   // Smithing table route: two components plus the machine-defining part.
   componentSmithing(

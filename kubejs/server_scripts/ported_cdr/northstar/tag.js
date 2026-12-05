@@ -139,7 +139,7 @@ const dreadEntities = [
 ];
 
 ServerEvents.tags('entity_type', (e) => {
-  e.add('northstar:can_survive_cold', '#createdelight:can_survive_northstar');
+  e.add('northstar:can_survive_cold', '#createdelightcore:can_survive_northstar');
   e.add('northstar:can_survive_cold', europanAbyssalEntities);
   e.add('northstar:can_survive_cold', cataclysmEuropanAquaticEntities);
   e.add('northstar:can_survive_cold', lunarFarsideEntities);
@@ -148,10 +148,10 @@ ServerEvents.tags('entity_type', (e) => {
   e.add('northstar:can_survive_cold', cataclysmMercuryArenaEntities);
   e.add('northstar:can_survive_cold', cataclysmEuropanPrisonEntities);
   e.add('northstar:can_survive_cold', dreadEntities);
-  e.add('northstar:can_survive_heat', '#createdelight:can_survive_northstar');
+  e.add('northstar:can_survive_heat', '#createdelightcore:can_survive_northstar');
   e.add('northstar:can_survive_heat', cataclysmMercuryArenaEntities);
   e.add('northstar:can_survive_heat', cataclysmVenusPyramidEntities);
-  e.add('northstar:doesnt_require_oxygen', '#createdelight:can_survive_northstar');
+  e.add('northstar:doesnt_require_oxygen', '#createdelightcore:can_survive_northstar');
   e.add('northstar:doesnt_require_oxygen', europanAbyssalEntities);
   e.add('northstar:doesnt_require_oxygen', europanAbyssalOxygenEntities);
   e.add('northstar:doesnt_require_oxygen', cataclysmEuropanAquaticEntities);
@@ -162,7 +162,7 @@ ServerEvents.tags('entity_type', (e) => {
   e.add('northstar:doesnt_require_oxygen', cataclysmVenusPyramidEntities);
   e.add('northstar:doesnt_require_oxygen', cataclysmEuropanPrisonEntities);
   e.add('northstar:doesnt_require_oxygen', dreadEntities);
-  e.add('createdelight:can_survive_northstar', [
+  e.add('createdelightcore:can_survive_northstar', [
     'iceandfire:mob_skull',
     'iceandfire:cyclops',
     'minecraft:sheep',

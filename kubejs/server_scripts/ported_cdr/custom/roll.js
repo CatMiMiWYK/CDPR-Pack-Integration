@@ -7,7 +7,7 @@ ServerEvents.recipes((e) => {
   function cutting_roll(input, output) {
     e.recipes.create
       .cutting(Item.of(output, 3), input)
-      .id(`createdelight:cutting/${output.split(':')[1]}_roll`);
+      .id(`createdelightcore:cutting/${output.split(':')[1]}_roll`);
     cutting(e, input, Item.of(output, 3));
   }
   /**
@@ -17,8 +17,8 @@ ServerEvents.recipes((e) => {
    */
   function sushi(input, output) {
     e.recipes.create
-      .deploying(output, ['createdelight:empty_riceball', input])
-      .id(`createdelight:deploying/sushi/${output.split(':')[1]}`);
+      .deploying(output, ['createdelightcore:empty_riceball', input])
+      .id(`createdelightcore:deploying/sushi/${output.split(':')[1]}`);
   }
   /**
    *
@@ -26,15 +26,15 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function gunkan(input, output) {
-    let iner = 'createdelight:incomplete_gunkan';
+    let iner = 'createdelightcore:incomplete_gunkan';
     e.recipes.create
-      .sequenced_assembly(output, 'createdelight:empty_riceball', [
+      .sequenced_assembly(output, 'createdelightcore:empty_riceball', [
         e.recipes.create.deploying(iner, [iner, input]),
         e.recipes.create.deploying(iner, [iner, 'minecraft:dried_kelp']),
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id(`createdelight:sequenced_assembly/gunkan/${output.split(':')[1]}`);
+      .id(`createdelightcore:sequenced_assembly/gunkan/${output.split(':')[1]}`);
   }
   /**
    *
@@ -42,15 +42,15 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function nigiri(input, output) {
-    let iner = 'createdelight:incomplete_nigiri';
+    let iner = 'createdelightcore:incomplete_nigiri';
     e.recipes.create
-      .sequenced_assembly(output, 'createdelight:empty_riceball', [
+      .sequenced_assembly(output, 'createdelightcore:empty_riceball', [
         e.recipes.create.deploying(iner, [iner, input]),
         e.recipes.create.deploying(iner, [iner, 'minecraft:dried_kelp']),
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id(`createdelight:sequenced_assembly/nigiri/${output.split(':')[1]}`);
+      .id(`createdelightcore:sequenced_assembly/nigiri/${output.split(':')[1]}`);
   }
   /**
    *
@@ -58,16 +58,16 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function hosomaki(ingredient, output) {
-    let iner = 'createdelight:incomplete_hosomaki';
+    let iner = 'createdelightcore:incomplete_hosomaki';
     e.recipes.create
       .sequenced_assembly(output, 'minecraft:dried_kelp', [
         e.recipes.create.deploying(iner, [iner, ingredient]),
         e.recipes.create.filling(iner, [iner, Fluid.of('northeast_china_delight:soy_sauce', 250)]),
-        e.recipes.create.deploying(iner, [iner, 'createdelight:empty_riceball']),
+        e.recipes.create.deploying(iner, [iner, 'createdelightcore:empty_riceball']),
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id(`createdelight:sequenced_assembly/hosomaki/${output.split(':')[1]}`);
+      .id(`createdelightcore:sequenced_assembly/hosomaki/${output.split(':')[1]}`);
   }
   /**
    *
@@ -75,7 +75,7 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function futomaki(ingredients, output) {
-    let iner = 'createdelight:incomplete_futomaki';
+    let iner = 'createdelightcore:incomplete_futomaki';
     let recipes = [];
     ingredients.forEach((ingredient) => {
       recipes.push(e.recipes.create.deploying(iner, [iner, ingredient]));
@@ -83,27 +83,27 @@ ServerEvents.recipes((e) => {
     recipes.push(
       e.recipes.create.filling(iner, [iner, Fluid.of('northeast_china_delight:soy_sauce', 250)])
     );
-    recipes.push(e.recipes.create.deploying(iner, [iner, 'createdelight:empty_riceball']));
-    recipes.push(e.recipes.create.deploying(iner, [iner, 'createdelight:empty_riceball']));
+    recipes.push(e.recipes.create.deploying(iner, [iner, 'createdelightcore:empty_riceball']));
+    recipes.push(e.recipes.create.deploying(iner, [iner, 'createdelightcore:empty_riceball']));
     // recipes.push(e.recipes.create.deploying(iner, [iner, base]))
     e.recipes.create
       .sequenced_assembly(output, 'minecraft:dried_kelp', recipes)
       .transitionalItem(iner)
       .loops(1)
-      .id(`createdelight:sequenced_assembly/futomaki/${output.split(':')[1]}`);
+      .id(`createdelightcore:sequenced_assembly/futomaki/${output.split(':')[1]}`);
   }
 
-  e.replaceInput({}, 'farmersdelight:cooked_rice', 'createdelight:empty_riceball');
+  e.replaceInput({}, 'farmersdelight:cooked_rice', 'createdelightcore:empty_riceball');
   e.recipes.kubejs
-    .shapeless('createdelight:empty_riceball', 'farmersdelight:cooked_rice')
+    .shapeless('createdelightcore:empty_riceball', 'farmersdelight:cooked_rice')
     .replaceIngredient({ item: 'farmersdelight:cooked_rice' }, 'minecraft:bowl')
-    .id('createdelight:empty_riceball_from_cooked_rice');
+    .id('createdelightcore:empty_riceball_from_cooked_rice');
   e.recipes.kubejs
-    .shapeless('farmersdelight:cooked_rice', ['createdelight:empty_riceball', 'minecraft:bowl'])
-    .id('createdelight:cooked_rice_from_empty_riceball');
+    .shapeless('farmersdelight:cooked_rice', ['createdelightcore:empty_riceball', 'minecraft:bowl'])
+    .id('createdelightcore:cooked_rice_from_empty_riceball');
   e.recipes.minecraft
-    .smoking('createdelight:empty_riceball', 'farmersdelight:rice')
-    .id('createdelight:empty_riceball_from_rice');
+    .smoking('createdelightcore:empty_riceball', 'farmersdelight:rice')
+    .id('createdelightcore:empty_riceball_from_rice');
 
   cutting_roll('culturaldelights:midori_roll', 'culturaldelights:midori_roll_slice');
   cutting_roll('culturaldelights:chicken_roll', 'culturaldelights:chicken_roll_slice');
@@ -119,7 +119,7 @@ ServerEvents.recipes((e) => {
   cutting_roll('youkaishomecoming:salmon_futomaki', 'youkaishomecoming:salmon_futomaki_slice');
   cutting_roll('youkaishomecoming:egg_futomaki', 'youkaishomecoming:egg_futomaki_slice');
   cutting_roll('youkaishomecoming:rainbow_futomaki', 'youkaishomecoming:rainbow_futomaki_slice');
-  cutting_roll('alexscaves:deep_sea_sushi_roll', 'createdelight:deep_sea_sushi_roll_slice');
+  cutting_roll('alexscaves:deep_sea_sushi_roll', 'createdelightcore:deep_sea_sushi_roll_slice');
   cutting_roll('youkaishomecoming:california_roll', 'youkaishomecoming:california_roll_slice');
   cutting_roll('youkaishomecoming:volcano_roll', 'youkaishomecoming:volcano_roll_slice');
   cutting_roll(
@@ -130,7 +130,7 @@ ServerEvents.recipes((e) => {
   cutting_roll('youkaishomecoming:rainbow_roll', 'youkaishomecoming:rainbow_roll_slice');
 
   sushi('crabbersdelight:pufferfish_slice', '2x culturaldelights:pufferfish_roll');
-  sushi('crabbersdelight:cooked_pufferfish_slice', '2x createdelight:fugu_roll');
+  sushi('crabbersdelight:cooked_pufferfish_slice', '2x createdelightcore:fugu_roll');
   sushi('farmersdelight:salmon_slice', '2x farmersdelight:salmon_roll');
   sushi('farmersdelight:cod_slice', '2x farmersdelight:cod_roll');
   sushi('#forge:raw_clam', '2x collectorsreap:clam_roll');
@@ -138,7 +138,7 @@ ServerEvents.recipes((e) => {
   sushi('#forge:raw_fishes/tuna', '2x youkaishomecoming:tuna_nigiri');
   sushi('youkaishomecoming:otoro', '2x youkaishomecoming:otoro_nigiri');
   sushi('#forge:tropical', '2x culturaldelights:tropical_roll');
-  sushi('#createdelight:raw_radgill', '2x createdelight:radgill_sushi');
+  sushi('#createdelightcore:raw_radgill', '2x createdelightcore:radgill_sushi');
 
   gunkan('collectorsreap:uni', '2x collectorsreap:uni_roll');
   gunkan('#forge:roe', '2x youkaishomecoming:tobiko_gunkan');
@@ -222,10 +222,10 @@ ServerEvents.recipes((e) => {
     'alexscaves:deep_sea_sushi_roll'
   );
   {
-    let iner = 'createdelight:incomplete_california';
+    let iner = 'createdelightcore:incomplete_california';
     e.recipes.create
-      .sequenced_assembly('youkaishomecoming:california_roll', 'createdelight:empty_riceball', [
-        e.recipes.create.deploying(iner, [iner, 'createdelight:empty_riceball']),
+      .sequenced_assembly('youkaishomecoming:california_roll', 'createdelightcore:empty_riceball', [
+        e.recipes.create.deploying(iner, [iner, 'createdelightcore:empty_riceball']),
         e.recipes.create.deploying(iner, [iner, 'minecraft:dried_kelp']),
         e.recipes.create.filling(iner, [iner, Fluid.of('create_bic_bit:mayonnaise', 250)]),
         e.recipes.create.deploying(iner, [iner, 'youkaishomecoming:imitation_crab']),
@@ -234,14 +234,14 @@ ServerEvents.recipes((e) => {
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id('createdelight:sequenced_assembly/california_roll');
+      .id('createdelightcore:sequenced_assembly/california_roll');
   }
   e.recipes.create
     .deploying('youkaishomecoming:roe_california_roll', [
       'youkaishomecoming:california_roll',
       '#forge:roe',
     ])
-    .id('createdelight:deploying/roe_california_roll');
+    .id('createdelightcore:deploying/roe_california_roll');
   {
     let iner = 'youkaishomecoming:california_roll';
     e.recipes.create
@@ -253,7 +253,7 @@ ServerEvents.recipes((e) => {
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id('createdelight:sequenced_assembly/volcano_roll');
+      .id('createdelightcore:sequenced_assembly/volcano_roll');
   }
   {
     let iner = 'youkaishomecoming:roe_california_roll';
@@ -265,7 +265,7 @@ ServerEvents.recipes((e) => {
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id('createdelight:sequenced_assembly/rainbow_roll');
+      .id('createdelightcore:sequenced_assembly/rainbow_roll');
   }
   {
     let iner = 'youkaishomecoming:roe_california_roll';
@@ -277,6 +277,6 @@ ServerEvents.recipes((e) => {
       ])
       .transitionalItem(iner)
       .loops(1)
-      .id('createdelight:sequenced_assembly/salmon_lover_roll');
+      .id('createdelightcore:sequenced_assembly/salmon_lover_roll');
   }
 });

@@ -34,14 +34,14 @@ ServerEvents.tags('item', (e) => {
     'festival_delicacies:eggplant_seeds',
     'culturaldelights:eggplant_seeds',
     'neapolitan:strawberry_pips',
-    'createdelight:adzuki_beans_seed'
+    'createdelightcore:adzuki_beans_seed'
   );
   e.add('eclipticseasons:crops/spring_autumn_winter', 'festival_delicacies:chinese_cabbage_seeds');
 
   e.add(
     'eclipticseasons:crops/spring_summer_autumn',
     'festival_delicacies:garlic_chive_seeds',
-    'createdelight:artemisia_argyi_seed'
+    'createdelightcore:artemisia_argyi_seed'
   );
 
   e.add(

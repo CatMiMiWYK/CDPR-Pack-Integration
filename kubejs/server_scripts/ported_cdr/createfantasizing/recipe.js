@@ -14,7 +14,7 @@ ServerEvents.recipes((e) => {
       B: 'create_sa:hydraulic_engine',
       C: 'create:sturdy_sheet',
     })
-    .id('createdelight:sturdy_conduit');
+    .id('createdelightcore:sturdy_conduit');
 
   kubejs
     .shaped('create_fantasizing:sturdy_heavy_core', ['A', 'B', 'C'], {
@@ -22,7 +22,7 @@ ServerEvents.recipes((e) => {
       B: 'create_sa:heat_engine',
       C: 'create:sturdy_sheet',
     })
-    .id('createdelight:sturdy_heavy_core');
+    .id('createdelightcore:sturdy_heavy_core');
 
   kubejs
     .shaped('create_fantasizing:transporter', ['A', 'B', 'C'], {
@@ -30,7 +30,7 @@ ServerEvents.recipes((e) => {
       B: 'create_sa:heat_engine',
       C: 'create:brass_funnel',
     })
-    .id('createdelight:transporter');
+    .id('createdelightcore:transporter');
   {
     let iner = 'create_fantasizing:incomplete_compact_hydraulic_engine';
     create
@@ -44,7 +44,7 @@ ServerEvents.recipes((e) => {
       )
       .loops(8)
       .transitionalItem(iner)
-      .id('createdelight:compact_hydraulic_engine');
+      .id('createdelightcore:compact_hydraulic_engine');
   }
 
   {
@@ -55,11 +55,11 @@ ServerEvents.recipes((e) => {
         'create_fantasizing:sturdy_heavy_core',
         [
           create.deploying(iner, [iner, '#forge:gems/fluix']),
-          create.filling(iner, [iner, Fluid.of('createdelight:spent_liquor', 250)]),
+          create.filling(iner, [iner, Fluid.of('createdelightcore:spent_liquor', 250)]),
         ]
       )
       .loops(8)
       .transitionalItem(iner)
-      .id('createdelight:compact_wind_engine');
+      .id('createdelightcore:compact_wind_engine');
   }
 });

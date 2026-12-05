@@ -33,8 +33,8 @@ ServerEvents.recipes((e) => {
       Fluid.of('luncheonmeatsdelight:flesh_mud', 250),
       'minecraft:sugar',
     ])
-    .id('createdelight:squeezing/raw_sausage');
+    .id('createdelightcore:squeezing/raw_sausage');
   e.recipes.kubejs
     .shapeless('mynethersdelight:hotdog', ['#forge:sausage/cooked', '#forge:bread'])
-    .id('createdelight:hotdog');
+    .id('createdelightcore:hotdog');
 });

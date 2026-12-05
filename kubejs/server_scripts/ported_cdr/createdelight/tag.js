@@ -4,7 +4,7 @@ ServerEvents.tags('minecraft:block', (e) => {
     'createdelightcore:luna_soil',
     'createdelightcore:phantom_compost',
   ]);
-  e.add('minecraft:crops', ['createdelight:graycotton']);
+  e.add('minecraft:crops', ['createdelightcore:graycotton']);
   e.add('createdelightcore:phantom_compost_activators', [
     'createdelightcore:luna_soil',
     'createdelightcore:luna_soil_farmland',
@@ -20,9 +20,9 @@ ServerEvents.tags('minecraft:block', (e) => {
 
 ServerEvents.tags('minecraft:item', (e) => {
   // 锻造钢锭 - 添加到 forge:ingots 标签
-  e.add('neoforge:ingots', ['createdelight:forged_steel_ingot']);
-  e.add('neoforge:ingots/forged_steel', ['createdelight:forged_steel_ingot']);
+  e.add('neoforge:ingots', ['createdelightcore:forged_steel_ingot']);
+  e.add('neoforge:ingots/forged_steel', ['createdelightcore:forged_steel_ingot']);
   // 锻造钢板 - 添加到 forge:plates 标签
-  e.add('neoforge:plates', ['createdelight:forged_steel_sheet']);
-  e.add('neoforge:plates/forged_steel', ['createdelight:forged_steel_sheet']);
+  e.add('neoforge:plates', ['createdelightcore:forged_steel_sheet']);
+  e.add('neoforge:plates/forged_steel', ['createdelightcore:forged_steel_sheet']);
 });

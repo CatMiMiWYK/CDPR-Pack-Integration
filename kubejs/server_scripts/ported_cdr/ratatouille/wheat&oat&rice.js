@@ -66,21 +66,21 @@ ServerEvents.recipes((e) => {
   );
   // 蛋液适配
   e.recipes.create
-    .emptying([Fluid.of('createdelight:egg_yolk', 250), 'ratatouille:egg_shell'], '#forge:eggs')
-    .id('createdelight:emptying/yolk');
+    .emptying([Fluid.of('createdelightcore:egg_yolk', 250), 'ratatouille:egg_shell'], '#forge:eggs')
+    .id('createdelightcore:emptying/yolk');
   e.recipes.create
     .emptying(
-      [Fluid.of('createdelight:egg_yolk', 1000), 'ratatouille:egg_shell'],
+      [Fluid.of('createdelightcore:egg_yolk', 1000), 'ratatouille:egg_shell'],
       '#forge:bigger_eggs'
     )
-    .id('createdelight:emptying/more_yolk');
+    .id('createdelightcore:emptying/more_yolk');
   //人工蛋液适配
   e.recipes.create
-    .mixing(Fluid.of('createdelight:artificial_egg_yolk', 250), [
-      Fluid.of('createdelight:soya_milk', 250),
+    .mixing(Fluid.of('createdelightcore:artificial_egg_yolk', 250), [
+      Fluid.of('createdelightcore:soya_milk', 250),
       Fluid.of('createdelightcore:slime', 30),
     ])
-    .id('createdelight:mixing/artificial_egg_yolk');
+    .id('createdelightcore:mixing/artificial_egg_yolk');
   // 面团相关
   // 恶魂面团
   e.recipes.kubejs
@@ -90,26 +90,26 @@ ServerEvents.recipes((e) => {
       'mynethersdelight:ghasmati',
       '#forge:eggs',
     ])
-    .id('createdelight:crafting/ghast_dough_manual_only');
+    .id('createdelightcore:crafting/ghast_dough_manual_only');
   e.recipes.create
     .mixing('mynethersdelight:ghast_dough', [
       FluidIngredients('neoforge:egg_yolk', 100),
       'mynethersdelight:ghasmati',
     ])
-    .id('createdelight:mixing/ghast_dough');
+    .id('createdelightcore:mixing/ghast_dough');
   // 燕麦面团
   e.recipes.create
     .mixing('vintagedelight:oat_dough', [
       FluidIngredients('neoforge:egg_yolk', 50),
       'vintagedelight:raw_oats',
     ])
-    .id('createdelight:mixing/oat_dough');
+    .id('createdelightcore:mixing/oat_dough');
   e.recipes.minecraft
-    .smoking('createdelight:oat_bread', 'vintagedelight:oat_dough')
-    .id('createdelight:bread_from_smoking');
+    .smoking('createdelightcore:oat_bread', 'vintagedelight:oat_dough')
+    .id('createdelightcore:bread_from_smoking');
   e.recipes.minecraft
-    .smelting('createdelight:oat_bread', 'vintagedelight:oat_dough')
-    .id('createdelight:bread_from_smelting');
+    .smelting('createdelightcore:oat_bread', 'vintagedelight:oat_dough')
+    .id('createdelightcore:bread_from_smelting');
   // 燕麦相关食物合成
   e.replaceInput(
     { id: 'vintagedelight:fruity_granola_bar' },
@@ -150,5 +150,5 @@ ServerEvents.recipes((e) => {
       1.0,
       200
     )
-    .id('createdelight:cooking/mangosteen_cake');
+    .id('createdelightcore:cooking/mangosteen_cake');
 });

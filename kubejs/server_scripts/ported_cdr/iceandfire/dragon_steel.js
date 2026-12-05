@@ -38,51 +38,51 @@ ServerEvents.recipes((e) => {
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_fire_steel', 90), [
       Fluid.of('createdelightcore:molten_martian_steel', 90),
-      Fluid.of('createdelight:fire_dragon_blood', 250),
+      Fluid.of('createdelightcore:fire_dragon_blood', 250),
       '#iceandfire:scales/dragon/fire',
     ])
     .heatRequirement('superheated')
-    .id('createdelight:alloying/molten_fire_steel');
+    .id('createdelightcore:alloying/molten_fire_steel');
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_ice_steel', 90), [
       Fluid.of('createdelightcore:molten_martian_steel', 90),
-      Fluid.of('createdelight:ice_dragon_blood', 250),
+      Fluid.of('createdelightcore:ice_dragon_blood', 250),
       '#iceandfire:scales/dragon/ice',
     ])
     .heatRequirement('superheated')
-    .id('createdelight:alloying/molten_ice_steel');
+    .id('createdelightcore:alloying/molten_ice_steel');
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_lightning_steel', 90), [
       Fluid.of('createdelightcore:molten_martian_steel', 90),
-      Fluid.of('createdelight:lightning_dragon_blood', 250),
+      Fluid.of('createdelightcore:lightning_dragon_blood', 250),
       '#iceandfire:scales/dragon/lightning',
     ])
     .heatRequirement('superheated')
-    .id('createdelight:alloying/molten_lightning_steel');
+    .id('createdelightcore:alloying/molten_lightning_steel');
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_fire_steel', 180), [
       Fluid.of('createdelightcore:molten_fire_steel', 90),
-      Fluid.of('createdelight:fire_dragon_blood', 250),
-      'createdelight:forged_steel_ingot',
+      Fluid.of('createdelightcore:fire_dragon_blood', 250),
+      'createdelightcore:forged_steel_ingot',
     ])
     .heatRequirement('superheated')
-    .id('createdelight:alloying/molten_fire_steel_2');
+    .id('createdelightcore:alloying/molten_fire_steel_2');
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_ice_steel', 180), [
       Fluid.of('createdelightcore:molten_ice_steel', 90),
-      Fluid.of('createdelight:ice_dragon_blood', 250),
-      'createdelight:forged_steel_ingot',
+      Fluid.of('createdelightcore:ice_dragon_blood', 250),
+      'createdelightcore:forged_steel_ingot',
     ])
     .heatRequirement('superheated')
-    .id('createdelight:alloying/molten_ice_steel_2');
+    .id('createdelightcore:alloying/molten_ice_steel_2');
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_lightning_steel', 180), [
       Fluid.of('createdelightcore:molten_lightning_steel', 90),
-      Fluid.of('createdelight:lightning_dragon_blood', 250),
-      'createdelight:forged_steel_ingot',
+      Fluid.of('createdelightcore:lightning_dragon_blood', 250),
+      'createdelightcore:forged_steel_ingot',
     ])
     .heatRequirement('superheated')
-    .id('createdelight:alloying/molten_lightning_steel_2');
+    .id('createdelightcore:alloying/molten_lightning_steel_2');
 
   // 三流体扩产必须用 alloying：工业坩埚的 bulk_melting 不接受任何流体输入
   // （BulkMeltingRecipe#getMaxFluidInputCount 为 0，且其匹配要求坩埚物品槽中存在物品），
@@ -92,27 +92,27 @@ ServerEvents.recipes((e) => {
     .alloying(Fluid.of('createdelightcore:molten_fire_steel', 180), [
       Fluid.of('createdelightcore:molten_fire_steel', 90),
       Fluid.of('createdelightcore:molten_forged_steel', 90),
-      Fluid.of('createdelight:fire_dragon_blood', 250),
+      Fluid.of('createdelightcore:fire_dragon_blood', 250),
     ])
     .heatRequirement('superheated')
     .processingTime(160)
-    .id('createdelight:alloying/molten_fire_steel_from_three_fluids');
+    .id('createdelightcore:alloying/molten_fire_steel_from_three_fluids');
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_ice_steel', 180), [
       Fluid.of('createdelightcore:molten_ice_steel', 90),
       Fluid.of('createdelightcore:molten_forged_steel', 90),
-      Fluid.of('createdelight:ice_dragon_blood', 250),
+      Fluid.of('createdelightcore:ice_dragon_blood', 250),
     ])
     .heatRequirement('superheated')
     .processingTime(160)
-    .id('createdelight:alloying/molten_ice_steel_from_three_fluids');
+    .id('createdelightcore:alloying/molten_ice_steel_from_three_fluids');
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_lightning_steel', 180), [
       Fluid.of('createdelightcore:molten_lightning_steel', 90),
       Fluid.of('createdelightcore:molten_forged_steel', 90),
-      Fluid.of('createdelight:lightning_dragon_blood', 250),
+      Fluid.of('createdelightcore:lightning_dragon_blood', 250),
     ])
     .heatRequirement('superheated')
     .processingTime(160)
-    .id('createdelight:alloying/molten_lightning_steel_from_three_fluids');
+    .id('createdelightcore:alloying/molten_lightning_steel_from_three_fluids');
 });

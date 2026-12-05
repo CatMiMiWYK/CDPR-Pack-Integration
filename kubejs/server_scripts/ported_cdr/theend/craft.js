@@ -11,11 +11,11 @@ ServerEvents.recipes((e) => {
         'ends_delight:dried_endermite_meat',
         'ends_delight:chorus_sauce',
         '#forge:mushrooms',
-        'createdelight:vermicelli',
+        'createdelightcore:vermicelli',
       ],
       'ends_delight:ender_noodle',
       1.0,
       200
     )
-    .id('createdelight:food/ender_noodle');
+    .id('createdelightcore:food/ender_noodle');
 });

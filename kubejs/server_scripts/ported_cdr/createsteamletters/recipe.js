@@ -37,7 +37,7 @@ ServerEvents.recipes((e) => {
       'create:fluid_tank',
       Fluid.of('createmetallurgy:molten_bronze', 270),
     ])
-    .id('createdelight:bronze_boiler');
+    .id('createdelightcore:bronze_boiler');
 
   const solidFuels = [
     ['minecraft:blaze_rod', 2400, false],
@@ -48,7 +48,7 @@ ServerEvents.recipes((e) => {
     ['createmetallurgy:coke_block', 18000, false],
     // 压块配方用 1000 mB 动物油，注液配方用 50 mB 混合燃料。
     ['northeast_china_delight:animal_oil_block', 5000, false],
-    ['createdelight:fuel_hotcream', 3000, true],
+    ['createdelightcore:fuel_hotcream', 3000, true],
   ];
   solidFuels.forEach((fuel) => {
     const [item, burnTime, superheated] = fuel;
@@ -56,23 +56,23 @@ ServerEvents.recipes((e) => {
     const name = item.split(':')[1];
     steam_letters
       .solid_fuel(item, burnTime, superheated)
-      .id(`createdelight:steam_letters/solid_fuel/${name}`);
+      .id(`createdelightcore:steam_letters/solid_fuel/${name}`);
   });
   steam_letters
     .solid_fuel('#forge:gems/diamond', 1200, true)
-    .id('createdelight:steam_letters/solid_fuel/diamond');
+    .id('createdelightcore:steam_letters/solid_fuel/diamond');
   steam_letters
     .solid_fuel('#forge:storage_blocks/diamond', 10800, true)
-    .id('createdelight:steam_letters/solid_fuel/diamond_block');
+    .id('createdelightcore:steam_letters/solid_fuel/diamond_block');
 
   // 流体、每桶时长（tick）、是否超级燃烧、可作为固体燃料的桶。
   // 时长取自 Create Liquid Fuel 的熔岩默认值及本包 kubejs/data/*/blaze_burner_fuel/。
   const fluidFuels = [
     ['#minecraft:lava', 20000, false, 'minecraft:lava_bucket'],
-    ['createdelight:cryo_fuel', 30000, true, 'createdelight:cryo_fuel_bucket'],
-    ['createdelight:ethylene_fluid', 30000, false, 'createdelight:ethylene_fluid_bucket'],
-    ['createdelight:fuel_mixtures', 60000, true, 'createdelight:fuel_mixtures_bucket'],
-    ['createdelight:lubricating_oil', 10000, false, 'createdelight:lubricating_oil_bucket'],
+    ['createdelightcore:cryo_fuel', 30000, true, 'createdelightcore:cryo_fuel_bucket'],
+    ['createdelightcore:ethylene_fluid', 30000, false, 'createdelightcore:ethylene_fluid_bucket'],
+    ['createdelightcore:fuel_mixtures', 60000, true, 'createdelightcore:fuel_mixtures_bucket'],
+    ['createdelightcore:lubricating_oil', 10000, false, 'createdelightcore:lubricating_oil_bucket'],
     ['createdieselgenerators:biodiesel', 20000, true, 'createdieselgenerators:biodiesel_bucket'],
     ['createdieselgenerators:crude_oil', 10000, false, 'createdieselgenerators:crude_oil_bucket'],
     ['createdieselgenerators:diesel', 40000, true, 'createdieselgenerators:diesel_bucket'],
@@ -89,12 +89,12 @@ ServerEvents.recipes((e) => {
     const name = fluid.split(':')[1];
     steam_letters
       .fluid_fuel(fluid, burnTime, superheated)
-      .id(`createdelight:steam_letters/fluid_fuel/${name}`);
+      .id(`createdelightcore:steam_letters/fluid_fuel/${name}`);
 
     if (bucket && Item.exists(bucket)) {
       steam_letters
         .solid_fuel(bucket, burnTime, superheated)
-        .id(`createdelight:steam_letters/solid_fuel/${name}_bucket`);
+        .id(`createdelightcore:steam_letters/solid_fuel/${name}_bucket`);
     }
   });
 });
@@ -104,29 +104,4 @@ ServerEvents.tags('item', (e) => {
   e.remove('steam_letters:superheated_fuel', '#forge:storage_blocks/coal_coke');
 });
 
-ServerEvents.highPriorityData((e) => {
-  if (!Platform.isLoaded('steam_letters') || !Platform.isLoaded('northeast_china_delight')) return;
-
-  // 植物油瓶、动物油瓶和辣椒油瓶的对应流体均为 5 tick/mB，Damage 为已用的 mB。
-  // 用原生配方 JSON 保留 Damage 条件，Steam Letters 的 KubeJS 原料写入器只保留物品或标签。
-  const oilBottles = ['cooking_oil', 'animal_oil', 'chili_oil'];
-  oilBottles.forEach((name) => {
-    for (let usedMb = 0; usedMb <= 250; usedMb++) {
-      e.addJson(
-        `createdelight:recipes/steam_letters/solid_fuel/${name}_bottle/damage_${usedMb}.json`,
-        {
-          type: 'steam_letters:solid_fuel',
-          ingredients: [
-            {
-              type: 'neoforge:partial_nbt',
-              item: `northeast_china_delight:${name}`,
-              nbt: `{Damage:${usedMb}}`,
-            },
-          ],
-          processingTime: (250 - usedMb) * 5,
-          results: [],
-        }
-      );
-    }
-  });
-});
+// [CDPort 1.21] ServerEvents.highPriorityData 在本版本不存在，KubeJS 会记 Unknown event 错误，此段已停用

@@ -2,7 +2,7 @@ BlockEvents.broken((e) => {
   const { player, block } = e;
 
   // player.tell("start")
-  if (!block.hasTag('createdelight:cluster_mineable')) return;
+  if (!block.hasTag('createdelightcore:cluster_mineable')) return;
   if (player == null || !player.player || player.fake) return;
   let y = block.pos.y;
   function linear(val, start, end) {
@@ -40,5 +40,5 @@ BlockEvents.broken((e) => {
 });
 
 ServerEvents.tags('minecraft:block', (e) => [
-  e.add('createdelight:cluster_mineable', '#forge:stone', 'minecraft:netherrack'),
+  e.add('createdelightcore:cluster_mineable', '#forge:stone', 'minecraft:netherrack'),
 ]);

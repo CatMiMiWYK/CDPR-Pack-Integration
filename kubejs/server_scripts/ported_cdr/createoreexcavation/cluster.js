@@ -3,65 +3,65 @@ ServerEvents.recipes((event) => {
   event.remove({ mod: 'createoreexcavation', type: 'createoreexcavation:drilling' });
   //主世界金属矿簇
   event.recipes.createoreexcavation
-    .vein('{"text": "主世界金属矿簇"}', 'createdelight:overworld_metal_ore_cluster')
+    .vein('{"text": "主世界金属矿簇"}', 'createdelightcore:overworld_metal_ore_cluster')
     .placement(64, 8, 114514)
     .biomeWhitelist('minecraft:is_overworld')
-    .id('createdelight:overworld_metal_ore_cluster_ore');
+    .id('createdelightcore:overworld_metal_ore_cluster_ore');
 
   //主世界贵金属矿簇
   event.recipes.createoreexcavation
-    .vein('{"text": "主世界贵金属矿簇"}', 'createdelight:overworld_noble_metal_ore_cluster')
+    .vein('{"text": "主世界贵金属矿簇"}', 'createdelightcore:overworld_noble_metal_ore_cluster')
     .placement(128, 16, 721)
     .biomeWhitelist('minecraft:is_overworld')
-    .id('createdelight:overworld_noble_metal_ore_cluster_ore');
+    .id('createdelightcore:overworld_noble_metal_ore_cluster_ore');
 
   //下界矿簇
   event.recipes.createoreexcavation
-    .vein('{"text": "下界矿簇"}', 'createdelight:nether_ore_cluster')
+    .vein('{"text": "下界矿簇"}', 'createdelightcore:nether_ore_cluster')
     .placement(64, 8, 114514)
     .biomeWhitelist('minecraft:is_nether')
-    .id('createdelight:nether_ore_cluster');
+    .id('createdelightcore:nether_ore_cluster');
 
   //月球矿簇
   event.recipes.createoreexcavation
-    .vein('{"text": "月球矿簇"}', 'createdelight:moon_ore_cluster')
+    .vein('{"text": "月球矿簇"}', 'createdelightcore:moon_ore_cluster')
     .placement(64, 8, 114514)
     .biomeWhitelist('northstar:moon_biomes')
-    .id('createdelight:moon_ore_cluster_ore');
+    .id('createdelightcore:moon_ore_cluster_ore');
 
   //火星矿簇
   event.recipes.createoreexcavation
-    .vein('{"text": "火星矿簇"}', 'createdelight:mars_ore_cluster')
+    .vein('{"text": "火星矿簇"}', 'createdelightcore:mars_ore_cluster')
     .placement(64, 8, 114514)
     .biomeWhitelist('northstar:mars_biomes')
-    .id('createdelight:mars_ore_cluster_ore');
+    .id('createdelightcore:mars_ore_cluster_ore');
 
   //火星宝石矿簇
   // event.recipes.createoreexcavation
-  //   .vein('{"text": "火星宝石矿簇"}', "createdelight:mars_gemstone_cluster")
+  //   .vein('{"text": "火星宝石矿簇"}', "createdelightcore:mars_gemstone_cluster")
   //   .placement(128, 16, 721)
-  //   .biomeWhitelist("createdelight:is_mars")
-  //   .id("createdelight:mars_gemstone_cluster_ore");
+  //   .biomeWhitelist("createdelightcore:is_mars")
+  //   .id("createdelightcore:mars_gemstone_cluster_ore");
 
   //水星矿簇
   event.recipes.createoreexcavation
-    .vein('{"text": "水星矿簇"}', 'createdelight:mercury_ore_cluster')
+    .vein('{"text": "水星矿簇"}', 'createdelightcore:mercury_ore_cluster')
     .placement(64, 8, 114514)
     .biomeWhitelist('northstar:mercury_biomes')
-    .id('createdelight:mercury_ore_cluster_ore');
+    .id('createdelightcore:mercury_ore_cluster_ore');
 
   //金星矿簇
   event.recipes.createoreexcavation
-    .vein('{"text": "金星矿簇"}', 'createdelight:venus_ore_cluster')
+    .vein('{"text": "金星矿簇"}', 'createdelightcore:venus_ore_cluster')
     .placement(128, 16, 721)
     .biomeWhitelist('northstar:venus_biomes')
-    .id('createdelight:venus_ore_cluster_ore');
+    .id('createdelightcore:venus_ore_cluster_ore');
   //霜原星矿簇
   // event.recipes.createoreexcavation
-  //   .vein('{"text": "霜原星矿簇"}', "createdelight:glacio_ore_cluster")
+  //   .vein('{"text": "霜原星矿簇"}', "createdelightcore:glacio_ore_cluster")
   //   .placement(128, 16, 721)
-  //   .biomeWhitelist("createdelight:is_glacio")
-  //   .id("createdelight:glacio_ore_cluster_ore");
+  //   .biomeWhitelist("createdelightcore:is_glacio")
+  //   .id("createdelightcore:glacio_ore_cluster_ore");
   /**
    *
    * @param {OutputItem_|OutputItem_[]} output //矿脉产出
@@ -73,8 +73,8 @@ ServerEvents.recipes((event) => {
    */
   function drilling(output, veinId, baseFluid, baseStress, baseProcessingTime, level) {
     let fluidArr = [
-      'createdelight:ice_lubricating_oil',
-      'createdelight:lubricating_oil',
+      'createdelightcore:ice_lubricating_oil',
+      'createdelightcore:lubricating_oil',
       baseFluid,
     ];
     let l = fluidArr.length + 1 - level;
@@ -94,66 +94,66 @@ ServerEvents.recipes((event) => {
         .fluid(fluid)
         .drill(drill[index])
         .stress(baseStress * stressMulti[index])
-        .id(`createdelight:${output.split(':')[1]}_using_${fluid.id.split(':')[1]}`);
+        .id(`createdelightcore:${output.split(':')[1]}_using_${fluid.id.split(':')[1]}`);
     }
   }
 
   drilling(
-    'createdelight:overworld_metal_ore_cluster',
-    'createdelight:overworld_metal_ore_cluster_ore',
+    'createdelightcore:overworld_metal_ore_cluster',
+    'createdelightcore:overworld_metal_ore_cluster_ore',
     Fluid.water(500),
     1024,
     8000,
     1
   );
   drilling(
-    'createdelight:overworld_noble_metal_ore_cluster',
-    'createdelight:overworld_noble_metal_ore_cluster_ore',
+    'createdelightcore:overworld_noble_metal_ore_cluster',
+    'createdelightcore:overworld_noble_metal_ore_cluster_ore',
     Fluid.water(500),
     1536,
     10000,
     1
   );
   drilling(
-    'createdelight:nether_ore_cluster',
-    'createdelight:nether_ore_cluster',
+    'createdelightcore:nether_ore_cluster',
+    'createdelightcore:nether_ore_cluster',
     Fluid.lava(500),
     2048,
     12000,
     1
   );
   drilling(
-    'createdelight:moon_ore_cluster',
-    'createdelight:moon_ore_cluster_ore',
+    'createdelightcore:moon_ore_cluster',
+    'createdelightcore:moon_ore_cluster_ore',
     Fluid.of('netherexp:ectoplasm', 500),
     1024,
     4000,
     1
   );
   drilling(
-    'createdelight:mars_ore_cluster',
-    'createdelight:mars_ore_cluster_ore',
+    'createdelightcore:mars_ore_cluster',
+    'createdelightcore:mars_ore_cluster_ore',
     Fluid.of('netherexp:ectoplasm', 500),
     1536,
     4000,
     2
   );
-  // drilling("createdelight:mars_gemstone_cluster", "createdelight:mars_gemstone_cluster_ore", Fluid.of("netherexp:ectoplasm", 500), 2048, 4000, 2)
+  // drilling("createdelightcore:mars_gemstone_cluster", "createdelightcore:mars_gemstone_cluster_ore", Fluid.of("netherexp:ectoplasm", 500), 2048, 4000, 2)
   drilling(
-    'createdelight:mercury_ore_cluster',
-    'createdelight:mercury_ore_cluster_ore',
+    'createdelightcore:mercury_ore_cluster',
+    'createdelightcore:mercury_ore_cluster_ore',
     Fluid.lava(1000),
     2048,
     2000,
     3
   );
   drilling(
-    'createdelight:venus_ore_cluster',
-    'createdelight:venus_ore_cluster_ore',
+    'createdelightcore:venus_ore_cluster',
+    'createdelightcore:venus_ore_cluster_ore',
     Fluid.lava(500),
     2048,
     8000,
     3
   );
-  // drilling("createdelight:glacio_ore_cluster", "createdelight:glacio_ore_cluster_ore", Fluid.of("netherexp:ectoplasm", 1000), 2048, 2000, 3)
+  // drilling("createdelightcore:glacio_ore_cluster", "createdelightcore:glacio_ore_cluster_ore", Fluid.of("netherexp:ectoplasm", 1000), 2048, 2000, 3)
 });

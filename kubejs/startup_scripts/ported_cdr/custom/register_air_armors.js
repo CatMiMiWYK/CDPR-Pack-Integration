@@ -5,8 +5,8 @@
 
 StartupEvents.registry('item', (event) => {
   ['helmet', 'chestplate', 'leggings', 'boots'].forEach((a) => {
-    event
-      .create(`createdelight:air_${a}`, a)
+    global
+      .cdSafeCreate(event, `createdelightcore:air_${a}`, a)
       .rarity('uncommon')
       .maxDamage(1)
       .translationKey(`item.createdelight.air_${a}`);

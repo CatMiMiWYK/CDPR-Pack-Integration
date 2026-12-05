@@ -8,15 +8,15 @@ ServerEvents.recipes((e) => {
     let name = output.split(':')[1];
     e.recipes.casualness_delight
       .deep_frying(input, output, time)
-      .id(`createdelight:deep_frying/${name}`);
+      .id(`createdelightcore:deep_frying/${name}`);
     e.recipes.create
       .mixing(output, ['butchercraft:lard', input])
       .heatRequirement('heated')
-      .id(`createdelight:animal_frying/${name}`);
+      .id(`createdelightcore:animal_frying/${name}`);
     e.recipes.create_bic_bit
       .deep_frying(output, [Fluid.of('createdieselgenerators:plant_oil', 25), input])
       .heatRequirement('heated')
-      .id(`createdelight:plant_frying/${name}`);
+      .id(`createdelightcore:plant_frying/${name}`);
   }
 
   remove_recipes_id(e, [
@@ -34,7 +34,7 @@ ServerEvents.recipes((e) => {
       C: '#forge:plates/iron',
       D: '#forge:animal_oil',
     })
-    .id('createdelight:crafting_shaped_animal/deep_frying_pan');
+    .id('createdelightcore:crafting_shaped_animal/deep_frying_pan');
   e.recipes.minecraft
     .crafting_shaped('casualness_delight:deep_frying_pan', ['AB ', 'CDC', 'CCC'], {
       A: 'minecraft:brick',
@@ -42,7 +42,7 @@ ServerEvents.recipes((e) => {
       C: '#forge:plates/iron',
       D: 'createdieselgenerators:plant_oil_bucket',
     })
-    .id('createdelight:crafting_shaped_plant/deep_frying_pan');
+    .id('createdelightcore:crafting_shaped_plant/deep_frying_pan');
   // 炸
   deep_frying('casualness_delight:potato_chip', 'casualness_delight:potato_slice', 100);
   deep_frying('casualness_delight:fried_fish', 'createdelightcore:unfried_fish', 100);
@@ -83,8 +83,8 @@ ServerEvents.recipes((e) => {
   deep_frying('create_bic_bit:enderball', 'minecraft:ender_pearl', 100);
   deep_frying('create_deepfried:corn_dog', 'create_deepfried:raw_corn_dog', 100);
   deep_frying('mynethersdelight:fries_ghasta', 'mynethersdelight:ghasta', 100);
-  deep_frying('dungeonsdelight:fried_ghast_calamari', 'createdelight:raw_ghast_calamari', 100);
-  deep_frying('cosmopolitan:potato_pancakes', 'createdelight:raw_potato_pancake', 100);
+  deep_frying('dungeonsdelight:fried_ghast_calamari', 'createdelightcore:raw_ghast_calamari', 100);
+  deep_frying('cosmopolitan:potato_pancakes', 'createdelightcore:raw_potato_pancake', 100);
   deep_frying('create_deepfried:arancini', 'create_deepfried:raw_arancini', 100);
   e.recipes.kubejs
     .shapeless('casualness_delight:fish_and_chips', [
@@ -93,8 +93,8 @@ ServerEvents.recipes((e) => {
       '2x create_bic_bit:fries',
       'minecraft:bowl',
     ])
-    .id('createdelight:cooking/fish_and_chips');
-  deep_frying('culturaldelights:empanada', 'createdelight:raw_empanada', 100);
+    .id('createdelightcore:cooking/fish_and_chips');
+  deep_frying('culturaldelights:empanada', 'createdelightcore:raw_empanada', 100);
   // 生暴辣疣猪兽排
   e.recipes.farmersdelight
     .cooking(
@@ -109,7 +109,7 @@ ServerEvents.recipes((e) => {
       1.0,
       400
     )
-    .id('createdelight:cooking/fried_hoglin_chop');
+    .id('createdelightcore:cooking/fried_hoglin_chop');
   // 生大炸饺
   e.replaceInput(
     { id: 'casualness_delight:crafting_shaped/raw_fried_dumpling' },
@@ -123,35 +123,35 @@ ServerEvents.recipes((e) => {
       'bakeries:flour',
       FluidIngredients('neoforge:egg_yolk', 100),
     ])
-    .id('createdelight:mixing/raw_fish');
+    .id('createdelightcore:mixing/raw_fish');
   e.recipes.create
     .mixing('createdelightcore:unfried_tonkatsu', [
       'minecraft:porkchop',
       'bakeries:flour',
       FluidIngredients('neoforge:egg_yolk', 100),
     ])
-    .id('createdelight:mixing/raw_tonkatsu');
+    .id('createdelightcore:mixing/raw_tonkatsu');
   e.recipes.create
     .mixing('createdelightcore:unfried_chicken_chip', [
       'butchercraft:chicken_breast',
       'bakeries:flour',
       FluidIngredients('neoforge:egg_yolk', 100),
     ])
-    .id('createdelight:mixing/raw_chicken_chip');
+    .id('createdelightcore:mixing/raw_chicken_chip');
   e.recipes.create
-    .mixing('createdelight:raw_ghast_calamari', [
+    .mixing('createdelightcore:raw_ghast_calamari', [
       'dungeonsdelight:ghast_calamari',
       'bakeries:flour',
       FluidIngredients('neoforge:egg_yolk', 100),
     ])
-    .id('createdelight:mixing/raw_ghast_calamari');
+    .id('createdelightcore:mixing/raw_ghast_calamari');
   // 玉米热狗
   e.recipes.create
     .mixing('create_deepfried:raw_corn_dog', [
       'minecraft:stick',
       '#forge:sausage/raw',
-      'createdelight:corn_flour',
+      'createdelightcore:corn_flour',
       Fluid.of('minecraft:water', 50),
     ])
-    .id('createdelight:mixing/raw_corn_dog');
+    .id('createdelightcore:mixing/raw_corn_dog');
 });

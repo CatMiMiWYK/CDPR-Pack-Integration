@@ -42,7 +42,7 @@
 //     }
 // }
 
-// MBDMachineEvents.onBeforeRecipeModify("createdelight:small_centrifugation", e => {
+// MBDMachineEvents.onBeforeRecipeModify("createdelightcore:small_centrifugation", e => {
 
 //     /**
 //      * @type {Internal.KineticBlockEntity}

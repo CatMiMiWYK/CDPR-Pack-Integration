@@ -49,7 +49,7 @@ ReactorUtil.cooling = function (machine) {
     let coolantEfficiency = 0;
     if (
       machine.machineStateName == 'working' &&
-      machine.recipeLogic.lastRecipe.getId() != 'createdelight:fission_react/empty'
+      machine.recipeLogic.lastRecipe.getId() != 'createdelightcore:fission_react/empty'
     ) {
       let fluid = fluidCap.getFluidInTank(0);
       if (fluid.fluid.getFluidType().toString() == 'minecraft:water') coolantEfficiency = 1.0;

@@ -25,7 +25,7 @@ ServerEvents.recipes((e) => {
     'ae2omnicells:multidimensional_expansion_processor'
   );
   //基础电机
-  let iner = 'createdelight:incomplete_basic_motor';
+  let iner = 'createdelightcore:incomplete_basic_motor';
   e.recipes.create
     .sequenced_assembly('2x create_new_age:basic_motor', 'createaddition:electric_motor', [
       e.recipes.create.deploying(iner, [iner, 'createaddition:copper_spool']),
@@ -34,9 +34,9 @@ ServerEvents.recipes((e) => {
     ])
     .loops(1)
     .transitionalItem(iner)
-    .id('createdelight:sequenced_assembly/basic_motor');
+    .id('createdelightcore:sequenced_assembly/basic_motor');
   //高级电机
-  let iner_1 = 'createdelight:incomplete_advanced_motor';
+  let iner_1 = 'createdelightcore:incomplete_advanced_motor';
   e.recipes.create
     .sequenced_assembly('2x create_new_age:advanced_motor', 'create_new_age:basic_motor', [
       e.recipes.create.deploying(iner_1, [iner_1, '#createaddition:high_current_spools']),
@@ -45,13 +45,13 @@ ServerEvents.recipes((e) => {
     ])
     .loops(1)
     .transitionalItem(iner_1)
-    .id('createdelight:sequenced_assembly/advanced_motor');
+    .id('createdelightcore:sequenced_assembly/advanced_motor');
   //超级电机
-  let iner_2 = 'createdelight:incomplete_reinforced_motor';
+  let iner_2 = 'createdelightcore:incomplete_reinforced_motor';
   e.recipes.create
     .sequenced_assembly('2x create_new_age:reinforced_motor', 'create_new_age:advanced_motor', [
       e.recipes.create.deploying(iner_2, [iner_2, 'createaddition:superconducting_spool']),
-      e.recipes.create.deploying(iner_2, [iner_2, 'createdelight:magnetic_mechanism']),
+      e.recipes.create.deploying(iner_2, [iner_2, 'createdelightcore:magnetic_mechanism']),
       e.recipes.create.filling(iner_2, [
         iner_2,
         FluidIngredients('neoforge:molten_neodymium', 360),
@@ -59,5 +59,5 @@ ServerEvents.recipes((e) => {
     ])
     .loops(1)
     .transitionalItem(iner_2)
-    .id('createdelight:sequenced_assembly/reinforced_motor');
+    .id('createdelightcore:sequenced_assembly/reinforced_motor');
 });

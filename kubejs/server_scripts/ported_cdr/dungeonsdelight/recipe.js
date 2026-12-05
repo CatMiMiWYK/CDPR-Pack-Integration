@@ -7,7 +7,7 @@ ServerEvents.recipes((e) => {
       'trailandtales_delight:cooked_sniffer_egg_block',
       Fluid.of('cosmopolitan:adzuki_ice_cream', 1000),
     ])
-    .id('createdelight:filling/soft_serve_sniffer_egg');
+    .id('createdelightcore:filling/soft_serve_sniffer_egg');
   cutting(e, 'dungeonsdelight:ghast_calamari', 'mynethersdelight:ghasta');
   threshing(
     e,
@@ -26,7 +26,7 @@ ServerEvents.recipes((e) => {
       Fluid.of('createdelightcore:slime', 250),
       'dungeonsdelight:sniffer_shank',
     ])
-    .id('createdelight:monster_cooking/misc/snifferwurst');
+    .id('createdelightcore:monster_cooking/misc/snifferwurst');
 
   // 怪物烹饪配方（原为 kubejs/data/dungeonsdelight/recipes/monster_cooking/ 下的数据包配方）
   e.recipes.dungeonsdelight
@@ -35,7 +35,7 @@ ServerEvents.recipes((e) => {
       [
         'dungeonsdelight:gritty_flesh',
         'dungeonsdelight:gritty_flesh',
-        '#createdelight:silverfish_meat',
+        '#createdelightcore:silverfish_meat',
         '#forge:crops/cabbage',
       ],
       200,
@@ -47,7 +47,7 @@ ServerEvents.recipes((e) => {
     .monster_cooking(
       'dungeonsdelight:silverfish_fried_rice',
       [
-        '#createdelight:silverfish_meat',
+        '#createdelightcore:silverfish_meat',
         'minecraft:carrot',
         '#forge:crops/cabbage',
         'farmersdelight:rice',

@@ -70,7 +70,7 @@ function mmtCuriosScroll(key, ribbon) {
       data: [
         {
           key: `mmt_curios/${key}`,
-          schematics: [`createdelight:mmt_curios/${key}`],
+          schematics: [`createdelightcore:mmt_curios/${key}`],
           intricate: false,
           material: 2,
           ribbon: ribbon,
@@ -90,6 +90,6 @@ ServerEvents.recipes((event) => {
         C: sides,
         D: lower,
       })
-      .id(`createdelight:mmt_curios_scrolls/${key}`);
+      .id(`createdelightcore:mmt_curios_scrolls/${key}`);
   });
 });

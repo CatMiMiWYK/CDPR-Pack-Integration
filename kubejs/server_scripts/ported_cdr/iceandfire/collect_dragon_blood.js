@@ -1,11 +1,11 @@
-ItemEvents.entityInteracted('createdelight:blood_collection_device', (e) => {
-  if (e.player.cooldowns.isOnCooldown('createdelight:blood_collection_device')) return;
+ItemEvents.entityInteracted('createdelightcore:blood_collection_device', (e) => {
+  if (e.player.cooldowns.isOnCooldown('createdelightcore:blood_collection_device')) return;
   let entity = e.target;
   if (!entity || !entity.living) return;
   //限制主手使用
   if (
     !(
-      e.player.mainHandItem == 'createdelight:blood_collection_device' &&
+      e.player.mainHandItem == 'createdelightcore:blood_collection_device' &&
       e.player.offHandItem == 'minecraft:glass_bottle'
     )
   )

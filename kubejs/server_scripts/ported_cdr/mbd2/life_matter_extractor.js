@@ -1,7 +1,7 @@
 const LIFE_MATTER_EXTRACTOR_INTERVAL = 200;
 const LIFE_MATTER_EXTRACTOR_MAX_BATCH = 8;
 
-MBDMachineEvents.onTick('createdelight:life_matter_extractor', (e) => {
+MBDMachineEvents.onTick('createdelightcore:life_matter_extractor', (e) => {
   const { machine } = e.event;
   if (machine.level.time % LIFE_MATTER_EXTRACTOR_INTERVAL != 0) return;
 
@@ -20,7 +20,7 @@ MBDMachineEvents.onTick('createdelight:life_matter_extractor', (e) => {
     let batchSize = Math.min(item.count, LIFE_MATTER_EXTRACTOR_MAX_BATCH, Math.floor(64 / amount));
     if (batchSize <= 0) continue;
 
-    let lifeMatter = Item.of('createdelight:life_matter', amount * batchSize);
+    let lifeMatter = Item.of('createdelightcore:life_matter', amount * batchSize);
     let remainder = ItemTransferHelper.insertItemStacked(output, lifeMatter, true);
     if (!remainder.empty) continue;
 

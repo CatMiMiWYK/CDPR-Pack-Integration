@@ -60,7 +60,7 @@ ServerEvents.recipes((e) => {
       ],
     },
     'northstar:titanium_sheet',
-    'createdelight:steel_sheet'
+    'createdelightcore:steel_sheet'
   );
   e.replaceInput(
     {
@@ -72,7 +72,7 @@ ServerEvents.recipes((e) => {
       ],
     },
     'create:iron_sheet',
-    'createdelight:steel_sheet'
+    'createdelightcore:steel_sheet'
   );
   e.replaceInput(
     {
@@ -92,16 +92,16 @@ ServerEvents.recipes((e) => {
     'minecraft:quartz',
     'minecraft:gold_nugget'
   );
-  e.replaceOutput('*', 'northstar:raw_titanium_ore', 'createdelight:crushed_raw_titanium');
+  e.replaceOutput('*', 'northstar:raw_titanium_ore', 'createdelightcore:crushed_raw_titanium');
   kubejs
-    .shaped('createdelight:electrolyzer', ['AEA', 'BCB', 'ADA'], {
+    .shaped('createdelightcore:electrolyzer', ['AEA', 'BCB', 'ADA'], {
       A: '#forge:plates/steel',
       B: 'createdieselgenerators:oil_barrel',
       C: '#forge:graphite',
       D: 'createaddition:modular_accumulator',
       E: 'northstar:lunar_sapphire_crystal',
     })
-    .id('createdelight:electrolyzer');
+    .id('createdelightcore:electrolyzer');
 
   kubejs
     .shaped('ncc:oxygen_tank', ['AAA', 'BCB', 'DDD'], {
@@ -110,7 +110,7 @@ ServerEvents.recipes((e) => {
       C: 'northstar:moon_sand',
       D: 'northstar:titanium_sheet',
     })
-    .id('createdelight:oxygen_tank');
+    .id('createdelightcore:oxygen_tank');
 
   kubejs
     .shaped('ncc:sturdy_oxygen_tank', ['AAA', 'BCB', 'DDD'], {
@@ -119,23 +119,23 @@ ServerEvents.recipes((e) => {
       C: 'northstar:venus_gravel',
       D: 'northstar:martian_steel_sheet',
     })
-    .id('createdelight:sturdy_oxygen_tank');
+    .id('createdelightcore:sturdy_oxygen_tank');
 
   create_new_age
     .energising('northstar:raw_glowstone_ore', 'northstar:enriched_glowstone_ore', 10000)
-    .id('createdelight:energising/enriched_glowstone_ore');
+    .id('createdelightcore:energising/enriched_glowstone_ore');
 
   create
     .mechanical_crafting('northstar:titanium_ingot', ['AAA', 'AAA', 'AAA'], {
       A: 'northstar:titanium_nugget',
     })
-    .id('createdelight:mechanical_crafting/titanium_ingot_from_nuggets');
+    .id('createdelightcore:mechanical_crafting/titanium_ingot_from_nuggets');
 
   create
     .crushing(Item.of('northstar:rutile_concentrate').withChance(0.1), [
       ['northstar:moon_sand', 'northstar:mars_sand'],
     ])
-    .id('createdelight:crushing/rutile_concentrate_from_sand');
+    .id('createdelightcore:crushing/rutile_concentrate_from_sand');
   vintageimprovements
     .vacuumizing(Fluid.of('northstar:titanium_tetrachloride', 250), [
       Fluid.of('northstar:chlorine', 25),
@@ -144,14 +144,14 @@ ServerEvents.recipes((e) => {
     ])
     .secondaryFluidInput(0)
     .superheated()
-    .id('createdelight:vacuumizing/titanium_tetrachloride');
+    .id('createdelightcore:vacuumizing/titanium_tetrachloride');
   vintageimprovements
     .vacuumizing(
-      ['createdelight:titanium_dust', 'vintagedelight:salt_dust'],
+      ['createdelightcore:titanium_dust', 'vintagedelight:salt_dust'],
       [Fluid.of('northstar:titanium_tetrachloride', 500), Fluid.of('northstar:sodium', 50)]
     )
     .superheated()
-    .id('createdelight:vacuumizing/titanium_ingot');
+    .id('createdelightcore:vacuumizing/titanium_ingot');
 
   {
     let iner = 'northstar:unfinished_circuit';
@@ -164,7 +164,7 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/circuit');
+      .id('createdelightcore:sequenced_assembly/circuit');
   }
   {
     let iner = 'northstar:unfinished_advanced_circuit';
@@ -177,12 +177,12 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/advanced_circuit');
+      .id('createdelightcore:sequenced_assembly/advanced_circuit');
   }
   {
     let iner = 'northstar:unfinished_targeting_computer';
     create
-      .sequenced_assembly('northstar:targeting_computer', 'createdelight:steel_sheet', [
+      .sequenced_assembly('northstar:targeting_computer', 'createdelightcore:steel_sheet', [
         create.deploying(iner, [iner, 'northstar:polished_diamond']),
         create.deploying(iner, [iner, 'northstar:circuit']),
         create.deploying(iner, [iner, 'create_sa:heat_engine']),
@@ -190,7 +190,7 @@ ServerEvents.recipes((e) => {
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/targeting_computer');
+      .id('createdelightcore:sequenced_assembly/targeting_computer');
   }
   metal_production_line(
     e,
@@ -206,9 +206,9 @@ ServerEvents.recipes((e) => {
   );
 
   metal_production_line_5(e, [
-    'createdelight:dirty_titanium_dust',
-    'createdelight:titanium_dust',
-    'createdelight:crushed_raw_titanium',
+    'createdelightcore:dirty_titanium_dust',
+    'createdelightcore:titanium_dust',
+    'createdelightcore:crushed_raw_titanium',
     'northstar:raw_titanium_ore',
     'northstar:titanium_nugget',
     'northstar:titanium_ingot',
@@ -227,21 +227,21 @@ ServerEvents.recipes((e) => {
   );
 
   createmetallurgy
-    .melting(Fluid.of('createdelightcore:molten_titanium', 90), 'createdelight:titanium_dust')
+    .melting(Fluid.of('createdelightcore:molten_titanium', 90), 'createdelightcore:titanium_dust')
     .heatRequirement('heated')
     .processingTime(30)
-    .id('createdelight:melting/molten_titanium_from_titanium_dust');
+    .id('createdelightcore:melting/molten_titanium_from_titanium_dust');
   createmetallurgy
     .melting(
       [
         Fluid.of('createdelightcore:molten_titanium', 90),
         Fluid.of('createmetallurgy:molten_slag', 30),
       ],
-      'createdelight:dirty_titanium_dust'
+      'createdelightcore:dirty_titanium_dust'
     )
     .heatRequirement('heated')
     .processingTime(40)
-    .id('createdelight:melting/molten_titanium_from_dirty_titanium_dust');
+    .id('createdelightcore:melting/molten_titanium_from_dirty_titanium_dust');
   createmetallurgy
     .melting(
       [
@@ -252,7 +252,7 @@ ServerEvents.recipes((e) => {
     )
     .heatRequirement('heated')
     .processingTime(40)
-    .id('createdelight:melting/molten_titanium_from_raw_titanium');
+    .id('createdelightcore:melting/molten_titanium_from_raw_titanium');
 
   createmetallurgy
     .alloying(Fluid.of('createdelightcore:molten_martian_steel', 180), [
@@ -261,26 +261,26 @@ ServerEvents.recipes((e) => {
     ])
     .heatRequirement('superheated')
     .processingTime(100)
-    .id('createdelight:alloying/martian_steel');
+    .id('createdelightcore:alloying/martian_steel');
 
   // 混合燃料
   e.recipes.create
-    .mixing(Fluid.of('createdelight:fuel_mixtures', 100), [
+    .mixing(Fluid.of('createdelightcore:fuel_mixtures', 100), [
       Fluid.of('createdieselgenerators:gasoline', 50),
       Fluid.of('createdieselgenerators:diesel', 50),
     ])
-    .id('createdelight:recipes/fuel_mixtures');
+    .id('createdelightcore:recipes/fuel_mixtures');
   e.recipes.create
-    .mixing(Fluid.of('createdelight:fuel_mixtures', 200), [
+    .mixing(Fluid.of('createdelightcore:fuel_mixtures', 200), [
       Fluid.of('createdieselgenerators:gasoline', 50),
       Fluid.of('createdieselgenerators:biodiesel', 75),
     ])
-    .id('createdelight:sub_recipes/fuel_mixtures');
+    .id('createdelightcore:sub_recipes/fuel_mixtures');
 
   e.recipes.create
-    .mixing(Fluid.of('createdelight:ice_lubricating_oil', 500), [
-      Fluid.of('createdelight:lubricating_oil', 250),
-      Fluid.of('createdelight:ice_dragon_blood', 25),
+    .mixing(Fluid.of('createdelightcore:ice_lubricating_oil', 500), [
+      Fluid.of('createdelightcore:lubricating_oil', 250),
+      Fluid.of('createdelightcore:ice_dragon_blood', 25),
     ])
-    .id('createdelight:mixing/ice_lubricating_oil_from_ice_dragon_blood');
+    .id('createdelightcore:mixing/ice_lubricating_oil_from_ice_dragon_blood');
 });

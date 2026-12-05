@@ -11,7 +11,7 @@ function getFuelMultipler(fluid) {
   )
     fluidMultipler = 0.5;
   else if (fluid.id == 'createdieselgenerators:gasoline') fluidMultipler = 0.4;
-  else if (fluid.id == 'createdelight:fuel_mixtures') fluidMultipler = 0.25;
+  else if (fluid.id == 'createdelightcore:fuel_mixtures') fluidMultipler = 0.25;
   else fluidMultipler = 0;
   return fluidMultipler;
 }
@@ -57,7 +57,7 @@ function fillFuel(fluid, simulate, item) {
 }
 CreateEvents.spoutHandler((e) => {
   // e.add(
-  //     "createdelight:depot_filling_tank_spout_interaction",
+  //     "createdelightcore:depot_filling_tank_spout_interaction",
   //     ["create:depot", "create:weighted_ejector"],
   //     (block, fluid, simulate) => {
   //         let inventory = block.getInventory()
@@ -75,7 +75,7 @@ CreateEvents.spoutHandler((e) => {
   //     }
   // )
   e.add(
-    'createdelight:budding_certus_grow_spout_interaction',
+    'createdelightcore:budding_certus_grow_spout_interaction',
     [
       'ae2:flawless_budding_quartz',
       'ae2:flawed_budding_quartz',
@@ -83,7 +83,7 @@ CreateEvents.spoutHandler((e) => {
       'ae2:damaged_budding_quartz',
     ],
     (block, fluid, simulate) => {
-      if (fluid.id == 'createdelight:spent_liquor' && fluid.amount >= 50) {
+      if (fluid.id == 'createdelightcore:spent_liquor' && fluid.amount >= 50) {
         if (!simulate) {
           block.getBlockState().randomTick(block.level, block.pos, block.level.random);
           block.getBlockState().randomTick(block.level, block.pos, block.level.random);
@@ -94,10 +94,10 @@ CreateEvents.spoutHandler((e) => {
       return 0;
     }
   );
-  // e.add("createdelight:budding_certus_fix_spout_interaction",
+  // e.add("createdelightcore:budding_certus_fix_spout_interaction",
   //     ["ae2:chipped_budding_quartz", "ae2:damaged_budding_quartz", "ae2:quartz_block"],
   //     (block, fluid, simulate) => {
-  //         if (fluid.id == "createdelight:spent_liquor" && fluid.amount >= 50 && block.level.random.nextInt(4) == 0) {
+  //         if (fluid.id == "createdelightcore:spent_liquor" && fluid.amount >= 50 && block.level.random.nextInt(4) == 0) {
   //             if (!simulate) {
   //                 if (block.id == "ae2:quartz_block")
   //                     block.setBlockState(Block.getBlock("ae2:damaged_budding_quartz").defaultBlockState(), 2)
@@ -112,7 +112,7 @@ CreateEvents.spoutHandler((e) => {
   //     }
   // )
   e.add(
-    'createdelight:sulfur_spout_interaction', // ID
+    'createdelightcore:sulfur_spout_interaction', // ID
     'alexscaves:sulfur', // 目標方塊
     (block, fluid, simulate) => {
       let level = block.level;

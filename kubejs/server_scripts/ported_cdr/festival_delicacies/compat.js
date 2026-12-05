@@ -26,17 +26,17 @@ ServerEvents.recipes((e) => {
       200,
       'minecraft:bowl'
     )
-    .id('createdelight:red_bean_paste');
+    .id('createdelightcore:red_bean_paste');
   e.recipes.create
     .mixing('festival_delicacies:red_bean_paste', [
       '2x neapolitan:roasted_adzuki_beans',
       'minecraft:bowl',
     ])
     .heated()
-    .id('createdelight:mixing/red_bean_paste');
+    .id('createdelightcore:mixing/red_bean_paste');
   threshing(e, 'festival_delicacies:mugwort', [
-    'createdelight:artemisia_argyi_seed',
-    Item.of('createdelight:artemisia_argyi_seed').withChance(0.5),
+    'createdelightcore:artemisia_argyi_seed',
+    Item.of('createdelightcore:artemisia_argyi_seed').withChance(0.5),
     'createaddition:biomass',
   ]);
   e.recipes.farmersdelight
@@ -46,5 +46,5 @@ ServerEvents.recipes((e) => {
       1.0,
       200
     )
-    .id('createdelight:farmersdelight/qingtuan');
+    .id('createdelightcore:farmersdelight/qingtuan');
 });

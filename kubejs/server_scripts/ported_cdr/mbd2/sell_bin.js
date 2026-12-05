@@ -55,7 +55,7 @@ ServerEvents.tick((e) => {
   });
 });
 
-MBDMachineEvents.onTick('createdelight:sell_bin', (e) => {
+MBDMachineEvents.onTick('createdelightcore:sell_bin', (e) => {
   const { machine } = e.event;
   if (machine.level.dayTime() % 24000 != 20) return;
   if (!machine.customData.hasUUID('owner')) return;
@@ -112,7 +112,7 @@ MBDMachineEvents.onTick('createdelight:sell_bin', (e) => {
   }
 });
 //初始化存储玩家数据
-MBDMachineEvents.onPlaced('createdelight:sell_bin', (e) => {
+MBDMachineEvents.onPlaced('createdelightcore:sell_bin', (e) => {
   const { machine } = e.event;
   /**@type {Internal.Player} */
   let player = e.event.player;

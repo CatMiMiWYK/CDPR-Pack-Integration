@@ -14,7 +14,7 @@ ServerEvents.recipes((e) => {
       'farmersdelight:bamboo_basket',
       'minecraft:wheat',
     ])
-    .id('createdelight:shapeless/roost');
+    .id('createdelightcore:shapeless/roost');
 
   kubejs
     .shaped('create_integrated_farming:vacuum_harvester', ['ABA', 'ECE', 'ADA'], {
@@ -22,7 +22,7 @@ ServerEvents.recipes((e) => {
       B: 'create:mechanical_harvester',
       C: 'create:nozzle',
       D: 'create:encased_fan',
-      E: 'createdelight:steel_sheet',
+      E: 'createdelightcore:steel_sheet',
     })
-    .id('createdelight:crafting/vacuum_harvester');
+    .id('createdelightcore:crafting/vacuum_harvester');
 });

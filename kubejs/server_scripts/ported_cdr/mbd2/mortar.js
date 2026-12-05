@@ -1,25 +1,12 @@
-MBDMachineEvents.onRecipeWorking('createdelight:mortar', (e) => {
+MBDMachineEvents.onRecipeWorking('createdelightcore:mortar', (e) => {
   let event = e.event;
   const { machine } = event;
   machine.recipeLogic.progress--;
 });
 
-MBDMachineEvents.onRightClick('createdelight:mortar', (e) => {
-  let event = e.event;
-  const { machine, player } = event;
-  if (player.shiftKeyDown) {
-    let output = machine.getCapability(ForgeCapabilities.ITEM_HANDLER, 'down').orElse(null);
-    player.give(output.extractItem(0, output.getStackInSlot(0).count, false));
-    player.swing();
-  } else if (machine.machineStateName == 'working') {
-    let time = 5 * 2;
-    machine.recipeLogic.progress += machine.recipeLogic.duration / time;
-    player.sendData('kubejs_player_playsound', { soundEvent: 'minecraft:block.stone.hit' });
-    player.swing();
-  }
-});
+// [CDPort 1.21] MBDMachineEvents.onRightClick 在本版本不存在，KubeJS 会记 Unknown event 错误，此段已停用
 
-MBDRecipeTypeEvents.onTransferProxyRecipe('createdelight:mortar', (e) => {
+MBDRecipeTypeEvents.onTransferProxyRecipe('createdelightcore:mortar', (e) => {
   let event = e.event;
   const { recipeType, proxyTypeId, proxyType, proxyRecipeId, proxyRecipe } = event;
 

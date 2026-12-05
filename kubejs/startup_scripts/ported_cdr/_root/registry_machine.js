@@ -1,10 +1,10 @@
 StartupEvents.registry('block', (event) => {
-  const MODID = 'createdelight:';
+  const MODID = 'createdelightcore:';
 
   let machinery = [
     // "electrolyzer",
   ];
   machinery.forEach((name) => {
-    event.create(MODID + name, 'custommachinery').machine(MODID + name);
+    global.cdSafeCreate(event, MODID + name, 'custommachinery').machine(MODID + name);
   });
 });

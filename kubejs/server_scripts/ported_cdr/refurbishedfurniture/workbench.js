@@ -4,7 +4,9 @@ ServerEvents.recipes((e) => {
 
   /** @returns {{count:number, item?:string, tag?:string}} */
   function mat(count, item, tag) {
-    return tag ? { count: count, tag: tag } : { count: count, item: item };
+    return tag
+      ? { count: count, ingredient: { tag: tag } }
+      : { count: count, ingredient: { item: item } };
   }
 
   /** result: count=1 时写裸字符串，>1 时写 {item, count} */
@@ -12,7 +14,7 @@ ServerEvents.recipes((e) => {
     e.custom({
       type: 'refurbished_furniture:workbench_constructing',
       materials: materials,
-      result: (count || 1) > 1 ? { item: result, count: count } : result,
+      result: { id: result, count: count || 1 },
       show_notification: false,
     }).id(`refurbished_furniture:constructing/${path}`);
   }

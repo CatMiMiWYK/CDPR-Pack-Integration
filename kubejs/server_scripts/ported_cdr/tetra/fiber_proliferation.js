@@ -13,10 +13,13 @@ EntityEvents.drops((e) => {
   let item = TetraUtil.getItem(mainhandItem);
   if (
     !(item instanceof global.CDServerJavaClasses.$ModularItem) ||
-    !TetraUtil.itemHasEffect(mainhandItem, 'createdelight:fiber_proliferation')
+    !TetraUtil.itemHasEffect(mainhandItem, 'createdelightcore:fiber_proliferation')
   )
     return;
-  let level = TetraUtil.getEffectLevel(mainhandItem, 'createdelight:fiber_proliferation');
-  let effciency = TetraUtil.getEffectEfficiency(mainhandItem, 'createdelight:fiber_proliferation');
+  let level = TetraUtil.getEffectLevel(mainhandItem, 'createdelightcore:fiber_proliferation');
+  let effciency = TetraUtil.getEffectEfficiency(
+    mainhandItem,
+    'createdelightcore:fiber_proliferation'
+  );
   e.addDrop(`${effciency}x tetra:dragon_sinew`, level / 100);
 });

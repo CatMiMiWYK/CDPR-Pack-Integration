@@ -9,7 +9,7 @@ ServerEvents.recipes((e) => {
         C: 'northstar:iron_space_suit_boots',
       }
     )
-    .id('createdelight:space_walk_1');
+    .id('createdelightcore:space_walk_1');
   e.recipes.kubejs
     .shaped(
       Item.of('minecraft:enchanted_book').enchant('northstar_curios_compat:space_walk', 2),
@@ -20,5 +20,5 @@ ServerEvents.recipes((e) => {
         C: 'northstar:martian_steel_space_suit_boots',
       }
     )
-    .id('createdelight:space_walk_2');
+    .id('createdelightcore:space_walk_2');
 });

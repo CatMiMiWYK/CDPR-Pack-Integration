@@ -16,7 +16,7 @@ ServerEvents.recipes((e) => {
     e,
     [
       'bakeries:pizza_flatbread',
-      '#createdelight:order/vegetable',
+      '#createdelightcore:order/vegetable',
       'create_bic_bit:ketchup_bottle',
       'minecraft:beetroot',
       'trailandtales_delight:cheese_slice',
@@ -30,7 +30,7 @@ ServerEvents.recipes((e) => {
       'bakeries:pizza_flatbread',
       '#forge:meat/processed/raw',
       'create_bic_bit:ketchup_bottle',
-      '#createdelight:order/vegetable',
+      '#createdelightcore:order/vegetable',
       'trailandtales_delight:cheese_slice',
     ],
     'createdelightcore:raw_meatlovers_pizza',

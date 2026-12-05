@@ -1,4 +1,4 @@
-const ORDER_SUBMISSION_PORT = 'createdelight:order_submission_port';
+const ORDER_SUBMISSION_PORT = 'createdelightcore:order_submission_port';
 
 const ORDER_SUBMISSION_TRAITS = {
   orderInput: 'order_input',
@@ -198,12 +198,12 @@ function isOrderSubmissionPackage(stack) {
 
 function findOrderInSubmissionStack(stack) {
   if (isOrderSubmissionStackEmpty(stack)) return null;
-  if (stack.is('createdelight:order')) return stack;
+  if (stack.is('createdelightcore:order')) return stack;
   if (!stack.hasTag('create:packages')) return null;
 
   let found = null;
   global.CDServerJavaClasses.$PackageItem.getContents(stack).allItems.forEach((content) => {
-    if (found == null && content.is('createdelight:order')) found = content;
+    if (found == null && content.is('createdelightcore:order')) found = content;
   });
   return found;
 }
@@ -402,7 +402,7 @@ function setOrderSubmissionStorageFilters(machine) {
 
   let orderReturn = getOrderSubmissionTraitStorage(machine, ORDER_SUBMISSION_TRAITS.orderReturn);
   if (orderReturn != null)
-    orderReturn.setFilter((item) => item != null && item.is('createdelight:order'));
+    orderReturn.setFilter((item) => item != null && item.is('createdelightcore:order'));
 
   let packageReturn = getOrderSubmissionTraitStorage(
     machine,

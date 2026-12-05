@@ -10,6 +10,15 @@ function cdShift() {
   }
 }
 
+/** 当前是否按住 Ctrl */
+function cdCtrl() {
+  try {
+    return Java.loadClass('net.minecraft.client.gui.screens.Screen').hasControlDown();
+  } catch (err) {
+    return false;
+  }
+}
+
 // ── Recipe Viewer 兼容层 ──────────────────────────────────────────────// KubeJS 2101 用 RecipeViewerEvents 取代了 1.20 的 JEIEvents，回调方法名也不同。
 // 这里做一层兼容：旧脚本的 e.add / e.hide / e.addItem 都映射到新事件对象的方法。
 
@@ -75,6 +84,15 @@ function cdViewerInformation(type, cb) {
     });
   } catch (err) {
     console.warn('[RecipeViewer] addInformation 注册失败: ' + err);
+  }
+}
+
+/** 物品是否已注册；tooltip 里 e.add/e.modify 遇到不存在的 id 会直接抛错，需先判断 */
+function cdItemExists(id) {
+  try {
+    return BuiltInRegistries.ITEM.containsKey(String(id));
+  } catch (err) {
+    return false;
   }
 }
 

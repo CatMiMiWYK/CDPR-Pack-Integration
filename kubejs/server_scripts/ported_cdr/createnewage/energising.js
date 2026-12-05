@@ -41,7 +41,7 @@ ServerEvents.recipes((e) => {
     let output = r.getOriginalRecipeResult();
     e.recipes.create_new_age
       .energising(Ingredient.of(itemId, count), output, energy)
-      .id(`createdelight:energising/${output.getId().split(':')[1]}`);
+      .id(`createdelightcore:energising/${output.getId().split(':')[1]}`);
   });
   e.remove({ type: 'createaddition:charging' });
   // 充能器
@@ -52,7 +52,7 @@ ServerEvents.recipes((e) => {
       C: 'create:andesite_casing',
       D: 'minecraft:lightning_rod',
     })
-    .id('createdelight:shapeless/basic_energiser');
+    .id('createdelightcore:shapeless/basic_energiser');
   e.recipes.kubejs
     .shaped('create_new_age:advanced_energiser', [' A ', 'BCB', ' D '], {
       A: 'createaddition:capacitor',
@@ -60,7 +60,7 @@ ServerEvents.recipes((e) => {
       C: 'create_new_age:basic_energiser',
       D: 'vintageimprovements:laser_item',
     })
-    .id('createdelight:shaped/advanced_energiser');
+    .id('createdelightcore:shaped/advanced_energiser');
   let iner = 'create_new_age:advanced_energiser';
   e.recipes.create
     .sequenced_assembly(
@@ -68,11 +68,11 @@ ServerEvents.recipes((e) => {
       'create_new_age:advanced_energiser',
       [
         e.recipes.create.deploying(iner, [iner, 'create_new_age:overcharged_diamond']),
-        e.recipes.create.deploying(iner, [iner, 'createdelight:bleak_electron_tube']),
+        e.recipes.create.deploying(iner, [iner, 'createdelightcore:bleak_electron_tube']),
         e.recipes.create.deploying(iner, [iner, 'alexscaves:tesla_bulb']),
       ]
     )
     .loops(1)
-    .id('createdelight:shaped/reinforced_energiser')
+    .id('createdelightcore:shaped/reinforced_energiser')
     .transitionalItem(iner);
 });

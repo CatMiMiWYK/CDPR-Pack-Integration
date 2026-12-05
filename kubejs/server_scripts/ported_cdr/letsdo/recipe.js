@@ -13,5 +13,5 @@ ServerEvents.recipes((e) => {
 
   create
     .haunting('vinery:rotten_cherry', 'vinery:cherry')
-    .id('createdelight:haunting/rotten_cherry');
+    .id('createdelightcore:haunting/rotten_cherry');
 });

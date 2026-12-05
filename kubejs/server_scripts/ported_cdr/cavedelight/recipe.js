@@ -37,69 +37,69 @@ ServerEvents.recipes((e) => {
   e.recipes.create
     .compacting('cavedelight:nutrient_bar', [
       'bakeries:flour',
-      Fluid.of('createdelight:soya_milk', 50),
+      Fluid.of('createdelightcore:soya_milk', 50),
       'alexscaves:sulfur_dust',
     ])
     .heated()
-    .id('createdelight:mixing/nutrient_bar');
+    .id('createdelightcore:mixing/nutrient_bar');
   cutting(e, 'cavedelight:pinenut_pie', '4x cavedelight:slice_of_pinenut_pie');
   cutting(e, 'alexscaves:radgill', ['2x cavedelight:radgill_slice', 'crabbersdelight:fish_bones']);
   brewingAndPouring(
     e,
     'farmersrespite:green_tea',
     ['alexscaves:fiddlehead', 'alexscaves:fiddlehead'],
-    'createdelight:fiddlehead_tea',
+    'createdelightcore:fiddlehead_tea',
     'cavedelight:fiddlehead_tea'
   );
   e.recipes.create
-    .mixing(Fluid.of('createdelight:fiddlehead_tea', 500), [
+    .mixing(Fluid.of('createdelightcore:fiddlehead_tea', 500), [
       Fluid.of('farmersrespite:green_tea', 500),
       'alexscaves:fiddlehead',
     ])
-    .id('createdelight:mixing/fiddlehead_tea');
+    .id('createdelightcore:mixing/fiddlehead_tea');
   e.recipes.create
     .filling('cavedelight:fiddlehead_tea', [
-      Fluid.of('createdelight:fiddlehead_tea', 250),
+      Fluid.of('createdelightcore:fiddlehead_tea', 250),
       'minecraft:glass_bottle',
     ])
-    .id('createdelight:filling/fiddlehead_tea');
+    .id('createdelightcore:filling/fiddlehead_tea');
   e.recipes.create
     .emptying(
-      [Fluid.of('createdelight:fiddlehead_tea', 250), 'minecraft:glass_bottle'],
+      [Fluid.of('createdelightcore:fiddlehead_tea', 250), 'minecraft:glass_bottle'],
       'cavedelight:fiddlehead_tea'
     )
-    .id('createdelight:emptying/fiddlehead_tea');
+    .id('createdelightcore:emptying/fiddlehead_tea');
   e.recipes.create
     .filling('minecraft:copper_ingot', [
       'miners_delight:copper_cup',
       Fluid.of('minecraft:lava', 1000),
     ])
-    .id('createdelight:filling/copper_ingot_from_copper_cup');
+    .id('createdelightcore:filling/copper_ingot_from_copper_cup');
   e.recipes.create
     .emptying(
-      [Fluid.of('createdelight:green_soylent', 500), 'create:cardboard'],
+      [Fluid.of('createdelightcore:green_soylent', 500), 'create:cardboard'],
       'alexscaves:green_soylent'
     )
-    .id('createdelight:emptying/green_soylent');
+    .id('createdelightcore:emptying/green_soylent');
   e.recipes.create
     .filling('cavedelight:bottle_of_green_soylent', [
-      Fluid.of('createdelight:green_soylent', 250),
+      Fluid.of('createdelightcore:green_soylent', 250),
       'minecraft:glass_bottle',
     ])
-    .id('createdelight:filling/bottle_of_green_soylent');
+    .id('createdelightcore:filling/bottle_of_green_soylent');
   e.recipes.create
-    .mixing(Fluid.of('createdelight:radpop_fluid', 500), [
-      Fluid.of('createdelight:green_soylent', 250),
+    .mixing(Fluid.of('createdelightcore:radpop_fluid', 500), [
+      Fluid.of('createdelightcore:green_soylent', 250),
       Fluid.of('alexscaves:acid', 250),
       '2x minecraft:sugar',
     ])
-    .id('createdelight:mixing/radpop_fluid');
+    .id('createdelightcore:mixing/radpop_fluid');
   e.recipes.create
     .filling('cavedelight:radpop', [
-      Fluid.of('createdelight:radpop_fluid', 250),
+      Fluid.of('createdelightcore:radpop_fluid', 250),
       'minecraft:glass_bottle',
     ])
-    .id('createdelight:filling/radpop');
+    .id('createdelightcore:filling/radpop');
 });
 ServerEvents.tags('item', (e) => {
   e.remove('cavedelight:slam', ['alexscaves:slam']);

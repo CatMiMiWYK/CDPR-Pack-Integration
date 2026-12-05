@@ -13,11 +13,11 @@ ServerEvents.recipes((e) => {
         Fluid.of('createdelightcore:base_syrup', 250),
       ])
       .heatRequirement('cooled')
-      .id(`createdelight:cooling_mixing/${outputFluidIcecream.split(':')[1]}`);
+      .id(`createdelightcore:cooling_mixing/${outputFluidIcecream.split(':')[1]}`);
     e.recipes.create
       .mixing(icecreamscoop, Fluid.of(outputFluidIcecream, 250))
       .heatRequirement('frozen')
-      .id(`createdelight:cooling_mixing/${icecreamscoop.split(':')[1]}`);
+      .id(`createdelightcore:cooling_mixing/${icecreamscoop.split(':')[1]}`);
   }
 
   /**
@@ -70,64 +70,64 @@ ServerEvents.recipes((e) => {
     create
       .mixing([Fluid.of(outputFluidIcecream, 250), 'minecraft:bowl'], icecream)
       .heated()
-      .id(`createdelight:empty_mixing/${icecream.split(':')[1]}`);
+      .id(`createdelightcore:empty_mixing/${icecream.split(':')[1]}`);
     e.recipes.createdelight
       .big_centrifugation()
       .inputFluids(Fluid.of(outputFluidMilkshake, 250))
       .outputFluids(Fluid.of('minecraft:milk', 250))
       .outputFluids(Fluid.of(outputFluidIcecream, 250))
       .duration(100)
-      .id(`createdelight:big_centrifugation/separation/${outputFluidMilkshake.split(':')[1]}`);
+      .id(`createdelightcore:big_centrifugation/separation/${outputFluidMilkshake.split(':')[1]}`);
 
     create
       .mixing(Fluid.of(outputFluidMilkshake, 250), [icecreamscoop, Fluid.of('minecraft:milk', 250)])
-      .id(`createdelight:mixing/${outputFluidMilkshake.split(':')[1]}`);
+      .id(`createdelightcore:mixing/${outputFluidMilkshake.split(':')[1]}`);
     create
       .emptying([Fluid.of(outputFluidMilkshake, 250), 'minecraft:glass_bottle'], milkshake)
-      .id(`createdelight:emptying/${outputFluidMilkshake.split(':')[1]}`);
+      .id(`createdelightcore:emptying/${outputFluidMilkshake.split(':')[1]}`);
 
     kubejs
       .shapeless(icecreamscoop, icecream)
       .replaceIngredient(icecream, 'minecraft:bowl')
-      .id(`createdelight:shapeless/${icecreamscoop.split(':')[1]}`);
+      .id(`createdelightcore:shapeless/${icecreamscoop.split(':')[1]}`);
     e.recipes.kubejs
       .shapeless(`4x ${icecreamscoop}`, [icecreamblock])
-      .id(`createdelight:shapeless/${icecreamblock.split(':')[1]}`);
+      .id(`createdelightcore:shapeless/${icecreamblock.split(':')[1]}`);
 
     create
       .deploying(icecream, ['minecraft:bowl', icecreamscoop])
-      .id(`createdelight:deploying/${icecream.split(':')[1]}`);
+      .id(`createdelightcore:deploying/${icecream.split(':')[1]}`);
     kubejs
       .shapeless(icecream, ['minecraft:bowl', icecreamscoop])
-      .id(`createdelight:shapeless/${icecream.split(':')[1]}`);
+      .id(`createdelightcore:shapeless/${icecream.split(':')[1]}`);
 
     e.recipes.create
       .deploying(icecreamcone, ['cosmopolitan:wafer_cone', icecreamscoop])
-      .id(`createdelight:deploying/${icecreamcone.split(':')[1]}`);
+      .id(`createdelightcore:deploying/${icecreamcone.split(':')[1]}`);
     e.recipes.kubejs
       .shapeless(icecreamcone, ['cosmopolitan:wafer_cone', icecreamscoop])
-      .id(`createdelight:shapeless/${icecreamcone.split(':')[1]}_manual_only`);
+      .id(`createdelightcore:shapeless/${icecreamcone.split(':')[1]}_manual_only`);
     e.recipes.kubejs
       .shapeless(icecreamcone, ['cosmopolitan:wafer_cone', icecream])
-      .id(`createdelight:shapeless/${icecreamcone.split(':')[1]}_from_icecream`)
+      .id(`createdelightcore:shapeless/${icecreamcone.split(':')[1]}_from_icecream`)
       .replaceIngredient(icecream, 'minecraft:bowl');
 
     e.recipes.kubejs
       .shapeless(milkshake, ['minecraft:glass_bottle', icecream, '#forge:milk'])
-      .id(`createdelight:shapeless/${milkshake.split(':')[1]}`)
+      .id(`createdelightcore:shapeless/${milkshake.split(':')[1]}`)
       .replaceIngredient(icecream, 'minecraft:bowl');
     create
       .filling(milkshake, ['minecraft:glass_bottle', Fluid.of(outputFluidMilkshake, 250)])
-      .id(`createdelight:filling/${milkshake.split(':')[1]}`);
+      .id(`createdelightcore:filling/${milkshake.split(':')[1]}`);
     create
       .deploying(milkshake, ['farmersdelight:milk_bottle', icecreamscoop])
-      .id(`createdelight:deploying/${milkshake.split(':')[1]}_form_milk`);
+      .id(`createdelightcore:deploying/${milkshake.split(':')[1]}_form_milk`);
 
     e.recipes.kubejs
       .shaped(icecreamblock, ['AA', 'AA'], {
         A: icecreamscoop,
       })
-      .id(`createdelight:shaped/${icecreamblock.split(':')[1]}`);
+      .id(`createdelightcore:shaped/${icecreamblock.split(':')[1]}`);
   }
   make_ice_cream(
     e,

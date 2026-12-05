@@ -21,11 +21,11 @@ ServerEvents.recipes((event) => {
         4,
         1
       ),
-      'createdelight:kinetic_transmission_component',
+      'createdelightcore:kinetic_transmission_component',
       'create:andesite_casing',
       'create:electron_tube'
     )
-    .id('createdelight:smithing_transform/kinetic_configuration_module');
+    .id('createdelightcore:smithing_transform/kinetic_configuration_module');
 
   minecraft
     .smithing_transform(
@@ -36,11 +36,11 @@ ServerEvents.recipes((event) => {
         4,
         2
       ),
-      'createdelight:andesite_structure_component',
+      'createdelightcore:andesite_structure_component',
       'create:andesite_casing',
       'create:super_glue'
     )
-    .id('createdelight:smithing_transform/structural_configuration_module');
+    .id('createdelightcore:smithing_transform/structural_configuration_module');
 
   minecraft
     .smithing_transform(
@@ -51,11 +51,11 @@ ServerEvents.recipes((event) => {
         8,
         1
       ),
-      'createdelight:copper_fluid_component',
+      'createdelightcore:copper_fluid_component',
       'create:copper_casing',
-      'createdelight:sealed_joint_component'
+      'createdelightcore:sealed_joint_component'
     )
-    .id('createdelight:smithing_transform/fluid_configuration_module');
+    .id('createdelightcore:smithing_transform/fluid_configuration_module');
 
   minecraft
     .smithing_transform(
@@ -66,11 +66,11 @@ ServerEvents.recipes((event) => {
         4,
         4
       ),
-      'createdelight:brass_control_component',
+      'createdelightcore:brass_control_component',
       'create:brass_casing',
       'create:precision_mechanism'
     )
-    .id('createdelight:smithing_transform/control_configuration_module');
+    .id('createdelightcore:smithing_transform/control_configuration_module');
 
   minecraft
     .smithing_transform(
@@ -81,9 +81,9 @@ ServerEvents.recipes((event) => {
         4,
         1
       ),
-      'createdelight:logic_component',
+      'createdelightcore:logic_component',
       'create:brass_casing',
       'create:transmitter'
     )
-    .id('createdelight:smithing_transform/logistics_configuration_module');
+    .id('createdelightcore:smithing_transform/logistics_configuration_module');
 });

@@ -90,8 +90,8 @@ ServerEvents.recipes((e) => {
       200,
       'bowl'
     )
-    .id('createdelight:cooking/seafood_gumbo');
+    .id('createdelightcore:cooking/seafood_gumbo');
   e.recipes.farmersdelight
     .cooking('alexsmobs:lobster_tail', 'alexsmobs:cooked_lobster_tail', 1.0, 200)
-    .id('createdelight:cooked_lobster_tail');
+    .id('createdelightcore:cooked_lobster_tail');
 });

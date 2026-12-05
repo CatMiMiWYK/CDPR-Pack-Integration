@@ -2,8 +2,8 @@ PlayerEvents.tick((e) => {
   const { player } = e;
   let item = player.mainHandItem;
   if (!(item.item instanceof global.CDServerJavaClasses.$ModularItem)) return;
-  if (!TetraUtil.itemHasEffect(item, 'createdelight:forstall')) return;
-  let efficiency = TetraUtil.getEffectEfficiency(item, 'createdelight:forstall');
+  if (!TetraUtil.itemHasEffect(item, 'createdelightcore:forstall')) return;
+  let efficiency = TetraUtil.getEffectEfficiency(item, 'createdelightcore:forstall');
   let name = 'tetra_effect_forstall_countdown';
   let count = player.persistentData.getInt(name);
   if (count == null) player.persistentData.putInt(name, efficiency * 20);
@@ -18,15 +18,15 @@ PlayerEvents.tick((e) => {
  *
  * @param {Internal.LivingHurtEvent} e
  */
-global.TetraForstallAttackEffect = function (e) {
+function TetraForstallAttackEffect(e) {
   let player = e.getSource().getPlayer();
   if (player == null || !player.isPlayer()) return;
   let item = player.mainHandItem;
 
   if (item.item instanceof global.CDServerJavaClasses.$ModularItem) {
-    if (TetraUtil.itemHasEffect(item, 'createdelight:forstall')) {
-      let efficiency = TetraUtil.getEffectEfficiency(item, 'createdelight:forstall');
-      let level = TetraUtil.getEffectLevel(item, 'createdelight:forstall');
+    if (TetraUtil.itemHasEffect(item, 'createdelightcore:forstall')) {
+      let efficiency = TetraUtil.getEffectEfficiency(item, 'createdelightcore:forstall');
+      let level = TetraUtil.getEffectLevel(item, 'createdelightcore:forstall');
       let count = player.persistentData.get('tetra_effect_forstall_countdown');
       if (count == 0) {
         e.setAmount(e.amount * level);
@@ -34,4 +34,4 @@ global.TetraForstallAttackEffect = function (e) {
       player.persistentData.putInt('tetra_effect_forstall_countdown', efficiency * 20);
     }
   }
-};
+}

@@ -295,15 +295,15 @@ function buildGreenhouse(machine, player, length, width, height) {
   );
 }
 
-MBDMachineEvents.onPlaced('createdelight:greenhouse_builder', (e) => {
+MBDMachineEvents.onPlaced('createdelightcore:greenhouse_builder', (e) => {
   ensureGreenhouseDefaults(e.event.machine);
 });
 
-MBDMachineEvents.onLoad('createdelight:greenhouse_builder', (e) => {
+MBDMachineEvents.onLoad('createdelightcore:greenhouse_builder', (e) => {
   ensureGreenhouseDefaults(e.event.machine);
 });
 
-MBDMachineEvents.onUI('createdelight:greenhouse_builder', (e) => {
+MBDMachineEvents.onUI('createdelightcore:greenhouse_builder', (e) => {
   const machine = e.event.machine;
   const root = e.event.root;
   const player = e.event.player;

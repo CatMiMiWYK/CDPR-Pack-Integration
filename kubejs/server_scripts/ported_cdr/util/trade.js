@@ -10,7 +10,7 @@ TradeUtil.replaceVillageTradeIndex = function (e, villager, trades, index) {
   // if (villager.startsWith("minecraft:") || !villager.includes(":"))
   //     e.removeVanillaTrades([villager], index)
   // else
-  e.removeModdedTrades([villager], index);
+  if (typeof e.removeModdedTrades === 'function') e.removeModdedTrades([villager], index);
   this.addVillageTradeIndex(e, villager, trades, index);
 };
 /**

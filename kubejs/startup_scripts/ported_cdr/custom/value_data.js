@@ -80,7 +80,7 @@ let DefaultFoodIngredientList = [
   'butchercraft:sinew',
   'butchercraft:fat',
 
-  'createdelight:dry_yeast',
+  'createdelightcore:dry_yeast',
 ];
 
 let MaterialWhitelistValueDict = {
@@ -157,9 +157,9 @@ let MaterialWhitelistValueDict = {
   'cosmopolitan:kabloom_pips': 1,
   'cosmopolitan:blisterberry_pips': 1,
   'cosmopolitan:droopfruit_pips': 1,
-  'createdelight:adzuki_beans_seed': 1,
-  'createdelight:artemisia_argyi_seed': 1,
-  'createdelight:graycotton_seed': 1,
+  'createdelightcore:adzuki_beans_seed': 1,
+  'createdelightcore:artemisia_argyi_seed': 1,
+  'createdelightcore:graycotton_seed': 1,
   'festival_delicacies:chinese_cabbage_seeds': 1,
   'festival_delicacies:eggplant_seeds': 1,
   'festival_delicacies:garlic_chive_seeds': 1,
@@ -229,11 +229,11 @@ let MaterialWhitelistValueDict = {
   'ratatouille:salty_dough': 3,
   'ratatouille:wheat_kernels': 1,
   'ratatouille:cocoa_solids': 2,
-  'createdelight:corn_flour': 2,
+  'createdelightcore:corn_flour': 2,
   'bakeries:foamed_cream': 3,
-  'createdelight:board_noodles': 2,
-  'createdelight:wafer_dough': 5,
-  'createdelight:vermicelli': 2,
+  'createdelightcore:board_noodles': 2,
+  'createdelightcore:wafer_dough': 5,
+  'createdelightcore:vermicelli': 2,
   'bakeries:whole_wheat_dough': 3,
   'bakeries:bagel_dough': 4,
   'bakeries:whole_wheat_bagel_dough': 4,
@@ -350,7 +350,7 @@ let FoodIngredientValueDict = {
 
   'crabbersdelight:crab': 4,
 
-  'createdelight:butter': 2,
+  'createdelightcore:butter': 2,
 
   'miners_delight:wild_cave_carrots': 4,
 };

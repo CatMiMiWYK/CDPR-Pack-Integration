@@ -17,7 +17,7 @@ muffin_list.forEach((muffin) => {
     });
   });
   ServerEvents.recipes((e) => {
-    baking(e, `createdelight:unbaked_${muffin.split(':')[1]}`, muffin, 1, 'food', 100);
+    baking(e, `createdelightcore:unbaked_${muffin.split(':')[1]}`, muffin, 1, 'food', 100);
   });
 });
 ServerEvents.tags('item', (e) => {
@@ -42,28 +42,28 @@ ServerEvents.recipes((e) => {
     'dungeonsdelight:monster_cooking/misc/monster_muffin',
   ]);
   e.recipes.create
-    .deploying('createdelight:unbaked_cranberry_muffin', [
+    .deploying('createdelightcore:unbaked_cranberry_muffin', [
       'bakeries:paper_cup_cake_paste',
       'fruitsdelight:cranberry',
     ])
-    .id('createdelight:unbaked_cranberry_muffin');
+    .id('createdelightcore:unbaked_cranberry_muffin');
   e.recipes.create
-    .deploying('createdelight:unbaked_blueberry_muffin', [
+    .deploying('createdelightcore:unbaked_blueberry_muffin', [
       'bakeries:paper_cup_cake_paste',
       'fruitsdelight:blueberry',
     ])
-    .id('createdelight:unbaked_blueberry_muffin');
+    .id('createdelightcore:unbaked_blueberry_muffin');
   e.recipes.create
-    .filling('createdelight:unbaked_red_velvet_cupcake', [
-      Fluid.of('createdelight:red_velvet_cake_batter', 250),
+    .filling('createdelightcore:unbaked_red_velvet_cupcake', [
+      Fluid.of('createdelightcore:red_velvet_cake_batter', 250),
       'bakeries:paper_cup',
     ])
-    .id('createdelight:filling/unbaked_red_velvet_cupcake');
+    .id('createdelightcore:filling/unbaked_red_velvet_cupcake');
   {
     let iner = 'bakeries:paper_cup_cake_paste';
     e.recipes.create
       .sequenced_assembly(
-        'createdelight:unbaked_chocolate_pumpkin_muffin',
+        'createdelightcore:unbaked_chocolate_pumpkin_muffin',
         'bakeries:paper_cup_cake_paste',
         [
           e.recipes.create.deploying(iner, [iner, '#seasonals:pumpkin_puree']),
@@ -72,13 +72,13 @@ ServerEvents.recipes((e) => {
       )
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:unbaked_chocolate_pumpkin_muffin');
+      .id('createdelightcore:unbaked_chocolate_pumpkin_muffin');
   }
   {
     let iner = 'bakeries:paper_cup_cake_paste';
     e.recipes.create
       .sequenced_assembly(
-        'createdelight:unbaked_mixed_berry_muffin',
+        'createdelightcore:unbaked_mixed_berry_muffin',
         'bakeries:paper_cup_cake_paste',
         [
           e.recipes.create.deploying(iner, [iner, '#alexscaves:sweet_berries']),
@@ -87,17 +87,21 @@ ServerEvents.recipes((e) => {
       )
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:unbaked_mixed_berry_muffin');
+      .id('createdelightcore:unbaked_mixed_berry_muffin');
   }
   {
     let iner = 'bakeries:paper_cup_cake_paste';
     e.recipes.create
-      .sequenced_assembly('createdelight:unbaked_monster_muffin', 'bakeries:paper_cup_cake_paste', [
-        e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:spider_extract']),
-        e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:rotbulb']),
-      ])
+      .sequenced_assembly(
+        'createdelightcore:unbaked_monster_muffin',
+        'bakeries:paper_cup_cake_paste',
+        [
+          e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:spider_extract']),
+          e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:rotbulb']),
+        ]
+      )
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:unbaked_monster_muffin');
+      .id('createdelightcore:unbaked_monster_muffin');
   }
 });

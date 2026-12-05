@@ -1,56 +1,62 @@
 ServerEvents.recipes((e) => {
   //安山总线
   e.recipes.create
-    .item_application('createdelight:andesite_import_bus', [
+    .item_application('createdelightcore:andesite_import_bus', [
       'create:andesite_casing',
       'functionalstorage:controller_extension',
     ])
-    .id('createdelight:andesite_import_bus');
+    .id('createdelightcore:andesite_import_bus');
   e.recipes.kubejs
-    .shapeless('createdelight:andesite_export_bus', 'createdelight:andesite_import_bus')
-    .id('createdelight:andesite_export_bus_from_import_bus');
+    .shapeless('createdelightcore:andesite_export_bus', 'createdelightcore:andesite_import_bus')
+    .id('createdelightcore:andesite_export_bus_from_import_bus');
   e.recipes.kubejs
-    .shapeless('createdelight:andesite_import_bus', 'createdelight:andesite_export_bus')
-    .id('createdelight:andesite_import_bus_from_export_bus');
+    .shapeless('createdelightcore:andesite_import_bus', 'createdelightcore:andesite_export_bus')
+    .id('createdelightcore:andesite_import_bus_from_export_bus');
   //钢总线
   e.recipes.create
-    .item_application('createdelight:steel_import_bus', [
+    .item_application('createdelightcore:steel_import_bus', [
       'createdelightcore:steel_casing',
       'functionalstorage:controller_extension',
     ])
-    .id('createdelight:steel_import_bus');
+    .id('createdelightcore:steel_import_bus');
   e.recipes.kubejs
-    .shapeless('createdelight:steel_export_bus', 'createdelight:steel_import_bus')
-    .id('createdelight:steel_export_bus_from_import_bus');
+    .shapeless('createdelightcore:steel_export_bus', 'createdelightcore:steel_import_bus')
+    .id('createdelightcore:steel_export_bus_from_import_bus');
   e.recipes.kubejs
-    .shapeless('createdelight:steel_import_bus', 'createdelight:steel_export_bus')
-    .id('createdelight:steel_import_bus_from_export_bus');
+    .shapeless('createdelightcore:steel_import_bus', 'createdelightcore:steel_export_bus')
+    .id('createdelightcore:steel_import_bus_from_export_bus');
   //锻造钢总线
   e.recipes.create
-    .item_application('createdelight:forged_steel_import_bus', [
+    .item_application('createdelightcore:forged_steel_import_bus', [
       'createdelightcore:forge_steel_casing',
       'functionalstorage:controller_extension',
     ])
-    .id('createdelight:forged_steel_import_bus');
+    .id('createdelightcore:forged_steel_import_bus');
   e.recipes.kubejs
-    .shapeless('createdelight:forged_steel_export_bus', 'createdelight:forged_steel_import_bus')
-    .id('createdelight:forged_steel_export_bus_from_import_bus');
+    .shapeless(
+      'createdelightcore:forged_steel_export_bus',
+      'createdelightcore:forged_steel_import_bus'
+    )
+    .id('createdelightcore:forged_steel_export_bus_from_import_bus');
   e.recipes.kubejs
-    .shapeless('createdelight:forged_steel_import_bus', 'createdelight:forged_steel_export_bus')
-    .id('createdelight:forged_steel_import_bus_from_export_bus');
+    .shapeless(
+      'createdelightcore:forged_steel_import_bus',
+      'createdelightcore:forged_steel_export_bus'
+    )
+    .id('createdelightcore:forged_steel_import_bus_from_export_bus');
   //屠宰室核心
-  e.shaped('createdelight:butchery_room', ['ABA', 'BCB', 'ABA'], {
+  e.shaped('createdelightcore:butchery_room', ['ABA', 'BCB', 'ABA'], {
     A: 'create:andesite_casing',
     B: 'create:andesite_alloy',
     C: 'create:precision_mechanism',
-  }).id('createdelight:butchery_room');
-  e.shaped('createdelight:create_in', [' A ', 'ABA', ' A '], {
+  }).id('createdelightcore:butchery_room');
+  e.shaped('createdelightcore:create_in', [' A ', 'ABA', ' A '], {
     A: 'create:cogwheel',
     B: 'create:gearbox',
-  }).id('createdelight:create_in');
+  }).id('createdelightcore:create_in');
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:hydropower_station',
+      'createdelightcore:hydropower_station',
       ['AAAAA', 'ABBCA', 'ABDCA', 'ABCCA', 'AAAAA'],
       {
         A: 'ae2:sky_stone_brick',
@@ -59,11 +65,11 @@ ServerEvents.recipes((e) => {
         D: 'vintageimprovements:redstone_module',
       }
     )
-    .id('createdelight:mechanical_crafting/hydropower_station');
+    .id('createdelightcore:mechanical_crafting/hydropower_station');
   // 涡轮转子
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:wooden_fan',
+      'createdelightcore:wooden_fan',
       [' A A ', 'ABBBA', ' BCB ', 'ABBBA', ' A A '],
       {
         A: '#minecraft:wooden_slabs',
@@ -71,18 +77,22 @@ ServerEvents.recipes((e) => {
         C: 'create:large_water_wheel',
       }
     )
-    .id('createdelight:mechanical_crafting/wooden_fan');
+    .id('createdelightcore:mechanical_crafting/wooden_fan');
   e.recipes.create
-    .mechanical_crafting('createdelight:steel_fan', [' A A ', 'ABBBA', ' BCB ', 'ABBBA', ' A A '], {
-      A: 'createdelight:steel_sheet',
-      B: 'ae2:sky_dust',
-      C: 'createdelight:wooden_fan',
-    })
-    .id('createdelight:mechanical_crafting/steel_fan');
+    .mechanical_crafting(
+      'createdelightcore:steel_fan',
+      [' A A ', 'ABBBA', ' BCB ', 'ABBBA', ' A A '],
+      {
+        A: 'createdelightcore:steel_sheet',
+        B: 'ae2:sky_dust',
+        C: 'createdelightcore:wooden_fan',
+      }
+    )
+    .id('createdelightcore:mechanical_crafting/steel_fan');
   {
-    let iner = 'createdelight:steel_fan';
+    let iner = 'createdelightcore:steel_fan';
     e.recipes.create
-      .sequenced_assembly('createdelight:forge_steel_fan', iner, [
+      .sequenced_assembly('createdelightcore:forge_steel_fan', iner, [
         e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
         e.recipes.create.filling(iner, [
           iner,
@@ -92,28 +102,28 @@ ServerEvents.recipes((e) => {
       ])
       .transitionalItem(iner)
       .loops(4)
-      .id('createdelight:sequenced_assembly/forge_steel_fan');
+      .id('createdelightcore:sequenced_assembly/forge_steel_fan');
   }
   {
-    let iner = 'createdelight:forge_steel_fan';
+    let iner = 'createdelightcore:forge_steel_fan';
     e.recipes.create
-      .sequenced_assembly('createdelight:dragon_steel_fan', iner, [
+      .sequenced_assembly('createdelightcore:dragon_steel_fan', iner, [
         e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
         e.recipes.create.filling(iner, [
           iner,
-          FluidIngredients('createdelight:molten_dragon_steel', 90),
+          FluidIngredients('createdelightcore:molten_dragon_steel', 90),
         ]),
         e.recipes.create.pressing(iner, iner),
       ])
       .transitionalItem(iner)
       .loops(4)
-      .id('createdelight:sequenced_assembly/dragon_steel_fan');
+      .id('createdelightcore:sequenced_assembly/dragon_steel_fan');
   }
 
   //合金电炉
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:alloy_electric_furnace',
+      'createdelightcore:alloy_electric_furnace',
       ['ABBBA', 'ACCCA', 'ADEDA', 'AFFFA', 'AAAAA'],
       {
         A: '#forge:plates/steel',
@@ -124,49 +134,49 @@ ServerEvents.recipes((e) => {
         F: 'create:sturdy_sheet',
       }
     )
-    .id('createdelight:mechanical_crafting/alloy_electric_furnace');
+    .id('createdelightcore:mechanical_crafting/alloy_electric_furnace');
   e.recipes.kubejs
-    .shaped('createdelight:greenhouse_builder', ['ABA', 'CDC', 'ABA'], {
+    .shaped('createdelightcore:greenhouse_builder', ['ABA', 'CDC', 'ABA'], {
       A: '#forge:glass/colorless',
       B: 'create:iron_sheet',
       C: 'create:andesite_casing',
       D: 'create:schematicannon',
     })
-    .id('createdelight:greenhouse_builder');
+    .id('createdelightcore:greenhouse_builder');
   e.recipes.kubejs
-    .shaped('createdelight:sell_bin', ['ABA', 'ACA', 'AAA'], {
+    .shaped('createdelightcore:sell_bin', ['ABA', 'ACA', 'AAA'], {
       A: '#minecraft:planks',
       B: '#forge:chests',
       C: 'lightmanscurrency:trading_core',
     })
-    .id('createdelight:sell_bin');
+    .id('createdelightcore:sell_bin');
   e.recipes.kubejs
-    .shaped('createdelight:life_matter_extractor', ['ABA', 'CDC', 'AEA'], {
+    .shaped('createdelightcore:life_matter_extractor', ['ABA', 'CDC', 'AEA'], {
       A: 'create:brass_sheet',
       B: 'create:brass_funnel',
       C: 'create:brass_casing',
-      D: 'createdelight:quality_absorber',
+      D: 'createdelightcore:quality_absorber',
       E: 'vintageimprovements:centrifuge',
     })
-    .id('createdelight:life_matter_extractor');
+    .id('createdelightcore:life_matter_extractor');
 
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:big_centrifuge',
+      'createdelightcore:big_centrifuge',
       ['AABAA', 'ACCDA', 'FCEDF', 'ACDDA', 'AABAA'],
       {
         A: 'createdelightcore:steel_casing',
-        B: 'createdelight:magnetic_mechanism',
+        B: 'createdelightcore:magnetic_mechanism',
         C: 'alexscaves:azure_neodymium_ingot',
         D: 'alexscaves:scarlet_neodymium_ingot',
         E: 'alexscaves:heart_of_iron',
         F: 'northstar:circuit',
       }
     )
-    .id('createdelight:mechanical_crafting/big_centrifuge');
+    .id('createdelightcore:mechanical_crafting/big_centrifuge');
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:centrifuge_rotor',
+      'createdelightcore:centrifuge_rotor',
       [' A A ', 'ABABA', ' ACA ', 'ABABA', ' A A '],
       {
         A: 'northstar:titanium_sheet',
@@ -174,10 +184,10 @@ ServerEvents.recipes((e) => {
         C: 'vintageimprovements:centrifuge',
       }
     )
-    .id('createdelight:mechanical_crafting/centrifuge_rotor');
+    .id('createdelightcore:mechanical_crafting/centrifuge_rotor');
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:fission_fuel_assembly',
+      'createdelightcore:fission_fuel_assembly',
       ['AAAAA', 'ABCBA', 'ABCBA', 'AAAAA'],
       {
         A: 'create_new_age:reactor_casing',
@@ -185,10 +195,10 @@ ServerEvents.recipes((e) => {
         C: 'alexscaves:fissile_core',
       }
     )
-    .id('createdelight:mechanical_crafting/fission_fuel_assembly');
+    .id('createdelightcore:mechanical_crafting/fission_fuel_assembly');
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:fission_reactor',
+      'createdelightcore:fission_reactor',
       ['AAAAA', 'ABCBA', 'ADEDA', 'ABCBA', 'AAAAA'],
       {
         A: 'create_new_age:reactor_casing',
@@ -198,14 +208,14 @@ ServerEvents.recipes((e) => {
         E: 'vintageimprovements:redstone_module',
       }
     )
-    .id('createdelight:mechanical_crafting/fission_reactor');
+    .id('createdelightcore:mechanical_crafting/fission_reactor');
   e.recipes.kubejs
-    .shaped('createdelight:order_deliverer_item', ['AB ', 'BC '], {
-      A: 'createdelight:unopened_order',
+    .shaped('createdelightcore:order_deliverer_item', ['AB ', 'BC '], {
+      A: 'createdelightcore:unopened_order',
       B: 'lightmanscurrency:trading_core',
       C: '#forge:chests',
     })
-    .id('createdelight:order_deliverer_item');
+    .id('createdelightcore:order_deliverer_item');
 
   let orderBoardCertificate = global.Order.reputation.getPermitIngredient('order_board');
   let supplyCommissionCertificate =
@@ -236,7 +246,7 @@ ServerEvents.recipes((e) => {
       F: orderRequesterCertificate,
     })
     .keepIngredient(orderRequesterCertificate)
-    .id('createdelight:order_requester');
+    .id('createdelightcore:order_requester');
 
   e.recipes.kubejs
     .shaped('createdelightcore:order_board', ['FBA', 'CDC', 'AEA'], {
@@ -248,30 +258,30 @@ ServerEvents.recipes((e) => {
       F: orderBoardCertificate,
     })
     .keepIngredient(orderBoardCertificate)
-    .id('createdelight:order_board');
+    .id('createdelightcore:order_board');
 
   e.recipes.kubejs
-    .shaped('createdelight:order_submission_port', ['FBA', 'CDC', 'AEA'], {
+    .shaped('createdelightcore:order_submission_port', ['FBA', 'CDC', 'AEA'], {
       A: 'create:brass_sheet',
       B: 'create:packager',
       C: 'create:brass_funnel',
-      D: 'createdelight:order_deliverer_item',
+      D: 'createdelightcore:order_deliverer_item',
       E: 'lightmanscurrency:trading_core',
       F: orderSubmissionCertificate,
     })
     .keepIngredient(orderSubmissionCertificate)
-    .id('createdelight:order_submission_port');
+    .id('createdelightcore:order_submission_port');
   // e.recipes.kubejs.shapeless(
-  //     "createdelight:contract_executor",
+  //     "createdelightcore:contract_executor",
   //     [
-  //         "createdelight:order_deliverer_item",
+  //         "createdelightcore:order_deliverer_item",
   //         "#create:table_cloths"
   //     ]
-  // ).id("createdelight:contract_executor")
+  // ).id("createdelightcore:contract_executor")
 
   e.recipes.create
     .mechanical_crafting(
-      'createdelight:mechanical_craft_encoder',
+      'createdelightcore:mechanical_craft_encoder',
       ['AABAA', 'ABCBA', 'BCDCB', 'ABCBA', 'AABAA'],
       {
         A: 'create:brass_sheet',
@@ -280,12 +290,12 @@ ServerEvents.recipes((e) => {
         D: 'create:factory_gauge',
       }
     )
-    .id('createdelight:mechanical_crafting/mechanical_craft_encoder');
+    .id('createdelightcore:mechanical_crafting/mechanical_craft_encoder');
 
   e.recipes.create
-    .item_application('createdelight:fission_reactor_controller', [
+    .item_application('createdelightcore:fission_reactor_controller', [
       'createdelightcore:forge_steel_casing',
       'vintageimprovements:redstone_module',
     ])
-    .id('createdelight:fission_reactor_controller');
+    .id('createdelightcore:fission_reactor_controller');
 });

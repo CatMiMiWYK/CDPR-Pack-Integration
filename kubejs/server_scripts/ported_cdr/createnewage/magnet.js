@@ -20,7 +20,7 @@ ServerEvents.recipes((e) => {
   e.recipes.vintageimprovements
     .pressurizing('create_new_age:magnetite_block', ingr_1)
     .heated()
-    .id('createdelight:pressurizing/magnetite_block');
+    .id('createdelightcore:pressurizing/magnetite_block');
   // 红石磁铁
   e.recipes.vintageimprovements
     .pressurizing('create_new_age:redstone_magnet', [
@@ -28,9 +28,9 @@ ServerEvents.recipes((e) => {
       'minecraft:redstone',
     ])
     .heated()
-    .id('createdelight:shaped/redstone_magnet');
+    .id('createdelightcore:shaped/redstone_magnet');
   // 铁金介质磁铁
-  let iner_3 = 'createdelight:incomplete_layered_magnet';
+  let iner_3 = 'createdelightcore:incomplete_layered_magnet';
   e.recipes.create
     .sequenced_assembly('create_new_age:layered_magnet', 'create_new_age:redstone_magnet', [
       e.recipes.create.deploying(iner_3, [iner_3, 'create_new_age:overcharged_golden_sheet']),
@@ -38,7 +38,7 @@ ServerEvents.recipes((e) => {
     ])
     .loops(3)
     .transitionalItem(iner_3)
-    .id('createdelight:shaped/layered_magnet');
+    .id('createdelightcore:shaped/layered_magnet');
   // 钻石磁铁
   e.recipes.vintageimprovements
     .pressurizing('create_new_age:fluxuated_magnetite', [
@@ -51,7 +51,7 @@ ServerEvents.recipes((e) => {
     ])
     .secondaryFluidInput(0)
     .heated()
-    .id('createdelight:fluxuated_magnetite');
+    .id('createdelightcore:fluxuated_magnetite');
   // 下界合金磁铁
   e.recipes.vintageimprovements
     .pressurizing('create_new_age:netherite_magnet', [
@@ -60,7 +60,7 @@ ServerEvents.recipes((e) => {
       Fluid.of('createdelightcore:molten_azure_neodymium', 180),
     ])
     .heated()
-    .id('createdelight:shaped/netherite_magnet_1');
+    .id('createdelightcore:shaped/netherite_magnet_1');
   e.recipes.vintageimprovements
     .pressurizing('create_new_age:netherite_magnet', [
       'create_new_age:fluxuated_magnetite',
@@ -68,13 +68,13 @@ ServerEvents.recipes((e) => {
       Fluid.of('createdelightcore:molten_scarlet_neodymium', 180),
     ])
     .heated()
-    .id('createdelight:shaped/netherite_magnet_2');
+    .id('createdelightcore:shaped/netherite_magnet_2');
   // 碳刷
-  let iner_4 = 'createdelight:incomplete_carbon_brushes';
+  let iner_4 = 'createdelightcore:incomplete_carbon_brushes';
   e.recipes.create
     .sequenced_assembly('create_new_age:carbon_brushes', 'create:shaft', [
       e.recipes.create.deploying(iner_4, [iner_4, 'createaddition:copper_spool']),
-      e.recipes.create.deploying(iner_4, [iner_4, 'createdelight:carbon_plate']),
+      e.recipes.create.deploying(iner_4, [iner_4, 'createdelightcore:carbon_plate']),
       e.recipes.create.filling(iner_4, [
         iner_4,
         Fluid.of('createdelightcore:molten_andesite', 810),
@@ -82,7 +82,7 @@ ServerEvents.recipes((e) => {
     ])
     .loops(1)
     .transitionalItem(iner_4)
-    .id('createdelight:shaped/carbon_brushes');
+    .id('createdelightcore:shaped/carbon_brushes');
   // 发电机
   e.recipes.create
     .mechanical_crafting(
@@ -95,5 +95,5 @@ ServerEvents.recipes((e) => {
         D: 'createaddition:alternator',
       }
     )
-    .id('createdelight:mechanical_crafting/generator_coil');
+    .id('createdelightcore:mechanical_crafting/generator_coil');
 });

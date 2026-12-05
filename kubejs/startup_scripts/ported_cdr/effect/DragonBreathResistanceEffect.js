@@ -5,7 +5,7 @@ global.DragonBreathResistanceEffect = function (e) {
   let entity = e.entity;
   if (entity.type != 'minecraft:player') return;
 
-  let effect = entity.getEffect('createdelight:dragon_breath_resistance');
+  let effect = entity.getEffect('createdelightcore:dragon_breath_resistance');
   if (effect == null) return;
 
   let dragonBreath = ['dragon_fire', 'dragon_ice', 'dragon_lightning'];

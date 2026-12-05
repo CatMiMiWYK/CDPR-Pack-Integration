@@ -1,4 +1,4 @@
-MoreJSEvents.villagerTrades((e) => {
+MoreJS.villagerTrades((e) => {
   TradeUtil.replaceVillageTradeIndex(
     e,
     'vinery:winemaker',

@@ -3,7 +3,7 @@ ServerEvents.recipes((e) => {
   create
     .item_application('createdelightcore:forge_steel_casing', [
       'northstar:tungsten_sheetmetal',
-      'createdelight:forged_steel_ingot',
+      'createdelightcore:forged_steel_ingot',
     ])
     .id('createdelightcore:forge_steel_casing');
   create

@@ -19,7 +19,7 @@ let SATELLITE_NAVIGATION_UI_CREATOR = null;
 try {
   SATELLITE_NAVIGATION_UI_CREATOR = UIProject.loadUIFromFile(SATELLITE_UI_FILE);
 } catch (error) {
-  console.error(`[Create Delight] Failed to load satellite navigation UI: ${error}`);
+  console.warn(`[Create Delight] Satellite navigation UI skipped: ${error}`);
 }
 
 const SATELLITE_GROUPS = {
@@ -30,8 +30,8 @@ const SATELLITE_GROUPS = {
   },
   moon: {
     name: '月球测绘卫星',
-    deploymentDimensions: ['northstar:moon', 'createdelight:lunar_farside'],
-    targetDimensions: ['northstar:moon', 'createdelight:lunar_farside'],
+    deploymentDimensions: ['northstar:moon', 'createdelightcore:lunar_farside'],
+    targetDimensions: ['northstar:moon', 'createdelightcore:lunar_farside'],
   },
   mars: {
     name: '火星测绘卫星',
@@ -58,7 +58,7 @@ const SATELLITE_GROUPS = {
 const SATELLITE_DIMENSION_NAMES = {
   'minecraft:overworld': '主世界',
   'northstar:moon': '月球',
-  'createdelight:lunar_farside': '月背异常区',
+  'createdelightcore:lunar_farside': '月背异常区',
   'northstar:mars': '火星',
   'northstar:mercury': '水星',
   'northstar:venus': '金星',
@@ -799,15 +799,20 @@ function createSatelliteNavigationUI(event) {
   return root;
 }
 
-ItemEvents.rightClicked('createdelight:folded_mapping_satellite', (event) => {
+ItemEvents.rightClicked('createdelightcore:folded_mapping_satellite', (event) => {
   deployVirtualSatellite(event);
 });
 
 PlayerEvents.loggedIn((event) => {
-  syncSatelliteDataToClient(event.player);
+  // 同步依赖 LDLib2 的 UI 数据，LDLib2 重写后 LDLibUI 全局不存在，这里兜底避免登录即报错
+  try {
+    syncSatelliteDataToClient(event.player);
+  } catch (err) {
+    console.warn('[northstar] 卫星数据同步跳过: ' + err);
+  }
 });
 
-ItemEvents.firstRightClicked('createdelight:satellite_navigation_data_card', (event) => {
+ItemEvents.firstRightClicked('createdelightcore:satellite_navigation_data_card', (event) => {
   if (event.level.clientSide) return;
   if (SATELLITE_NAVIGATION_UI_CREATOR == null) {
     event.player.setStatusMessage(Component.literal('卫星导航界面加载失败。'));
@@ -819,45 +824,48 @@ ItemEvents.firstRightClicked('createdelight:satellite_navigation_data_card', (ev
   // KubeJS and LDLib use separate client packet handlers. Give the snapshot time
   // to populate the client player's local persistentData before building the UI.
   player.server.scheduleInTicks(2, () => {
-    if (player.getItemInHand(hand).id != 'createdelight:satellite_navigation_data_card') return;
+    if (player.getItemInHand(hand).id != 'createdelightcore:satellite_navigation_data_card') return;
     ItemUIFactory.INSTANCE.openUI(player, hand, SATELLITE_UI_NAME);
     player.swing();
   });
 });
 
-LDLibUI.item(SATELLITE_UI_NAME, (event) => {
-  let root = null;
-  try {
-    root = createSatelliteNavigationUI(event);
-  } catch (error) {
-    console.error(`[Create Delight] Failed to create satellite navigation UI: ${error}`);
-    event.player.setStatusMessage(Component.literal('卫星导航界面初始化失败，请检查日志。'));
-    return;
-  }
-  if (root == null) {
-    event.player.setStatusMessage(Component.literal('卫星导航界面加载失败，请检查 UI 文件。'));
-    return;
-  }
-  event.success(root);
-});
+if (typeof LDLibUI === 'undefined' || LDLibUI == null) {
+  console.info('[Create Delight] LDLib2 UI API 不可用，跳过卫星导航界面注册');
+} else
+  LDLibUI.item(SATELLITE_UI_NAME, (event) => {
+    let root = null;
+    try {
+      root = createSatelliteNavigationUI(event);
+    } catch (error) {
+      console.error(`[Create Delight] Failed to create satellite navigation UI: ${error}`);
+      event.player.setStatusMessage(Component.literal('卫星导航界面初始化失败，请检查日志。'));
+      return;
+    }
+    if (root == null) {
+      event.player.setStatusMessage(Component.literal('卫星导航界面加载失败，请检查 UI 文件。'));
+      return;
+    }
+    event.success(root);
+  });
 
 ServerEvents.recipes((event) => {
   event
-    .shaped('createdelight:folded_mapping_satellite', ['PTP', 'ACA', 'PBP'], {
+    .shaped('createdelightcore:folded_mapping_satellite', ['PTP', 'ACA', 'PBP'], {
       P: 'northstar:titanium_sheet',
       T: 'minecraft:spyglass',
       A: 'northstar:advanced_circuit',
       C: 'create:precision_mechanism',
       B: 'create:brass_casing',
     })
-    .id('createdelight:shaped/folded_mapping_satellite');
+    .id('createdelightcore:shaped/folded_mapping_satellite');
 
   event
-    .shaped('createdelight:satellite_navigation_data_card', [' T ', 'ACA', ' P '], {
+    .shaped('createdelightcore:satellite_navigation_data_card', [' T ', 'ACA', ' P '], {
       T: 'minecraft:compass',
       A: 'northstar:circuit',
       C: 'create:precision_mechanism',
       P: 'minecraft:paper',
     })
-    .id('createdelight:shaped/satellite_navigation_data_card');
+    .id('createdelightcore:shaped/satellite_navigation_data_card');
 });

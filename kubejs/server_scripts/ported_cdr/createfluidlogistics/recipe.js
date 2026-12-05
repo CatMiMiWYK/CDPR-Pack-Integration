@@ -42,7 +42,7 @@ ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'fluidlogistics:mechanical_crafting/infinite_fluid_tank' },
     'create:sturdy_sheet',
-    'createdelight:space_casing'
+    'createdelightcore:space_casing'
   );
   e.replaceInput(
     { id: 'fluidlogistics:smart_faucet' },
@@ -62,7 +62,7 @@ ServerEvents.recipes((e) => {
       D: 'create_sa:hydraulic_engine',
       E: 'create:copper_casing',
     })
-    .id('createdelight:mechanical_fluid_gun');
+    .id('createdelightcore:mechanical_fluid_gun');
 
   kubejs
     .shaped('2x fluidlogistics:faucet', [' A ', 'BCB', ' D '], {
@@ -71,7 +71,7 @@ ServerEvents.recipes((e) => {
       C: '#forge:spring/below_500',
       D: 'minecraft:dried_kelp',
     })
-    .id('createdelight:faucet');
+    .id('createdelightcore:faucet');
 
   kubejs
     .shaped('fluidlogistics:fluid_transporter', [' A ', 'BCB', ' A '], {
@@ -79,7 +79,7 @@ ServerEvents.recipes((e) => {
       B: 'fluidlogistics:smart_faucet',
       C: 'create_sa:hydraulic_engine',
     })
-    .id('createdelight:fluid_transporter');
+    .id('createdelightcore:fluid_transporter');
 
   kubejs
     .shaped('fluidlogistics:multi_fluid_access_port', [' A ', 'BCB', ' B '], {
@@ -87,25 +87,25 @@ ServerEvents.recipes((e) => {
       B: 'create:smart_fluid_pipe',
       C: 'fluidlogistics:fluid_transporter',
     })
-    .id('createdelight:multi_fluid_access_port');
+    .id('createdelightcore:multi_fluid_access_port');
 
   kubejs
     .shaped('fluidlogistics:copper_schematicannon', ['AAA', 'ABA', 'AAA'], {
       A: 'create:copper_sheet',
       B: 'create:schematicannon',
     })
-    .id('createdelight:copper_schematicannon');
+    .id('createdelightcore:copper_schematicannon');
 
   let basket = Ingredient.of(['farmersdelight:wooden_basket', 'farmersdelight:bamboo_basket']);
 
   kubejs
     .shapeless('fluidlogistics:copper_basket', [basket, 'create:fluid_tank'])
-    .id('createdelight:copper_basket');
+    .id('createdelightcore:copper_basket');
 
   kubejs
     .shapeless('fluidlogistics:oscillating_steam_engine', [
       'create:steam_engine',
       'createdieselgenerators:pumpjack_head',
     ])
-    .id('createdelight:oscillating_steam_engine');
+    .id('createdelightcore:oscillating_steam_engine');
 });

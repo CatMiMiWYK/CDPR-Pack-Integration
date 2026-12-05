@@ -39,8 +39,7 @@
       "alexscavesup:subterranodon_roost"
     ],
     [
-      "alexscavesup:primordial_caves_lake",
-      "alexscavesup:caveman_house"
+      "alexscavesup:primordial_caves_lake"
     ],
     [
       "alexscavesup:ambersol",
@@ -80,11 +79,8 @@
       "alexscavesup:primordial_caves_grass",
       "alexscavesup:flytrap"
     ],
-    [
-    ],
-    [
-      "alexscavesup:amber_monolith"
-    ],
+    [],
+    [],
     [
       "alexscavesup:pewen_tree",
       "alexscavesup:ancient_tree",

@@ -1,4 +1,4 @@
-MBDMachineEvents.onAfterRecipeModify('createdelight:contract_executor', (e) => {
+MBDMachineEvents.onAfterRecipeModify('createdelightcore:contract_executor', (e) => {
   let event = e.event;
   const { machine, recipe } = event;
   const { pos, level, customData } = machine;
@@ -23,7 +23,7 @@ MBDMachineEvents.onAfterRecipeModify('createdelight:contract_executor', (e) => {
   customData.putInt('blazeBurnerCount', count);
 });
 
-MBDMachineEvents.onUI('createdelight:contract_executor', (e) => {
+MBDMachineEvents.onUI('createdelightcore:contract_executor', (e) => {
   let event = e.event;
   const { machine, root } = event;
   let text = root.getFirstWidgetById('blaze_burner_count');

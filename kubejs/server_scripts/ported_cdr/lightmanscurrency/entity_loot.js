@@ -43,9 +43,9 @@ EntityEvents.drops((e) => {
     let itemStack = player.mainHandItem;
     if (
       itemStack.item instanceof global.CDServerJavaClasses.$ModularItem &&
-      TetraUtil.itemHasEffect(itemStack, 'createdelight:greedy')
+      TetraUtil.itemHasEffect(itemStack, 'createdelightcore:greedy')
     ) {
-      let level = TetraUtil.getEffectLevel(itemStack, 'createdelight:greedy');
+      let level = TetraUtil.getEffectLevel(itemStack, 'createdelightcore:greedy');
       multipler *= 1 + level / 100;
     }
     let list = global.MoneyUtil.convertBaseValueToItems(baseValue * multipler);

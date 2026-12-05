@@ -1,6 +1,6 @@
 //自动化逻辑
 //初始化customData
-MBDMachineEvents.onPlaced('createdelight:fission_reactor_controller', (e) => {
+MBDMachineEvents.onPlaced('createdelightcore:fission_reactor_controller', (e) => {
   const { machine } = e.event;
   if (!machine.customData.getInt('state')) {
     machine.customData.putInt('state', 0);
@@ -15,7 +15,7 @@ MBDMachineEvents.onPlaced('createdelight:fission_reactor_controller', (e) => {
   }
 });
 //UI实现
-MBDMachineEvents.onUI('createdelight:fission_reactor_controller', (e) => {
+MBDMachineEvents.onUI('createdelightcore:fission_reactor_controller', (e) => {
   const { machine, root } = e.event;
   /**@type {SwitchWidget} */
   let button_0 = root.getFirstWidgetById('off');
@@ -53,7 +53,7 @@ MBDMachineEvents.onUI('createdelight:fission_reactor_controller', (e) => {
     });
   });
 });
-MBDMachineEvents.onTick('createdelight:fission_reactor_controller', (e) => {
+MBDMachineEvents.onTick('createdelightcore:fission_reactor_controller', (e) => {
   const { machine } = e.event;
   if (machine.level.time % 3 != 0) return;
   let state = machine.customData.getInt('state');

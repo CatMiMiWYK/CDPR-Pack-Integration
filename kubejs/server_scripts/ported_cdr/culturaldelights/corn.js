@@ -65,7 +65,7 @@ ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'corn_delight:cooking/corn_soup' },
     'culturaldelights:corn_cob',
-    'createdelight:corn_flour'
+    'createdelightcore:corn_flour'
   );
   e.replaceInput(
     { id: 'culturaldelights:cooking/creamed_corn' },
@@ -76,11 +76,11 @@ ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'corn_delight:cooking/creamy_corn_drink' },
     'culturaldelights:corn_cob',
-    'createdelight:corn_flour'
+    'createdelightcore:corn_flour'
   );
   e.recipes.kubejs
     .shapeless('9x culturaldelights:corn_kernels', 'corn_delight:corn_kernel_bag')
-    .id('createdelight:corn_kernels');
+    .id('createdelightcore:corn_kernels');
   threshing(
     e,
     'culturaldelights:corn_cob',
@@ -93,25 +93,28 @@ ServerEvents.recipes((e) => {
   );
   e.recipes.create
     .milling(
-      ['2x createdelight:corn_flour', Item.of('2x createdelight:corn_flour').withChance(0.5)],
+      [
+        '2x createdelightcore:corn_flour',
+        Item.of('2x createdelightcore:corn_flour').withChance(0.5),
+      ],
       'culturaldelights:corn_kernels'
     )
-    .id('createdelight:milling/corn_flour');
+    .id('createdelightcore:milling/corn_flour');
   e.recipes.create
-    .mixing('culturaldelights:corn_dough', [Fluid.water(50), 'createdelight:corn_flour'])
+    .mixing('culturaldelights:corn_dough', [Fluid.water(50), 'createdelightcore:corn_flour'])
     .id('culturaldelights:mixing/corn_dough');
   e.recipes.create
-    .splashing('culturaldelights:corn_dough', 'createdelight:corn_flour')
+    .splashing('culturaldelights:corn_dough', 'createdelightcore:corn_flour')
     .id('culturaldelights:splashing/corn_dough');
   e.recipes.create
     .pressing(
       ['corn_delight:tortilla_raw', Item.of('corn_delight:tortilla_raw').withChance(0.5)],
       'culturaldelights:corn_dough'
     )
-    .id('createdelight:pressing/tortilla_raw');
+    .id('createdelightcore:pressing/tortilla_raw');
   e.recipes.kubejs
     .shapeless('corn_delight:tortilla_raw', 'culturaldelights:corn_dough')
-    .id('createdelight:crafting/tortilla_raw');
+    .id('createdelightcore:crafting/tortilla_raw');
   e.recipes.farmersdelight
     .cooking(
       ['corn_delight:cornbread', '#forge:vegetables', '#forge:sausage', '#forge:vegetables/onion'],
@@ -120,5 +123,5 @@ ServerEvents.recipes((e) => {
       200,
       'minecraft:bowl'
     )
-    .id('createdelight:cooking/cornbread_stuffing');
+    .id('createdelightcore:cooking/cornbread_stuffing');
 });

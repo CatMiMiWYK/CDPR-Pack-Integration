@@ -1,4 +1,4 @@
-ItemEvents.rightClicked('createdelight:prospector', (e) => {
+ItemEvents.rightClicked('createdelightcore:prospector', (e) => {
   const { player, level } = e;
   if (player.cooldowns.isOnCooldown(e.item.item)) return;
   const MAX_SEARCH_DIST_IN_BLOCK = 16; // 最大搜索距离

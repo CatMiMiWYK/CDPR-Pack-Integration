@@ -18,10 +18,10 @@ ServerEvents.recipes((e) => {
         B: 'northstar:polished_lunar_sapphire',
         C: 'create:andesite_casing',
         D: 'ae2:pattern_provider',
-        E: 'createdelight:mechanical_craft_encoder',
+        E: 'createdelightcore:mechanical_craft_encoder',
       }
     )
-    .id('createdelight:mechanical_crafting/andesite_pattern_provider');
+    .id('createdelightcore:mechanical_crafting/andesite_pattern_provider');
   e.recipes.create
     .mechanical_crafting(
       'appliedcreate:brass_pattern_provider',
@@ -31,8 +31,8 @@ ServerEvents.recipes((e) => {
         B: 'northstar:martian_steel_sheet',
         C: 'create:brass_casing',
         D: 'expatternprovider:ex_pattern_provider',
-        E: 'createdelight:mechanical_craft_encoder',
+        E: 'createdelightcore:mechanical_craft_encoder',
       }
     )
-    .id('createdelight:mechanical_crafting/brass_pattern_provider');
+    .id('createdelightcore:mechanical_crafting/brass_pattern_provider');
 });

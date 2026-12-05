@@ -8,5 +8,5 @@ ServerEvents.recipes((e) => {
       'ratatouille:cocoa_powder',
       Fluid.water(250),
     ])
-    .id('createdelight:mixing/oreo_dough_mixing');
+    .id('createdelightcore:mixing/oreo_dough_mixing');
 });

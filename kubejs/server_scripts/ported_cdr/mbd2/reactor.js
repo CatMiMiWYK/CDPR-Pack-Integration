@@ -1,5 +1,5 @@
 //初始化CustomData
-MBDMachineEvents.onStructureFormed('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onStructureFormed('createdelightcore:fission_reactor', (e) => {
   let customData = e.event.machine.customData;
   let machine = e.event.machine;
   let assembly_count = 0;
@@ -9,7 +9,7 @@ MBDMachineEvents.onStructureFormed('createdelight:fission_reactor', (e) => {
   multiblock.parts.forEach((part) => {
     /** @type {Internal.MBDPartMachine} */
     let machinePart = part;
-    if (machinePart.definition.id() == 'createdelight:fission_fuel_assembly') assembly_count++;
+    if (machinePart.definition.id() == 'createdelightcore:fission_fuel_assembly') assembly_count++;
   });
   if (customData.getInt('assembly_count') != assembly_count) {
     customData.putInt('assembly_count', assembly_count);
@@ -34,7 +34,7 @@ const CRITICAL_TEMP = 1500.0; //临界温度，超出后增加损坏率
 const MELTDOWN_TEMP = 2500.0; //融毁温度，超出后直接爆炸
 
 //升温逻辑及代码判断
-MBDMachineEvents.onTick('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onTick('createdelightcore:fission_reactor', (e) => {
   const { machine } = e.event;
   const customData = machine.customData;
   if (machine.level.time % 3 != 0) return;
@@ -93,7 +93,7 @@ MBDMachineEvents.onTick('createdelight:fission_reactor', (e) => {
   // machine.level.tell(`damageProduced:${damageProduced}, damageReducecd:${damageReducecd}, newDamage:${newDamage}, boolean:${newTemp >= CRITICAL_TEMP}`)
 });
 //温度对于产电的调节
-MBDMachineEvents.onBeforeRecipeModify('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onBeforeRecipeModify('createdelightcore:fission_reactor', (e) => {
   const { machine, recipe } = e.event;
   let burning_rate = machine.customData.getDouble('burning_rate');
   let assembly_count = machine.customData.getInt('assembly_count') * burning_rate;
@@ -101,7 +101,7 @@ MBDMachineEvents.onBeforeRecipeModify('createdelight:fission_reactor', (e) => {
     recipe.copy(ContentModifier.multiplier(Math.pow(1.0415, assembly_count)), false, 'both')
   );
 });
-MBDMachineEvents.onAfterRecipeModify('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onAfterRecipeModify('createdelightcore:fission_reactor', (e) => {
   const { machine, recipe } = e.event;
   let multiplier = machine.customData.getDouble('multiplier');
 
@@ -113,17 +113,17 @@ MBDMachineEvents.onAfterRecipeModify('createdelight:fission_reactor', (e) => {
 });
 
 // 输入槽位有流体且输出槽位可接受配方产出时，使连续工作的空配方失效
-MBDMachineEvents.onAfterRecipeWorking('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onAfterRecipeWorking('createdelightcore:fission_reactor', (e) => {
   const { machine, recipe } = e.event;
 
-  if (recipe.id && recipe.id == 'createdelight:fission_react/empty') {
+  if (recipe.id && recipe.id == 'createdelightcore:fission_react/empty') {
     let recipeLogic = machine.recipeLogic;
     let fluid = machine.getCapability(ForgeCapabilities.FLUID_HANDLER).orElse(null);
     let energy = machine.getCapability(ForgeCapabilities.ENERGY).orElse(null);
     let maxFluidInput = ReactorUtil.inputFluid(machine);
     let maxEnergyOutput = ReactorUtil.outputEnergy(machine);
     let maxFluidOutput = ReactorUtil.outputFluid(machine);
-    // machine.level.recipeManager.getByType("createdelight:fission_react").forEach((id, r) => {
+    // machine.level.recipeManager.getByType("createdelightcore:fission_react").forEach((id, r) => {
     //     let mbdRecipe = machine.getModifiedRecipe(r)
     //     mbdRecipe.getOutputContents(global.CDServerJavaClasses.$ForgeEnergyRecipeCapability.CAP).forEach(con => {
     //         if (maxEnergyOutput < con.getContent())
@@ -153,13 +153,13 @@ MBDMachineEvents.onAfterRecipeWorking('createdelight:fission_reactor', (e) => {
 });
 
 //实现移除时核反应堆爆炸
-MBDMachineEvents.onRemoved('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onRemoved('createdelightcore:fission_reactor', (e) => {
   // console.log(`machineStateName: ${e.event.machine.machineStateName}`)
   if (e.event.machine.machineStateName == 'working') {
     ReactorUtil.Bombbbb(e.event.machine);
   }
 });
-MBDMachineEvents.onStateChanged('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onStateChanged('createdelightcore:fission_reactor', (e) => {
   // console.log(`newState: ${e.event.newState}, oldState: ${e.event.oldState}`)
   if (e.event.newState == 'base' && e.event.oldState == 'working') {
     /** @type {Internal.MBDMultiblockMachine} */
@@ -169,7 +169,7 @@ MBDMachineEvents.onStateChanged('createdelight:fission_reactor', (e) => {
     }
   }
 });
-MBDMachineEvents.onStructureInvalid('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onStructureInvalid('createdelightcore:fission_reactor', (e) => {
   // console.log(`machineStateName: ${e.event.machine.machineStateName}`)
   if (e.event.machine.machineStateName == 'working') {
     ReactorUtil.Bombbbb(e.event.machine);
@@ -178,7 +178,7 @@ MBDMachineEvents.onStructureInvalid('createdelight:fission_reactor', (e) => {
 
 //实现机器紧急启停效果
 //UI实现
-MBDMachineEvents.onUI('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onUI('createdelightcore:fission_reactor', (e) => {
   const { machine, root } = e.event;
   const customData = machine.customData;
   let burning_rate = customData.getDouble('burning_rate');
@@ -322,13 +322,13 @@ MBDMachineEvents.onUI('createdelight:fission_reactor', (e) => {
   );
 });
 //配方逻辑
-MBDMachineEvents.onBeforeRecipeWorking('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onBeforeRecipeWorking('createdelightcore:fission_reactor', (e) => {
   const { machine } = e.event;
   if (machine.customData.getDouble('burning_rate') == 0) {
     e.event.setCanceled(true);
   }
 });
-MBDMachineEvents.onFuelRecipeModify('createdelight:fission_reactor', (e) => {
+MBDMachineEvents.onFuelRecipeModify('createdelightcore:fission_reactor', (e) => {
   const { machine } = e.event;
   if (machine.customData.getDouble('burning_rate') == 0) {
     e.event.setCanceled(true);
@@ -383,7 +383,7 @@ MBDMachineEvents.onFuelRecipeModify('createdelight:fission_reactor', (e) => {
 //     }
 // }
 // let _reactor_map = new Map()
-// MBDMachineEvents.onTick("createdelight:fission_fuel_assembly", e => {
+// MBDMachineEvents.onTick("createdelightcore:fission_fuel_assembly", e => {
 //     const { level, pos, machineStateName } = e.event.machine
 //     // console.log(machineStateName)
 //     if (machineStateName == "working") {

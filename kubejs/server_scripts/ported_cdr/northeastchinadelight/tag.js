@@ -1,7 +1,7 @@
 ServerEvents.tags('item', (e) => {
   e.add('c:hidden_from_recipe_viewers', 'northeast_china_delight:sea_water_bucket');
-  e.remove('createdelight:order/sauce', 'youkaishomecoming:soy_sauce_bottle');
-  e.add('createdelight:order/sauce', 'northeast_china_delight:soy_sauce');
+  e.remove('createdelightcore:order/sauce', 'youkaishomecoming:soy_sauce_bottle');
+  e.add('createdelightcore:order/sauce', 'northeast_china_delight:soy_sauce');
   e.remove('neoforge:foods/seasonings/soy_sauce', 'youkaishomecoming:soy_sauce_flask');
 });
 

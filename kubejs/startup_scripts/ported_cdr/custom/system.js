@@ -308,7 +308,7 @@ Order.mergeSpec = function (base, addition) {
 };
 
 Order.getClauseKey = function (stack) {
-  if (stack == null || !stack.is('createdelight:order_clause')) return null;
+  if (stack == null || !stack.is('createdelightcore:order_clause')) return null;
   return stack.nbt == null || stack.nbt.OrderClause == null ? null : `${stack.nbt.OrderClause}`;
 };
 
@@ -344,7 +344,11 @@ Order.validateDraftClause = function (draft, clauseKey) {
 };
 
 Order.applyDraftClause = function (orderStack, clauseStack) {
-  if (orderStack == null || clauseStack == null || !orderStack.is('createdelight:unopened_order'))
+  if (
+    orderStack == null ||
+    clauseStack == null ||
+    !orderStack.is('createdelightcore:unopened_order')
+  )
     return false;
 
   let clauseKey = this.getClauseKey(clauseStack);
@@ -418,9 +422,9 @@ Order.createSpecFromDraft = function (draft) {
 
 Order.applyDraftSeal = function (orderStack, sealStack) {
   this.ensureDataLoaded();
-  if (orderStack == null || sealStack == null || !orderStack.is('createdelight:unopened_order'))
+  if (orderStack == null || sealStack == null || !orderStack.is('createdelightcore:unopened_order'))
     return false;
-  if (!sealStack.is('createdelight:order_seal')) return false;
+  if (!sealStack.is('createdelightcore:order_seal')) return false;
 
   let sealKey =
     sealStack.nbt == null || sealStack.nbt.OrderSeal == null ? null : `${sealStack.nbt.OrderSeal}`;
@@ -525,7 +529,7 @@ Order.generateDraftOrder = function (player, draft) {
 };
 
 Order.resetDraftDirections = function (orderStack) {
-  if (orderStack == null || !orderStack.is('createdelight:unopened_order')) return false;
+  if (orderStack == null || !orderStack.is('createdelightcore:unopened_order')) return false;
 
   let nbt = orderStack.nbt || {};
   let draft = nbt.OrderDraft;
@@ -553,7 +557,7 @@ Order.resetDraftDirections = function (orderStack) {
 };
 
 Order.openDraft = function (player, draftStack) {
-  if (player == null || draftStack == null || !draftStack.is('createdelight:unopened_order'))
+  if (player == null || draftStack == null || !draftStack.is('createdelightcore:unopened_order'))
     return null;
 
   this.ensureDataLoaded();
@@ -566,7 +570,9 @@ Order.openDraft = function (player, draftStack) {
 
   let generatedOrder = this.generateDraftOrder(player, draft);
   if (generatedOrder == null || this.toObjectArray(generatedOrder.entries).length == 0) return null;
-  let orderStack = Item.of('createdelight:order', 1, { createdelightOrderInfo: generatedOrder });
+  let orderStack = Item.of('createdelightcore:order', 1, {
+    createdelightOrderInfo: generatedOrder,
+  });
   let orderInfo = orderStack.nbt.createdelightOrderInfo;
   orderInfo.acceptedGameTime = this.getTimeRewardGameTime(player);
   orderInfo.ownerName = `${player.username}`;
@@ -1231,7 +1237,7 @@ Order.analyzePackages = function (order, items) {
 
     for (let slot = 0; slot < transfer.getSlots(); slot++) {
       let stack = transfer.getStackInSlot(slot);
-      if (stack.isEmpty() || !stack.hasTag('createdelight:order/' + id)) continue;
+      if (stack.isEmpty() || !stack.hasTag('createdelightcore:order/' + id)) continue;
 
       let foodQuality = Order.getGoodsOrderProperty(stack, id) || 1;
       if (foodQuality < minQuality) {
@@ -1324,7 +1330,7 @@ Order.checkAllPackages = function (orders, items) {
     needed.forEach((req) => {
       for (let i = 0; i < transfer.getSlots(); i++) {
         let stack = transfer.getStackInSlot(i);
-        if (!stack.isEmpty() && stack.hasTag('createdelight:order/' + req.id)) {
+        if (!stack.isEmpty() && stack.hasTag('createdelightcore:order/' + req.id)) {
           let foodQuality = Order.getGoodsOrderProperty(stack, req.id) || 1;
           if (foodQuality < req.minQuality) continue;
 
@@ -1621,7 +1627,7 @@ Order.reputation.getLevel = function (player) {
   return this.getLevelByValue(this.getRawValue(player));
 };
 
-Order.reputation.certificateItem = 'createdelight:order_reputation_certificate';
+Order.reputation.certificateItem = 'createdelightcore:order_reputation_certificate';
 Order.reputation.certificateIssuedKey = 'order_reputation_certificate_issued';
 Order.reputation.machinePermits = [
   {
@@ -1649,7 +1655,7 @@ Order.reputation.machinePermits = [
   {
     key: 'order_submission_port',
     level: 6,
-    item: 'createdelight:order_submission_port',
+    item: 'createdelightcore:order_submission_port',
     nameKey: 'block.createdelight.order_submission_port',
     roleKey: 'tooltip.createdelight.order_machine.role.order_submission_port',
   },
@@ -1743,6 +1749,6 @@ Order.reputation.notifyMachineUnlocks = function (player, beforeLevel, afterLeve
 //     const {player, level} = e
 //     let param = new $LootParams$Builder(level).create($LootContextParamSets.EMPTY)
 
-//     Utils.server.lootData.getLootTable("createdelight:orders/random_hatbag").getRandomItems(param).forEach(item => player.give(item))
+//     Utils.server.lootData.getLootTable("createdelightcore:orders/random_hatbag").getRandomItems(param).forEach(item => player.give(item))
 //     player.tell(123)
 // })

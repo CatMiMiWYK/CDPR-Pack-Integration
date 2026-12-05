@@ -1,5 +1,6 @@
 StartupEvents.registry('block', (e) => {
-  e.create('createdelight:adzuki_beans', 'crop')
+  global
+    .cdSafeCreate(e, 'createdelightcore:adzuki_beans', 'crop')
     .age(6, (age) => {
       age.shape(0, 0, 0, 0, 16, 2, 16);
       age.shape(1, 0, 0, 0, 16, 4, 16);
@@ -11,7 +12,7 @@ StartupEvents.registry('block', (e) => {
     })
     .growTick((tickevent) => 3)
     .bonemeal((info) => info.random.nextInt(2))
-    .crop('createdelight:adzuki_beans_seed', 1)
+    .crop('createdelightcore:adzuki_beans_seed', 1)
     .texture(0, 'neapolitan:block/flowering_adzuki_sprouts_stage0')
     .texture(1, 'neapolitan:block/flowering_adzuki_sprouts_stage1')
     .texture(2, 'neapolitan:block/flowering_adzuki_sprouts_stage2')
@@ -25,7 +26,8 @@ StartupEvents.registry('block', (e) => {
     })
     .renderType('cutout')
     .translationKey('block.createdelight.adzuki_beans');
-  e.create('createdelight:artemisia_argyi', 'crop')
+  global
+    .cdSafeCreate(e, 'createdelightcore:artemisia_argyi', 'crop')
     .age(3, (age) => {
       age.shape(0, 0, 0, 0, 16, 2, 16);
       age.shape(1, 0, 0, 0, 16, 4, 16);
@@ -36,18 +38,19 @@ StartupEvents.registry('block', (e) => {
     .bonemeal((info) => info.random.nextInt(2))
     .crop('festival_delicacies:mugwort', 1)
     .crop('festival_delicacies:mugwort', 0.5)
-    .texture(0, 'createdelight:block/artemisia_argyi_stage0')
-    .texture(1, 'createdelight:block/artemisia_argyi_stage1')
-    .texture(2, 'createdelight:block/artemisia_argyi_stage2')
-    .texture(3, 'createdelight:block/artemisia_argyi_stage3')
+    .texture(0, 'createdelightcore:block/artemisia_argyi_stage0')
+    .texture(1, 'createdelightcore:block/artemisia_argyi_stage1')
+    .texture(2, 'createdelightcore:block/artemisia_argyi_stage2')
+    .texture(3, 'createdelightcore:block/artemisia_argyi_stage3')
     .item((seed) => {
-      seed.texture('createdelight:item/artemisia_argyi_seed');
+      seed.texture('createdelightcore:item/artemisia_argyi_seed');
       seed.translationKey('item.createdelight.adzuki_beans_seed');
     })
     .renderType('cutout')
     .translationKey('block.createdelight.artemisia_argyi');
 
-  e.create('createdelight:graycotton', 'crop')
+  global
+    .cdSafeCreate(e, 'createdelightcore:graycotton', 'crop')
     .age(3, (age) => {
       age.shape(0, 0, 0, 0, 16, 2, 16);
       age.shape(1, 0, 0, 0, 16, 6, 16);
@@ -58,7 +61,7 @@ StartupEvents.registry('block', (e) => {
     .bonemeal((info) => info.random.nextInt(2))
     .crop('kinetic_pixel:graycotton', 1)
     .crop('kinetic_pixel:graycotton', 0.5)
-    .crop('createdelight:graycotton_seed', 0.35)
+    .crop('createdelightcore:graycotton_seed', 0.35)
     .texture(0, 'kinetic_pixel:block/graycotton1')
     .texture(1, 'kinetic_pixel:block/graycotton3')
     .texture(2, 'kinetic_pixel:block/graycotton4')

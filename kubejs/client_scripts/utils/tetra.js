@@ -35,7 +35,7 @@ TetraUtil.itemHasEffect = function (item, effectKey) {
  * @returns {Internal.ItemEffect}
  */
 TetraUtil.getEffectFromKey = function (key) {
-  return global.CDClientJavaClasses.$ItemEffect.get(effect);
+  return global.CDClientJavaClasses.$ItemEffect.get(key);
 };
 /**
  *

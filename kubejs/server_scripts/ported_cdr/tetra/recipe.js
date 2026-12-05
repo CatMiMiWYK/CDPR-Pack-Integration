@@ -18,7 +18,7 @@ ServerEvents.recipes((e) => {
     )
     .loops(1)
     .transitionalItem('minecraft:lapis_lazuli')
-    .id('createdelight:sequenced_assembly/pristine_lapis');
+    .id('createdelightcore:sequenced_assembly/pristine_lapis');
 
   create
     .sequenced_assembly(
@@ -32,7 +32,7 @@ ServerEvents.recipes((e) => {
     )
     .loops(1)
     .transitionalItem('minecraft:emerald')
-    .id('createdelight:sequenced_assembly/pristine_emerald');
+    .id('createdelightcore:sequenced_assembly/pristine_emerald');
 
   create
     .sequenced_assembly(
@@ -54,7 +54,7 @@ ServerEvents.recipes((e) => {
     )
     .loops(1)
     .transitionalItem('createoreexcavation:raw_emerald')
-    .id('createdelight:sequenced_assembly/pristine_emerald_2');
+    .id('createdelightcore:sequenced_assembly/pristine_emerald_2');
 
   create
     .sequenced_assembly(
@@ -68,7 +68,7 @@ ServerEvents.recipes((e) => {
     )
     .loops(1)
     .transitionalItem('minecraft:diamond')
-    .id('createdelight:sequenced_assembly/pristine_diamond');
+    .id('createdelightcore:sequenced_assembly/pristine_diamond');
 
   create
     .sequenced_assembly(
@@ -90,7 +90,7 @@ ServerEvents.recipes((e) => {
     )
     .loops(1)
     .transitionalItem('createoreexcavation:raw_diamond')
-    .id('createdelight:sequenced_assembly/pristine_diamond_2');
+    .id('createdelightcore:sequenced_assembly/pristine_diamond_2');
 
   create
     .sequenced_assembly(
@@ -109,7 +109,7 @@ ServerEvents.recipes((e) => {
     )
     .loops(1)
     .transitionalItem('minecraft:amethyst_shard')
-    .id('createdelight:sequenced_assembly/pristine_amethyst');
+    .id('createdelightcore:sequenced_assembly/pristine_amethyst');
 
   //晶洞制作
   create
@@ -129,7 +129,7 @@ ServerEvents.recipes((e) => {
     )
     .loops(1)
     .transitionalItem('minecraft:deepslate')
-    .id('createdelight:sequenced_assembly/geode');
+    .id('createdelightcore:sequenced_assembly/geode');
 
   //无暇宝石产普通宝石
   create
@@ -141,7 +141,7 @@ ServerEvents.recipes((e) => {
       ],
       'tetra:pristine_diamond'
     )
-    .id('createdelight:cutting/pristine_diamond');
+    .id('createdelightcore:cutting/pristine_diamond');
 
   create
     .cutting(
@@ -152,7 +152,7 @@ ServerEvents.recipes((e) => {
       ],
       'tetra:pristine_emerald'
     )
-    .id('createdelight:cutting/pristine_emerald');
+    .id('createdelightcore:cutting/pristine_emerald');
 
   create
     .cutting(
@@ -163,7 +163,7 @@ ServerEvents.recipes((e) => {
       ],
       'tetra:pristine_amethyst'
     )
-    .id('createdelight:cutting/pristine_amethyst');
+    .id('createdelightcore:cutting/pristine_amethyst');
 
   create
     .cutting(
@@ -174,53 +174,56 @@ ServerEvents.recipes((e) => {
       ],
       'tetra:pristine_lapis'
     )
-    .id('createdelight:cutting/pristine_lapis');
+    .id('createdelightcore:cutting/pristine_lapis');
 
   // 锻造网属于纯金属加工，不再绑定深渊探索物品
   vintageimprovements
-    .hammering('tetra:forged_mesh', 'createdelight:forged_steel_sheet')
-    .id('createdelight:hammering/forged_mesh');
+    .hammering('tetra:forged_mesh', 'createdelightcore:forged_steel_sheet')
+    .id('createdelightcore:hammering/forged_mesh');
   createaddition
-    .rolling('createdelight:forged_steel_ingot', '2x tetra:forged_beam')
-    .id('createdelight:rolling/forged_beam');
+    .rolling('createdelightcore:forged_steel_ingot', '2x tetra:forged_beam')
+    .id('createdelightcore:rolling/forged_beam');
   create
-    .deploying('2x tetra:forged_bolt', ['tetra:forged_beam', 'createdelight:forged_steel_sheet'])
-    .id('createdelight:deploying/forged_bolt');
+    .deploying('2x tetra:forged_bolt', [
+      'tetra:forged_beam',
+      'createdelightcore:forged_steel_sheet',
+    ])
+    .id('createdelightcore:deploying/forged_bolt');
   // 降低原配方过高的回收率，同时保留锻造钢作为金属碎片再生来源
   create
-    .crushing('2x tetra:metal_scrap', 'createdelight:forged_steel_ingot')
-    .id('createdelight:crushing/metal_scrap_from_forged_steel');
+    .crushing('2x tetra:metal_scrap', 'createdelightcore:forged_steel_ingot')
+    .id('createdelightcore:crushing/metal_scrap_from_forged_steel');
 
   // 参考 Art of Forging 原数据包，恢复 Tetra 锻造遗迹构成方块的制作途径
   kubejs
     .shaped('tetra:forged_container', ['AAA', 'A A', 'AAA'], {
-      A: 'createdelight:forged_steel_ingot',
+      A: 'createdelightcore:forged_steel_ingot',
     })
-    .id('createdelight:crafting/forged_container');
+    .id('createdelightcore:crafting/forged_container');
 
   kubejs
     .shaped('3x tetra:forged_pillar', ['A', 'A', 'A'], {
-      A: 'createdelight:forged_steel_ingot',
+      A: 'createdelightcore:forged_steel_ingot',
     })
-    .id('createdelight:crafting/forged_pillar');
+    .id('createdelightcore:crafting/forged_pillar');
 
   kubejs
     .shaped('2x tetra:forged_platform', ['AAA', 'AAA'], {
-      A: 'createdelight:forged_steel_ingot',
+      A: 'createdelightcore:forged_steel_ingot',
     })
-    .id('createdelight:crafting/forged_platform');
+    .id('createdelightcore:crafting/forged_platform');
 
   kubejs
     .shaped('3x tetra:forged_platform_slab', ['AAA'], {
       A: 'tetra:forged_platform',
     })
-    .id('createdelight:crafting/forged_platform_slab');
+    .id('createdelightcore:crafting/forged_platform_slab');
 
   kubejs
     .shaped('4x tetra:forged_wall', ['AA', 'AA'], {
-      A: 'createdelight:forged_steel_ingot',
+      A: 'createdelightcore:forged_steel_ingot',
     })
-    .id('createdelight:crafting/forged_wall');
+    .id('createdelightcore:crafting/forged_wall');
 });
 
 // 禁用 more_mod_tetra 原版配方

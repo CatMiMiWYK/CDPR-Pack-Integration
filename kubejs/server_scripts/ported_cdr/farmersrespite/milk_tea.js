@@ -45,6 +45,8 @@ ServerEvents.recipes((e) => {
     ['#forge:fruits/coconut', 'farmersrespite:black_tea', 'createcafe:coconut_tea'],
   ];
   milk_teas.forEach((milk_tea) => {
+    // 1.21 侧对应流体不存在时跳过，避免配方解析报错
+    if (!global.fluidExists(milk_tea[2]) || !global.fluidExists(milk_tea[1])) return;
     e.recipes.create
       .mixing(Fluid.of(milk_tea[2], 500), [
         milk_tea[0],

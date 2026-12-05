@@ -1,7 +1,9 @@
 PlayerEvents.tick((e) => {
   const { player, level } = e;
   const { mainHandItem } = player;
-  if (mainHandItem.is('eclipticseasons:growth_detector') && level.time % 60 == 0) {
+  // [CDPort 1.21] ItemStack.is(String) 在 1.21 上有重载二义性，改用 id 比较
+  const heldId = mainHandItem == null || mainHandItem.isEmpty() ? '' : String(mainHandItem.id);
+  if (heldId === 'eclipticseasons:growth_detector' && level.time % 60 == 0) {
     let playerPos = player.blockPosition();
     BlockPos.betweenClosed(playerPos.offset(-5, 0, -5), playerPos.offset(5, 2, 5)).forEach(
       (pos) => {

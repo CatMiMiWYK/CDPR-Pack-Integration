@@ -121,7 +121,7 @@ function buildAbandonedOrbitalStation(server, pos) {
   );
   runInLunarStationDimension(
     server,
-    `data merge block ${x + 4} ${y - 1} ${z - 3} {LootTable:\"createdelight:chests/abandoned_orbital_station\",CustomName:'{\"text\":\"破损的遥测储存箱\",\"color\":\"dark_aqua\"}'}`
+    `data merge block ${x + 4} ${y - 1} ${z - 3} {LootTable:\"createdelightcore:chests/abandoned_orbital_station\",CustomName:'{\"text\":\"破损的遥测储存箱\",\"color\":\"dark_aqua\"}'}`
   );
 
   runInLunarStationDimension(
@@ -252,18 +252,18 @@ function useOrbitalTelemetryScanner(event) {
   });
 }
 
-ItemEvents.rightClicked('createdelight:orbital_telemetry_scanner', (event) => {
+ItemEvents.rightClicked('createdelightcore:orbital_telemetry_scanner', (event) => {
   useOrbitalTelemetryScanner(event);
 });
 
 ServerEvents.recipes((event) => {
   event
-    .shaped('createdelight:orbital_telemetry_scanner', [' T ', 'ACP', ' B '], {
+    .shaped('createdelightcore:orbital_telemetry_scanner', [' T ', 'ACP', ' B '], {
       T: 'minecraft:spyglass',
       A: 'northstar:advanced_circuit',
       C: 'create:precision_mechanism',
       P: 'northstar:titanium_sheet',
       B: 'create:brass_casing',
     })
-    .id('createdelight:shaped/orbital_telemetry_scanner');
+    .id('createdelightcore:shaped/orbital_telemetry_scanner');
 });

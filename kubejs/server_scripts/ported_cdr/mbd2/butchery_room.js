@@ -49,7 +49,7 @@ function getButcheryRoomParts(machine) {
   return { meatHook: meatHook, butcherBlock: butcherBlock };
 }
 
-MBDMachineEvents.onTick('createdelight:butchery_room', (e) => {
+MBDMachineEvents.onTick('createdelightcore:butchery_room', (e) => {
   const { machine } = e.event;
   if (machine.level.time % 20 != 0) return;
   let parts = getButcheryRoomParts(machine);
@@ -145,7 +145,7 @@ MBDMachineEvents.onTick('createdelight:butchery_room', (e) => {
     }
   }
 });
-MBDMachineEvents.onRemoved('createdelight:butchery_room', (e) => {
+MBDMachineEvents.onRemoved('createdelightcore:butchery_room', (e) => {
   const { machine } = e.event;
   let parts = getButcheryRoomParts(machine);
   if (parts == null) return;
@@ -157,7 +157,7 @@ MBDMachineEvents.onRemoved('createdelight:butchery_room', (e) => {
     butcherBlock.finishRecipe();
   }
 });
-MBDMachineEvents.onRecipeWorking('createdelight:butchery_room', (e) => {
+MBDMachineEvents.onRecipeWorking('createdelightcore:butchery_room', (e) => {
   const { machine } = e.event;
   let parts = getButcheryRoomParts(machine);
   if (parts == null) return;

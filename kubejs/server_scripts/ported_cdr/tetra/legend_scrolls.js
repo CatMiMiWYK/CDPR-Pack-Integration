@@ -7,7 +7,7 @@ const legendScrollRecipes = [
     '9933ff',
     'cataclysm:cursed_eye',
     'cataclysm:cursium_ingot',
-    'createdelight:dread_heart',
+    'createdelightcore:dread_heart',
   ],
   [
     'the_legend_scroll_of_earth_titan',

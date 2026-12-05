@@ -1,5 +1,6 @@
 StartupEvents.registry('minecraft:mob_effect', (e) => {
-  e.create('createdelight:daredevil_form')
+  global
+    .cdSafeCreate(e, 'createdelightcore:daredevil_form')
     .modifyAttribute(
       'minecraft:generic.max_health',
       'daredevilFormHealthDecrease',
@@ -25,14 +26,16 @@ StartupEvents.registry('minecraft:mob_effect', (e) => {
       'add_multiplied_total'
     );
 
-  e.create('createdelight:dragon_breath_resistance')
+  global
+    .cdSafeCreate(e, 'createdelightcore:dragon_breath_resistance')
     .beneficial()
     .color(Color.rgba(43, 10, 61, 255));
 
   // Independent display effect for Tetra sun light materials. The original
   // Black Knight Armor effect is removed every tick unless the player wears
   // the mod's complete Solar Flare armor set.
-  e.create('createdelight:solar_guard')
+  global
+    .cdSafeCreate(e, 'createdelightcore:solar_guard')
     .beneficial()
     .color(Color.rgba(255, 190, 64, 255));
 });

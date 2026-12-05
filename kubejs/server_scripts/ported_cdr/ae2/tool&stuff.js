@@ -7,55 +7,55 @@ ServerEvents.recipes((event) => {
       '4x ae2:quartz_glass',
       '#forge:dusts/glowstone',
     ])
-    .id('createdelight:quartz_vibrant_glass');
+    .id('createdelightcore:quartz_vibrant_glass');
 
   // 石英玻璃
   create
     .mixing('4x ae2:quartz_glass', ['4x #forge:glass', '#forge:dusts/certus_quartz'])
-    .id('createdelight:quartz_glass');
+    .id('createdelightcore:quartz_glass');
 
   // 熵变机械臂
   create
     .sequenced_assembly('ae2:entropy_manipulator', '#forge:rods/iron', [
-      create.deploying('createdelight:incomplete_entropy_manipulator', [
-        'createdelight:incomplete_entropy_manipulator',
+      create.deploying('createdelightcore:incomplete_entropy_manipulator', [
+        'createdelightcore:incomplete_entropy_manipulator',
         'ae2:energy_cell',
       ]),
-      create.deploying('createdelight:incomplete_entropy_manipulator', [
-        'createdelight:incomplete_entropy_manipulator',
+      create.deploying('createdelightcore:incomplete_entropy_manipulator', [
+        'createdelightcore:incomplete_entropy_manipulator',
         'ae2:engineering_processor',
       ]),
-      create.deploying('createdelight:incomplete_entropy_manipulator', [
-        'createdelight:incomplete_entropy_manipulator',
+      create.deploying('createdelightcore:incomplete_entropy_manipulator', [
+        'createdelightcore:incomplete_entropy_manipulator',
         'ae2:fluix_crystal',
       ]),
-      // vintageimprovements.polishing("createdelight:incomplete_entropy_manipulator", "createdelight:incomplete_entropy_manipulator"),
+      // vintageimprovements.polishing("createdelightcore:incomplete_entropy_manipulator", "createdelightcore:incomplete_entropy_manipulator"),
       createmetallurgy.grinding(
-        'createdelight:incomplete_entropy_manipulator',
-        'createdelight:incomplete_entropy_manipulator'
+        'createdelightcore:incomplete_entropy_manipulator',
+        'createdelightcore:incomplete_entropy_manipulator'
       ),
     ])
-    .transitionalItem('createdelight:incomplete_entropy_manipulator')
+    .transitionalItem('createdelightcore:incomplete_entropy_manipulator')
     .loops(1)
-    .id('createdelight:entropy_manipulator');
+    .id('createdelightcore:entropy_manipulator');
   event.remove({ id: 'ae2:tools/misctools_entropy_manipulator' });
 
   // 充能手杖
   create
     .sequenced_assembly('ae2:charged_staff', '#forge:rods/iron', [
-      create.deploying('createdelight:incomplete_charged_staff', [
-        'createdelight:incomplete_charged_staff',
+      create.deploying('createdelightcore:incomplete_charged_staff', [
+        'createdelightcore:incomplete_charged_staff',
         'ae2:charged_certus_quartz_crystal',
       ]),
-      // vintageimprovements.polishing("createdelight:incomplete_charged_staff", "createdelight:incomplete_charged_staff"),
+      // vintageimprovements.polishing("createdelightcore:incomplete_charged_staff", "createdelightcore:incomplete_charged_staff"),
       createmetallurgy.grinding(
-        'createdelight:incomplete_charged_staff',
-        'createdelight:incomplete_charged_staff'
+        'createdelightcore:incomplete_charged_staff',
+        'createdelightcore:incomplete_charged_staff'
       ),
     ])
-    .transitionalItem('createdelight:incomplete_charged_staff')
+    .transitionalItem('createdelightcore:incomplete_charged_staff')
     .loops(1)
-    .id('createdelight:charged_staff');
+    .id('createdelightcore:charged_staff');
   event.remove({ id: 'ae2:tools/misctools_charged_staff' });
 
   // 陨石罗盘
@@ -95,7 +95,7 @@ ServerEvents.recipes((event) => {
 
   // 鱼大嘿嘿
   centrifugation(event, 'expatternprovider:fishbig', 'minecraft:pufferfish').id(
-    'createdelight:fishbig'
+    'createdelightcore:fishbig'
   );
 
   // 无限圆石配方
@@ -107,7 +107,7 @@ ServerEvents.recipes((event) => {
       ),
       ['AAAAA', 'BCDCB', 'BEFGB', 'BHIHB', 'AAAAA'],
       {
-        A: 'createdelight:space_casing',
+        A: 'createdelightcore:space_casing',
         B: 'cobblefordays:tier_5',
         C: 'ae2:singularity',
         D: 'ae2:interface',
@@ -124,7 +124,7 @@ ServerEvents.recipes((event) => {
         I: 'megacells:bulk_cell_component',
       }
     )
-    .id('createdelight:inf_cobblestone');
+    .id('createdelightcore:inf_cobblestone');
 
   // 大宗存储组件
   event.replaceInput(
@@ -153,27 +153,27 @@ ServerEvents.recipes((event) => {
   });
   create
     .sequenced_assembly(Item.of('ae2:basic_card', 8), 'ae2:calculation_processor', [
-      create.deploying('createdelight:incomplete_basic_card', [
-        'createdelight:incomplete_basic_card',
+      create.deploying('createdelightcore:incomplete_basic_card', [
+        'createdelightcore:incomplete_basic_card',
         '#forge:ingots/gold',
       ]),
-      create.deploying('createdelight:incomplete_basic_card', [
-        'createdelight:incomplete_basic_card',
+      create.deploying('createdelightcore:incomplete_basic_card', [
+        'createdelightcore:incomplete_basic_card',
         '#forge:ingots/steel',
       ]),
-      create.deploying('createdelight:incomplete_basic_card', [
-        'createdelight:incomplete_basic_card',
+      create.deploying('createdelightcore:incomplete_basic_card', [
+        'createdelightcore:incomplete_basic_card',
         '#forge:dusts/redstone',
       ]),
       vintageimprovements.laser_cutting(
-        'createdelight:incomplete_basic_card',
-        'createdelight:incomplete_basic_card',
+        'createdelightcore:incomplete_basic_card',
+        'createdelightcore:incomplete_basic_card',
         100
       ),
     ])
-    .transitionalItem('createdelight:incomplete_basic_card')
+    .transitionalItem('createdelightcore:incomplete_basic_card')
     .loops(1)
-    .id('createdelight:basic_card_1');
+    .id('createdelightcore:basic_card_1');
   event.remove({ id: 'ae2:materials/basiccard' });
 
   // 高级卡
@@ -185,136 +185,142 @@ ServerEvents.recipes((event) => {
   });
   create
     .sequenced_assembly(Item.of('ae2:advanced_card', 8), 'ae2:calculation_processor', [
-      create.deploying('createdelight:incomplete_basic_card', [
-        'createdelight:incomplete_basic_card',
+      create.deploying('createdelightcore:incomplete_basic_card', [
+        'createdelightcore:incomplete_basic_card',
         '#forge:gems/diamond',
       ]),
-      create.deploying('createdelight:incomplete_advanced_card', [
-        'createdelight:incomplete_advanced_card',
+      create.deploying('createdelightcore:incomplete_advanced_card', [
+        'createdelightcore:incomplete_advanced_card',
         '#forge:ingots/steel',
       ]),
-      create.deploying('createdelight:incomplete_advanced_card', [
-        'createdelight:incomplete_advanced_card',
+      create.deploying('createdelightcore:incomplete_advanced_card', [
+        'createdelightcore:incomplete_advanced_card',
         '#forge:dusts/redstone',
       ]),
       vintageimprovements.laser_cutting(
-        'createdelight:incomplete_advanced_card',
-        'createdelight:incomplete_advanced_card',
+        'createdelightcore:incomplete_advanced_card',
+        'createdelightcore:incomplete_advanced_card',
         100
       ),
     ])
-    .transitionalItem('createdelight:incomplete_advanced_card')
+    .transitionalItem('createdelightcore:incomplete_advanced_card')
     .loops(1)
-    .id('createdelight:advanced_card_1');
+    .id('createdelightcore:advanced_card_1');
   event.remove({ id: 'ae2:materials/advancedcard' });
 
   // 样板
   event.remove({ id: 'ae2:network/crafting/patterns_blank' });
   create
     .sequenced_assembly('4x ae2:blank_pattern', '#forge:plates/iron', [
-      create.deploying('createdelight:incomplete_blank_pattern', [
-        'createdelight:incomplete_blank_pattern',
-        '#createdelight:quartz_vibrant_glass',
+      create.deploying('createdelightcore:incomplete_blank_pattern', [
+        'createdelightcore:incomplete_blank_pattern',
+        '#createdelightcore:quartz_vibrant_glass',
       ]),
-      create.deploying('createdelight:incomplete_blank_pattern', [
-        'createdelight:incomplete_blank_pattern',
+      create.deploying('createdelightcore:incomplete_blank_pattern', [
+        'createdelightcore:incomplete_blank_pattern',
         'ae2:certus_quartz_crystal',
       ]),
       vintageimprovements
-        .curving('createdelight:incomplete_blank_pattern', 'createdelight:incomplete_blank_pattern')
-        .head('createdelight:cell_housing_curving_head'),
+        .curving(
+          'createdelightcore:incomplete_blank_pattern',
+          'createdelightcore:incomplete_blank_pattern'
+        )
+        .head('createdelightcore:cell_housing_curving_head'),
     ])
-    .transitionalItem('createdelight:incomplete_blank_pattern')
+    .transitionalItem('createdelightcore:incomplete_blank_pattern')
     .loops(1)
-    .id('createdelight:blank_pattern_1');
+    .id('createdelightcore:blank_pattern_1');
   create
     .sequenced_assembly('4x ae2:blank_pattern', '#forge:plates/iron', [
-      create.deploying('createdelight:incomplete_blank_pattern', [
-        'createdelight:incomplete_blank_pattern',
+      create.deploying('createdelightcore:incomplete_blank_pattern', [
+        'createdelightcore:incomplete_blank_pattern',
         '#forge:dusts/glowstone',
       ]),
-      create.deploying('createdelight:incomplete_blank_pattern', [
-        'createdelight:incomplete_blank_pattern',
-        '#createdelight:quartz_glass',
+      create.deploying('createdelightcore:incomplete_blank_pattern', [
+        'createdelightcore:incomplete_blank_pattern',
+        '#createdelightcore:quartz_glass',
       ]),
-      create.deploying('createdelight:incomplete_blank_pattern', [
-        'createdelight:incomplete_blank_pattern',
+      create.deploying('createdelightcore:incomplete_blank_pattern', [
+        'createdelightcore:incomplete_blank_pattern',
         'ae2:certus_quartz_crystal',
       ]),
       vintageimprovements
-        .curving('createdelight:incomplete_blank_pattern', 'createdelight:incomplete_blank_pattern')
-        .head('createdelight:cell_housing_curving_head'),
+        .curving(
+          'createdelightcore:incomplete_blank_pattern',
+          'createdelightcore:incomplete_blank_pattern'
+        )
+        .head('createdelightcore:cell_housing_curving_head'),
     ])
-    .transitionalItem('createdelight:incomplete_blank_pattern')
+    .transitionalItem('createdelightcore:incomplete_blank_pattern')
     .loops(1)
-    .id('createdelight:blank_pattern_2');
+    .id('createdelightcore:blank_pattern_2');
 
   // 样板修改器
   create
     .sequenced_assembly('expatternprovider:pattern_modifier', 'ae2:blank_pattern', [
-      create.deploying('createdelight:incomplete_pattern_modifier', [
-        'createdelight:incomplete_pattern_modifier',
+      create.deploying('createdelightcore:incomplete_pattern_modifier', [
+        'createdelightcore:incomplete_pattern_modifier',
         'ae2:logic_processor',
       ]),
-      create.deploying('createdelight:incomplete_pattern_modifier', [
-        'createdelight:incomplete_pattern_modifier',
+      create.deploying('createdelightcore:incomplete_pattern_modifier', [
+        'createdelightcore:incomplete_pattern_modifier',
         '#forge:dyes/green',
       ]),
       vintageimprovements
         .curving(
-          'createdelight:incomplete_pattern_modifier',
-          'createdelight:incomplete_pattern_modifier'
+          'createdelightcore:incomplete_pattern_modifier',
+          'createdelightcore:incomplete_pattern_modifier'
         )
-        .head('createdelight:cell_housing_curving_head'),
+        .head('createdelightcore:cell_housing_curving_head'),
     ])
-    .transitionalItem('createdelight:incomplete_pattern_modifier')
+    .transitionalItem('createdelightcore:incomplete_pattern_modifier')
     .loops(1)
-    .id('createdelight:pattern_modifier_1');
+    .id('createdelightcore:pattern_modifier_1');
   event.remove({ id: 'expatternprovider:pattern_modifier' });
 
   // 无线终端
   create
     .sequenced_assembly('ae2:wireless_terminal', 'ae2:terminal', [
-      create.deploying('createdelight:incomplete_wireless_terminal', [
-        'createdelight:incomplete_wireless_terminal',
+      create.deploying('createdelightcore:incomplete_wireless_terminal', [
+        'createdelightcore:incomplete_wireless_terminal',
         'ae2:dense_energy_cell',
       ]),
-      create.deploying('createdelight:incomplete_wireless_terminal', [
-        'createdelight:incomplete_wireless_terminal',
+      create.deploying('createdelightcore:incomplete_wireless_terminal', [
+        'createdelightcore:incomplete_wireless_terminal',
         'ae2:wireless_receiver',
       ]),
       create
-        .deploying('createdelight:incomplete_wireless_terminal', [
-          'createdelight:incomplete_wireless_terminal',
+        .deploying('createdelightcore:incomplete_wireless_terminal', [
+          'createdelightcore:incomplete_wireless_terminal',
           '#ae2:quartz_wrench',
         ])
         .keepHeldItem(),
     ])
     .loops(1)
-    .transitionalItem('createdelight:incomplete_wireless_terminal')
-    .id('createdelight:wireless_terminal');
+    .transitionalItem('createdelightcore:incomplete_wireless_terminal')
+    .id('createdelightcore:wireless_terminal');
   event.remove({ id: 'ae2:network/wireless_terminal' });
 
   create
     .sequenced_assembly('ae2:wireless_crafting_terminal', 'ae2:crafting_terminal', [
-      create.deploying('createdelight:incomplete_wireless_crafting_terminal', [
-        'createdelight:incomplete_wireless_crafting_terminal',
+      create.deploying('createdelightcore:incomplete_wireless_crafting_terminal', [
+        'createdelightcore:incomplete_wireless_crafting_terminal',
         'ae2:dense_energy_cell',
       ]),
-      create.deploying('createdelight:incomplete_wireless_crafting_terminal', [
-        'createdelight:incomplete_wireless_crafting_terminal',
+      create.deploying('createdelightcore:incomplete_wireless_crafting_terminal', [
+        'createdelightcore:incomplete_wireless_crafting_terminal',
         'ae2:wireless_receiver',
       ]),
       create
-        .deploying('createdelight:incomplete_wireless_crafting_terminal', [
-          'createdelight:incomplete_wireless_crafting_terminal',
+        .deploying('createdelightcore:incomplete_wireless_crafting_terminal', [
+          'createdelightcore:incomplete_wireless_crafting_terminal',
           '#ae2:quartz_wrench',
         ])
         .keepHeldItem(),
     ])
     .loops(1)
-    .transitionalItem('createdelight:incomplete_wireless_crafting_terminal')
-    .id('createdelight:wireless_crafting_terminal_1');
+    .transitionalItem('createdelightcore:incomplete_wireless_crafting_terminal')
+    .id('createdelightcore:wireless_crafting_terminal_1');
   event.remove({ id: 'ae2:network/wireless_crafting_terminal' });
 
   create
@@ -322,25 +328,25 @@ ServerEvents.recipes((event) => {
       'ae2wtlib:wireless_pattern_access_terminal',
       'ae2:pattern_access_terminal',
       [
-        create.deploying('createdelight:incomplete_wireless_pattern_access_terminal', [
-          'createdelight:incomplete_wireless_pattern_access_terminal',
+        create.deploying('createdelightcore:incomplete_wireless_pattern_access_terminal', [
+          'createdelightcore:incomplete_wireless_pattern_access_terminal',
           'ae2:dense_energy_cell',
         ]),
-        create.deploying('createdelight:incomplete_wireless_pattern_access_terminal', [
-          'createdelight:incomplete_wireless_pattern_access_terminal',
+        create.deploying('createdelightcore:incomplete_wireless_pattern_access_terminal', [
+          'createdelightcore:incomplete_wireless_pattern_access_terminal',
           'ae2:wireless_receiver',
         ]),
         create
-          .deploying('createdelight:incomplete_wireless_pattern_access_terminal', [
-            'createdelight:incomplete_wireless_pattern_access_terminal',
+          .deploying('createdelightcore:incomplete_wireless_pattern_access_terminal', [
+            'createdelightcore:incomplete_wireless_pattern_access_terminal',
             '#ae2:quartz_wrench',
           ])
           .keepHeldItem(),
       ]
     )
     .loops(1)
-    .transitionalItem('createdelight:incomplete_wireless_pattern_access_terminal')
-    .id('createdelight:wireless_pattern_access_terminal');
+    .transitionalItem('createdelightcore:incomplete_wireless_pattern_access_terminal')
+    .id('createdelightcore:wireless_pattern_access_terminal');
   event.remove({ id: 'ae2wtlib:pattern_access/wireless_pattern_access_terminal' });
 
   create
@@ -348,25 +354,25 @@ ServerEvents.recipes((event) => {
       'ae2wtlib:wireless_pattern_encoding_terminal',
       'ae2:pattern_encoding_terminal',
       [
-        create.deploying('createdelight:incomplete_wireless_pattern_encoding_terminal', [
-          'createdelight:incomplete_wireless_pattern_encoding_terminal',
+        create.deploying('createdelightcore:incomplete_wireless_pattern_encoding_terminal', [
+          'createdelightcore:incomplete_wireless_pattern_encoding_terminal',
           'ae2:dense_energy_cell',
         ]),
-        create.deploying('createdelight:incomplete_wireless_pattern_encoding_terminal', [
-          'createdelight:incomplete_wireless_pattern_encoding_terminal',
+        create.deploying('createdelightcore:incomplete_wireless_pattern_encoding_terminal', [
+          'createdelightcore:incomplete_wireless_pattern_encoding_terminal',
           'ae2:wireless_receiver',
         ]),
         create
-          .deploying('createdelight:incomplete_wireless_pattern_encoding_terminal', [
-            'createdelight:incomplete_wireless_pattern_encoding_terminal',
+          .deploying('createdelightcore:incomplete_wireless_pattern_encoding_terminal', [
+            'createdelightcore:incomplete_wireless_pattern_encoding_terminal',
             '#ae2:quartz_wrench',
           ])
           .keepHeldItem(),
       ]
     )
     .loops(1)
-    .transitionalItem('createdelight:incomplete_wireless_pattern_encoding_terminal')
-    .id('createdelight:wireless_pattern_encoding_terminal');
+    .transitionalItem('createdelightcore:incomplete_wireless_pattern_encoding_terminal')
+    .id('createdelightcore:wireless_pattern_encoding_terminal');
   event.remove({ id: 'ae2wtlib:pattern_encoding/wireless_pattern_encoding_terminal' });
 
   create
@@ -374,40 +380,40 @@ ServerEvents.recipes((event) => {
       'expatternprovider:wireless_ex_pat',
       'expatternprovider:ex_pattern_access_part',
       [
-        create.deploying('createdelight:incomplete_wireless_ex_pat', [
-          'createdelight:incomplete_wireless_ex_pat',
+        create.deploying('createdelightcore:incomplete_wireless_ex_pat', [
+          'createdelightcore:incomplete_wireless_ex_pat',
           'ae2:dense_energy_cell',
         ]),
-        create.deploying('createdelight:incomplete_wireless_ex_pat', [
-          'createdelight:incomplete_wireless_ex_pat',
+        create.deploying('createdelightcore:incomplete_wireless_ex_pat', [
+          'createdelightcore:incomplete_wireless_ex_pat',
           'ae2:wireless_receiver',
         ]),
         create
-          .deploying('createdelight:incomplete_wireless_ex_pat', [
-            'createdelight:incomplete_wireless_ex_pat',
+          .deploying('createdelightcore:incomplete_wireless_ex_pat', [
+            'createdelightcore:incomplete_wireless_ex_pat',
             '#ae2:quartz_wrench',
           ])
           .keepHeldItem(),
       ]
     )
     .loops(1)
-    .transitionalItem('createdelight:incomplete_wireless_ex_pat')
-    .id('createdelight:wireless_ex_pat');
+    .transitionalItem('createdelightcore:incomplete_wireless_ex_pat')
+    .id('createdelightcore:wireless_ex_pat');
   event.remove({ id: 'expatternprovider:wireless_ex_pat' });
 
   create
     .sequenced_assembly('ae2:wireless_crafting_terminal', 'ae2:wireless_terminal', [
-      create.deploying('createdelight:incomplete_wireless_crafting_terminal', [
-        'createdelight:incomplete_wireless_crafting_terminal',
+      create.deploying('createdelightcore:incomplete_wireless_crafting_terminal', [
+        'createdelightcore:incomplete_wireless_crafting_terminal',
         'minecraft:crafting_table',
       ]),
-      create.deploying('createdelight:incomplete_wireless_crafting_terminal', [
-        'createdelight:incomplete_wireless_crafting_terminal',
+      create.deploying('createdelightcore:incomplete_wireless_crafting_terminal', [
+        'createdelightcore:incomplete_wireless_crafting_terminal',
         'ae2:calculation_processor',
       ]),
     ])
-    .transitionalItem('createdelight:incomplete_wireless_crafting_terminal')
+    .transitionalItem('createdelightcore:incomplete_wireless_crafting_terminal')
     .loops(1)
-    .id('createdelight:wireless_crafting_terminal_2');
+    .id('createdelightcore:wireless_crafting_terminal_2');
   event.remove({ id: 'ae2:network/upgrade_wireless_crafting_terminal' });
 });

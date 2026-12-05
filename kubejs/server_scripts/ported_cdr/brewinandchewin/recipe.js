@@ -55,7 +55,7 @@ ServerEvents.recipes((e) => {
       'minecraft:honeycomb',
       Fluid.of('create_bic_bit:curdled_milk', 1000),
     ])
-    .id('createdelight:filling/create/unripe_flaxen_cheese_wheel');
+    .id('createdelightcore:filling/create/unripe_flaxen_cheese_wheel');
   frementing_3(
     e,
     'brewinandchewin:egg_grog',
@@ -77,7 +77,7 @@ ServerEvents.recipes((e) => {
   frementing_3(
     e,
     'minecraft:milk',
-    ['createdelight:dry_yeast', 'vintagedelight:vinegar_bottle', 'minecraft:sugar'],
+    ['createdelightcore:dry_yeast', 'vintagedelight:vinegar_bottle', 'minecraft:sugar'],
     'create_bic_bit:curdled_milk',
     'create_bic_bit:curdled_milk',
     4,
@@ -182,7 +182,7 @@ ServerEvents.recipes((e) => {
       ['#forge:sea_pickles', '#forge:sea_pickles', 'minecraft:honey_bottle'],
       2500
     )
-    .id('createdelight:fermenting/pickled_pickles');
+    .id('createdelightcore:fermenting/pickled_pickles');
   vintagedelight
     .fermenting('2x brewinandchewin:kippers', [
       '#forge:raw_fishes',
@@ -190,11 +190,11 @@ ServerEvents.recipes((e) => {
       'minecraft:dried_kelp',
       '#forge:salt',
     ])
-    .id('createdelight:fermenting/kippers');
+    .id('createdelightcore:fermenting/kippers');
   frementing_3(
     e,
     'minecraft:water',
-    ['ratatouille:wheat_kernels', 'createdelight:dry_yeast'],
+    ['ratatouille:wheat_kernels', 'createdelightcore:dry_yeast'],
     'brewinandchewin:beer',
     'brewinandchewin:beer',
     3,
@@ -221,7 +221,7 @@ ServerEvents.recipes((e) => {
   frementing_3(
     e,
     'minecraft:water',
-    ['#forge:crops/rice', 'createdelight:dry_yeast'],
+    ['#forge:crops/rice', 'createdelightcore:dry_yeast'],
     'brewinandchewin:rice_wine',
     'brewinandchewin:rice_wine',
     3,
@@ -281,7 +281,7 @@ ServerEvents.recipes((e) => {
       200,
       'minecraft:bowl'
     )
-    .id('createdelight:cooking/creamy_onion_soup');
+    .id('createdelightcore:cooking/creamy_onion_soup');
   wonton(
     e,
     [
@@ -297,7 +297,7 @@ ServerEvents.recipes((e) => {
   ratatouille
     .baking('brewinandchewin:jerky', '#forge:meat/cooked')
     .processingTime(200)
-    .id('createdelight:baking/jerky');
+    .id('createdelightcore:baking/jerky');
 
   // 酒桶灌注（原为 kubejs/data/brewinandchewin/recipes/pouring/ 下的数据包配方）
   // keg_pouring(fluid, output, amount, filling, container, strict)

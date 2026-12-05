@@ -5,20 +5,20 @@ ServerEvents.recipes((e) => {
   vintageimprovements
     .pressurizing('minecraft:glowstone_dust', 'minecraft:glow_berries')
     .heated()
-    .id('createdelight:pressurizing/glowstone_dust');
+    .id('createdelightcore:pressurizing/glowstone_dust');
 
   create
     .filling('minecraft:golden_apple', [
       'minecraft:apple',
       Fluid.of('createmetallurgy:molten_gold', 450),
     ])
-    .id('createdelight:filling/golden_apple');
+    .id('createdelightcore:filling/golden_apple');
   create
     .filling('minecraft:golden_carrot', [
       'minecraft:carrot',
       Fluid.of('createmetallurgy:molten_gold', 30),
     ])
-    .id('createdelight:filling/golden_carrot');
+    .id('createdelightcore:filling/golden_carrot');
 
   createmetallurgy
     .casting_in_basin(
@@ -27,12 +27,12 @@ ServerEvents.recipes((e) => {
       100,
       true
     )
-    .id('createdelight:casting_in_basin/golden_carrot_crate');
+    .id('createdelightcore:casting_in_basin/golden_carrot_crate');
 
   vintageimprovements
     .pressurizing(['minecraft:deepslate'], [Fluid.lava(50), '#forge:cobblestone'])
     .heated()
-    .id('createdelight:pressurizing/deepslate');
+    .id('createdelightcore:pressurizing/deepslate');
   create
     .sequenced_assembly(
       [
@@ -43,14 +43,14 @@ ServerEvents.recipes((e) => {
       [
         create.filling('minecraft:amethyst_block', [
           'minecraft:amethyst_block',
-          Fluid.of('createdelight:spent_liquor', 1000),
+          Fluid.of('createdelightcore:spent_liquor', 1000),
         ]),
         create_new_age.energising('minecraft:amethyst_block', 'minecraft:amethyst_block', 20000),
       ]
     )
     .transitionalItem('minecraft:amethyst_block')
     .loops(1)
-    .id('createdelight:sequenced_assembly/budding_amethyst_from_amethyst_block');
+    .id('createdelightcore:sequenced_assembly/budding_amethyst_from_amethyst_block');
 
   make_growing_cluster(
     e,
@@ -78,16 +78,16 @@ ServerEvents.recipes((e) => {
 
   create
     .compacting(Fluid.of('cosmopolitan:molasses', 500), ['minecraft:sugar_cane', Fluid.water(250)])
-    .id('createdelight:compacting/molasses_from_sugar_cane');
+    .id('createdelightcore:compacting/molasses_from_sugar_cane');
   create
     .compacting(Fluid.of('cosmopolitan:molasses', 500), ['minecraft:beetroot', Fluid.water(250)])
-    .id('createdelight:compacting/molasses_from_beetroot');
+    .id('createdelightcore:compacting/molasses_from_beetroot');
   create
     .compacting(Fluid.of('cosmopolitan:molasses', 500), [
       '3x alexscaves:licoroot_vine',
       Fluid.water(250),
     ])
-    .id('createdelight:compacting/molasses_from_licoroot_vine');
+    .id('createdelightcore:compacting/molasses_from_licoroot_vine');
   vintageimprovements
     .pressurizing(
       [Fluid.of('createdelightcore:base_syrup', 500), Fluid.water(500)],
@@ -95,7 +95,7 @@ ServerEvents.recipes((e) => {
     )
     .secondaryFluidOutput(1)
     .heated()
-    .id('createdelight:pressurizing/melted_sugar');
+    .id('createdelightcore:pressurizing/melted_sugar');
 
   vintageimprovements
     .vacuumizing('minecraft:blaze_rod', [
@@ -105,7 +105,7 @@ ServerEvents.recipes((e) => {
       'minecraft:blaze_powder',
       'minecraft:stick',
     ])
-    .id('createdelight:vacuumizing/blaze_rod');
+    .id('createdelightcore:vacuumizing/blaze_rod');
 
   e.replaceInput({ id: 'minecraft:sticky_piston' }, 'minecraft:slime_ball', '#forge:slimeballs');
 });

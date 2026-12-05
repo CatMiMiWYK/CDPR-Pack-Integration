@@ -30,7 +30,7 @@ function threshing(event, input, outputs, time) {
   time = time || 200;
   event.recipes.ratatouille
     .threshing(outputs, input)
-    .id(`createdelight:threshing/${input.split(':')[1]}`)
+    .id(`createdelightcore:threshing/${input.split(':')[1]}`)
     .processingTime(time);
   let cutting_outputs = [outputs[0], outputs[2]];
   cutting(event, input, cutting_outputs);

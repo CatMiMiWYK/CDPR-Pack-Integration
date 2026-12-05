@@ -15,7 +15,7 @@ ServerEvents.recipes((e) => {
     e.recipes.create
       .mixing(Fluid.of(output, 500), [Fluid.water(500), input])
       .heated()
-      .id(`createdelight:mixing/${output.split(':')[1]}`);
+      .id(`createdelightcore:mixing/${output.split(':')[1]}`);
   });
   e.recipes.create
     .mixing(Fluid.of('farmersrespite:gamblers_tea', 1000), [
@@ -24,7 +24,7 @@ ServerEvents.recipes((e) => {
       'createcafe:coffee_fruit',
     ])
     .heated()
-    .id('createdelight:mixing/gamblers_tea');
+    .id('createdelightcore:mixing/gamblers_tea');
   e.recipes.create
     .mixing(Fluid.of('farmersrespite:purulent_tea', 1000), [
       Fluid.water(1000),
@@ -32,7 +32,7 @@ ServerEvents.recipes((e) => {
       'minecraft:nether_wart',
     ])
     .heated()
-    .id('createdelight:mixing/purulent_tea');
+    .id('createdelightcore:mixing/purulent_tea');
   brewingAndPouring(
     e,
     'minecraft:water',
@@ -48,12 +48,12 @@ ServerEvents.recipes((e) => {
       200,
       0.35
     )
-    .id('createdelight:brewing/gamblers_tea_from_water');
+    .id('createdelightcore:brewing/gamblers_tea_from_water');
   e.recipes.create
     .mixing(Fluid.of('farmersrespite:dandelion_tea', 500), [
       Fluid.water(500),
       'minecraft:dandelion',
     ])
     .heated()
-    .id('createdelight:mixing/dandelion_tea');
+    .id('createdelightcore:mixing/dandelion_tea');
 });

@@ -8,8 +8,37 @@ StartupEvents.registry('fluid', (e) => {
    * @param {boolean} [hasBucket] 默认为true
    * @returns
    */
+  // CDC 2.0.0.7 已自带同名流体时直接跳过，避免 "Adding duplicate key" 崩档
+  let cdEmptyFluid = function () {
+    let stub = {};
+    let noop = function () {
+      return stub;
+    };
+    [
+      'thinTexture',
+      'thickTexture',
+      'noBlock',
+      'noBucket',
+      'bucketColor',
+      'translationKey',
+      'flowingTexture',
+      'stillTexture',
+      'tag',
+      'displayName',
+      'temperature',
+      'viscosity',
+      'rarity',
+      'color',
+      'bucketTexture',
+    ].forEach(function (name) {
+      stub[name] = noop;
+    });
+    return stub;
+  };
+
   let simpleFluid = function (id, color, isThin, hasBlock, hasBucket) {
-    let ret = e.create(id);
+    if (global.cdRegistryAnyExists(id) || global.fluidExists(id)) return cdEmptyFluid();
+    let ret = global.cdSafeCreate(e, id);
     isThin = isThin == null ? true : isThin;
     hasBlock = hasBlock == null ? true : hasBlock;
     hasBucket = hasBucket == null ? true : hasBucket;
@@ -41,11 +70,12 @@ StartupEvents.registry('fluid', (e) => {
    * @returns
    */
   let textureFluid = function (id, hasBlock, hasBucket, resourcelocation) {
-    let ret = e.create(id);
+    if (global.cdRegistryAnyExists(id) || global.fluidExists(id)) return cdEmptyFluid();
+    let ret = global.cdSafeCreate(e, id);
     hasBlock = hasBlock == null ? true : hasBlock;
     hasBucket = hasBucket == null ? true : hasBucket;
     resourcelocation =
-      resourcelocation == null ? `createdelight:fluid/${id.split(':')[1]}` : resourcelocation;
+      resourcelocation == null ? `createdelightcore:fluid/${id.split(':')[1]}` : resourcelocation;
 
     if (!hasBlock) ret.noBlock();
     else ret.translationKey('block.createdelight.' + id.split(':')[1]);
@@ -59,57 +89,57 @@ StartupEvents.registry('fluid', (e) => {
     return ret;
   };
 
-  simpleFluid('createdelight:fuel_mixtures', 0x8470ff);
-  simpleFluid('createdelight:light_crude_oil', 0x8b7e66);
-  simpleFluid('createdelight:ethylene_fluid', 0xe6e6fa);
-  simpleFluid('createdelight:malice_solution', 0x33e6ef, false);
-  simpleFluid('createdelight:sky_solution', 0x494949, false);
-  simpleFluid('createdelight:spent_liquor', 0x99ffcd);
-  simpleFluid('createdelight:paper_pulp', 0xf0ffff);
-  simpleFluid('createdelight:unfermented_paper_pulp', 0xf0ffff, false);
-  simpleFluid('createdelight:nut_milk', 0xf5e7c2, true, false).tag('neoforge:milk');
-  //simpleFluid("createdelight:dragon_breath_soda", 0xdb9bc3, true, false, false)
-  simpleFluid('createdelight:vinegar', 0x570000, true, false);
-  simpleFluid('createdelight:radon', 0xa0ffda, true, false);
-  simpleFluid('createdelight:yeast', 0x9b897e, false);
-  simpleFluid('createdelight:ancient_coffee', 0x58321e, true, false, false);
-  simpleFluid('createdelight:torchflower_tea', 0xf3b727, true, false, false);
-  simpleFluid('createdelight:cherry_petal_tea', 0xf28bc8, true, false, false);
-  simpleFluid('createdelight:pitcher_plant_tea', 0x8af2c9, true, false, false);
-  simpleFluid('createdelight:fiddlehead_tea', 0x44451b, true, false, false);
-  simpleFluid('createdelight:scarlet_tea', 0x82332a, true, false, false);
-  simpleFluid('createdelight:lemon_black_tea', 0x64352a, true, false, false);
-  simpleFluid('createdelight:tea_mocha', 0x815026, true, false, false);
-  simpleFluid('createdelight:saidi_tea', 0xb02f2f, true, false, false);
-  simpleFluid('createdelight:cornflower_tea', 0xa97549, true, false, false);
-  simpleFluid('createdelight:sakura_honey_tea', 0xe497a8, true, false, false);
-  simpleFluid('createdelight:genmai_tea', 0xb8a32f, true, false, false);
-  simpleFluid('createdelight:green_water', 0x79ad5c, true, false, false);
-  simpleFluid('createdelight:white_tea', 0xdbcfaa, true, false, false);
-  simpleFluid('createdelight:soya_milk', 0xfef9c1, true, true, true).tag('neoforge:milk');
-  simpleFluid('createdelight:spring_soda', 0x7fe3b3, true, false, false);
-  simpleFluid('createdelight:summer_cordial', 0xf4b12e, true, false, false);
-  simpleFluid('createdelight:autumn_tea', 0xf46d44, true, false, false);
-  simpleFluid('createdelight:winter_glogg', 0xa9275e, true, false, false);
-  simpleFluid('createdelight:chorus_sauce', 0xc357c2, false, false, false);
-  simpleFluid('createdelight:cryo_fuel', 0x87cefa);
-  simpleFluid('createdelight:green_soylent', 0xa5c266);
-  textureFluid('createdelight:radpop_fluid');
-  textureFluid('createdelight:lubricating_oil');
-  textureFluid('createdelight:ice_lubricating_oil');
-  textureFluid('createdelight:cake_batter');
-  textureFluid('createdelight:blaze_cake_batter');
-  textureFluid('createdelight:frost_cake_batter');
-  textureFluid('createdelight:experience_cake_batter');
-  textureFluid('createdelight:red_velvet_cake_batter');
-  textureFluid('createdelight:egg_yolk');
-  textureFluid('createdelight:artificial_egg_yolk');
-  textureFluid('createdelight:egg_tart_fluid');
-  textureFluid('createdelight:filling', false, false);
+  simpleFluid('createdelightcore:fuel_mixtures', 0x8470ff);
+  simpleFluid('createdelightcore:light_crude_oil', 0x8b7e66);
+  simpleFluid('createdelightcore:ethylene_fluid', 0xe6e6fa);
+  simpleFluid('createdelightcore:malice_solution', 0x33e6ef, false);
+  simpleFluid('createdelightcore:sky_solution', 0x494949, false);
+  simpleFluid('createdelightcore:spent_liquor', 0x99ffcd);
+  simpleFluid('createdelightcore:paper_pulp', 0xf0ffff);
+  simpleFluid('createdelightcore:unfermented_paper_pulp', 0xf0ffff, false);
+  simpleFluid('createdelightcore:nut_milk', 0xf5e7c2, true, false).tag('neoforge:milk');
+  //simpleFluid("createdelightcore:dragon_breath_soda", 0xdb9bc3, true, false, false)
+  simpleFluid('createdelightcore:vinegar', 0x570000, true, false);
+  simpleFluid('createdelightcore:radon', 0xa0ffda, true, false);
+  simpleFluid('createdelightcore:yeast', 0x9b897e, false);
+  simpleFluid('createdelightcore:ancient_coffee', 0x58321e, true, false, false);
+  simpleFluid('createdelightcore:torchflower_tea', 0xf3b727, true, false, false);
+  simpleFluid('createdelightcore:cherry_petal_tea', 0xf28bc8, true, false, false);
+  simpleFluid('createdelightcore:pitcher_plant_tea', 0x8af2c9, true, false, false);
+  simpleFluid('createdelightcore:fiddlehead_tea', 0x44451b, true, false, false);
+  simpleFluid('createdelightcore:scarlet_tea', 0x82332a, true, false, false);
+  simpleFluid('createdelightcore:lemon_black_tea', 0x64352a, true, false, false);
+  simpleFluid('createdelightcore:tea_mocha', 0x815026, true, false, false);
+  simpleFluid('createdelightcore:saidi_tea', 0xb02f2f, true, false, false);
+  simpleFluid('createdelightcore:cornflower_tea', 0xa97549, true, false, false);
+  simpleFluid('createdelightcore:sakura_honey_tea', 0xe497a8, true, false, false);
+  simpleFluid('createdelightcore:genmai_tea', 0xb8a32f, true, false, false);
+  simpleFluid('createdelightcore:green_water', 0x79ad5c, true, false, false);
+  simpleFluid('createdelightcore:white_tea', 0xdbcfaa, true, false, false);
+  simpleFluid('createdelightcore:soya_milk', 0xfef9c1, true, true, true).tag('neoforge:milk');
+  simpleFluid('createdelightcore:spring_soda', 0x7fe3b3, true, false, false);
+  simpleFluid('createdelightcore:summer_cordial', 0xf4b12e, true, false, false);
+  simpleFluid('createdelightcore:autumn_tea', 0xf46d44, true, false, false);
+  simpleFluid('createdelightcore:winter_glogg', 0xa9275e, true, false, false);
+  simpleFluid('createdelightcore:chorus_sauce', 0xc357c2, false, false, false);
+  simpleFluid('createdelightcore:cryo_fuel', 0x87cefa);
+  simpleFluid('createdelightcore:green_soylent', 0xa5c266);
+  textureFluid('createdelightcore:radpop_fluid');
+  textureFluid('createdelightcore:lubricating_oil');
+  textureFluid('createdelightcore:ice_lubricating_oil');
+  textureFluid('createdelightcore:cake_batter');
+  textureFluid('createdelightcore:blaze_cake_batter');
+  textureFluid('createdelightcore:frost_cake_batter');
+  textureFluid('createdelightcore:experience_cake_batter');
+  textureFluid('createdelightcore:red_velvet_cake_batter');
+  textureFluid('createdelightcore:egg_yolk');
+  textureFluid('createdelightcore:artificial_egg_yolk');
+  textureFluid('createdelightcore:egg_tart_fluid');
+  textureFluid('createdelightcore:filling', false, false);
 
   let bloods = ['fire_dragon', 'ice_dragon', 'lightning_dragon', 'end_dragon'];
   bloods.forEach((blood) => {
-    textureFluid(`createdelight:${blood}_blood`).tag('neoforge:bloods');
+    textureFluid(`createdelightcore:${blood}_blood`).tag('neoforge:bloods');
   });
 
   let vinery_fluid_list = [
@@ -146,7 +176,7 @@ StartupEvents.registry('fluid', (e) => {
     ['lava_fizz', 0xc42200],
     ['nether_fizz', 0x915a8f],
   ].forEach((list) => {
-    simpleFluid(`createdelight:${list[0]}`, list[1], list[2], false, false);
+    simpleFluid(`createdelightcore:${list[0]}`, list[1], list[2], false, false);
   });
   //咖啡流体
   let coffee_fluid = [
@@ -161,7 +191,8 @@ StartupEvents.registry('fluid', (e) => {
     ['mocha', 0x975b21],
   ];
   coffee_fluid.forEach((fluid) => {
-    e.create(`createdelight:${fluid[0]}_fluid`)
+    global
+      .cdSafeCreate(e, `createdelightcore:${fluid[0]}_fluid`)
       .noBlock()
       .noBucket()
       .translationKey(`fluid.createdelight.${fluid[0]}_fluid`);

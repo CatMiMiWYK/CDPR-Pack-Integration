@@ -3,7 +3,7 @@ ServerEvents.recipes((e) => {
   create
     .compacting('supplementaries:ash', 'create:limestone')
     .heated()
-    .id('createdelight:compacting/ash');
+    .id('createdelightcore:compacting/ash');
   remove_recipes_output(e, [
     'youkaishomecoming:tofu',
     'youkaishomecoming:tea_leaf_bag',
@@ -133,7 +133,7 @@ ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'youkaishomecoming:longevity_noodles' },
     '#forge:pasta',
-    'createdelight:vermicelli'
+    'createdelightcore:vermicelli'
   );
 
   e.forEachRecipe({ type: 'youkaishomecoming:drying_rack' }, (recipe) => {
@@ -141,47 +141,47 @@ ServerEvents.recipes((e) => {
     ratatouille
       .baking(recipe.getOriginalRecipeResult(), recipe.getOriginalRecipeIngredients())
       .processingTime(200)
-      .id(`createdelight:baking/${recipe.getId().split(':')[1]}`);
+      .id(`createdelightcore:baking/${recipe.getId().split(':')[1]}`);
   });
 
   //饭团
   kubejs
     .shapeless('2x youkaishomecoming:onigili', [
       'minecraft:dried_kelp',
-      '2x createdelight:empty_riceball',
+      '2x createdelightcore:empty_riceball',
       '#forge:vegetables',
     ])
-    .id('createdelight:onigili');
+    .id('createdelightcore:onigili');
   farmersdelight
     .cooking(
       [
-        'createdelight:empty_riceball',
-        'createdelight:empty_riceball',
+        'createdelightcore:empty_riceball',
+        'createdelightcore:empty_riceball',
         '#forge:meat/processed/raw/pork',
       ],
       '2x youkaishomecoming:pork_rice_ball',
       1.0,
       200
     )
-    .id('createdelight:pork_rice_ball');
+    .id('createdelightcore:pork_rice_ball');
   //豆浆
   create
-    .compacting(Fluid.of('createdelight:soya_milk', 250), [
+    .compacting(Fluid.of('createdelightcore:soya_milk', 250), [
       Fluid.water(100),
       'youkaishomecoming:soybean',
     ])
     .heated()
-    .id('createdelight:compacting/soya_milk');
+    .id('createdelightcore:compacting/soya_milk');
   youkaishomecoming
     .drying_rack('trailandtales_delight:dried_cherry_petal', 'trailandtales_delight:cherry_petal')
-    .id('createdelight:dried_cherry_petal_drying');
+    .id('createdelightcore:dried_cherry_petal_drying');
   ratatouille
     .baking('trailandtales_delight:dried_cherry_petal', 'trailandtales_delight:cherry_petal')
     .processingTime(200)
-    .id('createdelight:baking/dried_cherry_petal');
+    .id('createdelightcore:baking/dried_cherry_petal');
   create
     .pressing('youkaishomecoming:clay_saucer', 'minecraft:clay_ball')
-    .id('createdelight:pressing/clay_saucer');
+    .id('createdelightcore:pressing/clay_saucer');
 
   create
     .sequenced_assembly('youkaishomecoming:red_velvet_cake', 'bakeries:red_velvet_cake_base', [
@@ -196,7 +196,7 @@ ServerEvents.recipes((e) => {
     ])
     .loops(1)
     .transitionalItem('bakeries:red_velvet_cake_base')
-    .id('createdelight:sequenced_assembly/red_velvet_cake');
+    .id('createdelightcore:sequenced_assembly/red_velvet_cake');
   threshing(e, 'youkaishomecoming:pods', [
     '2x youkaishomecoming:soybean',
     Item.of('2x youkaishomecoming:soybean').withChance(0.5),
@@ -209,13 +209,13 @@ ServerEvents.recipes((e) => {
       1.0,
       200
     )
-    .id('createdelight:tofu');
+    .id('createdelightcore:tofu');
   create
     .mixing('youkaishomecoming:tofu', [
-      Fluid.of('createdelight:soya_milk', 250),
+      Fluid.of('createdelightcore:soya_milk', 250),
       Fluid.of('bakeries:salt_water', 10),
     ])
-    .id('createdelight:compacting/tofu');
+    .id('createdelightcore:compacting/tofu');
   cutting(e, 'youkaishomecoming:mandrake_root', 'youkaishomecoming:stripped_mandrake_root');
   cutting(e, 'youkaishomecoming:raw_lamprey', [
     '2x youkaishomecoming:raw_lamprey_fillet',
@@ -227,7 +227,7 @@ ServerEvents.recipes((e) => {
     .simple_fermentation(
       ['#forge:mushrooms'],
       Fluid.of('youkaishomecoming:mio', 1000),
-      Fluid.of('createdelight:vinegar', 1000),
+      Fluid.of('createdelightcore:vinegar', 1000),
       [
         'vintagedelight:organic_mash',
         'vintagedelight:organic_mash',
@@ -236,26 +236,26 @@ ServerEvents.recipes((e) => {
       ],
       2400
     )
-    .id('createdelight:vinegar');
+    .id('createdelightcore:vinegar');
 
   e.recipes.youkaishomecoming
     .simple_fermentation(
       ['#forge:mushrooms', '#forge:flour', 'minecraft:sugar'],
       Fluid.of('minecraft:water', 250),
-      Fluid.of('createdelight:yeast', 250),
+      Fluid.of('createdelightcore:yeast', 250),
       [],
       2400
     )
-    .id('createdelight:simple_fermentation/yeast');
+    .id('createdelightcore:simple_fermentation/yeast');
   fermenting(
     e,
-    ['4x vintagedelight:organic_mash', Fluid.of('createdelight:vinegar', 1000)],
+    ['4x vintagedelight:organic_mash', Fluid.of('createdelightcore:vinegar', 1000)],
     ['#forge:mushrooms', Fluid.of('youkaishomecoming:mio', 1000)],
     1800
   );
   create
     .milling('youkaishomecoming:matcha', '#forge:tea_leaves/green')
-    .id('createdelight:milling/matcha');
+    .id('createdelightcore:milling/matcha');
 
   fermenting(
     e,
@@ -286,42 +286,42 @@ ServerEvents.recipes((e) => {
   //咖啡调配
   create
     .filling('youkaishomecoming:americano', ['youkaishomecoming:espresso', Fluid.water(250)])
-    .id('createdelight:filling/americano');
+    .id('createdelightcore:filling/americano');
 
   create
     .deploying('youkaishomecoming:ristretto', [
       'youkaishomecoming:espresso',
       'createcafe:coffee_grounds',
     ])
-    .id('createdelight:deploying/ristretto');
+    .id('createdelightcore:deploying/ristretto');
   create
     .filling('youkaishomecoming:latte', [
       'youkaishomecoming:espresso',
       FluidIngredients('neoforge:milk', 250),
     ])
-    .id('createdelight:filling/latte');
+    .id('createdelightcore:filling/latte');
 
   create
     .filling('youkaishomecoming:con_panna', [
       'youkaishomecoming:ristretto',
       Fluid.of('cosmopolitan:cream', 250),
     ])
-    .id('createdelight:filling/con_panna');
+    .id('createdelightcore:filling/con_panna');
   create
     .filling('youkaishomecoming:macchiato', [
       'youkaishomecoming:espresso',
       Fluid.of('cosmopolitan:cream', 250),
     ])
-    .id('createdelight:filling/macchiato');
+    .id('createdelightcore:filling/macchiato');
   create
     .filling('youkaishomecoming:cappuccino', [
       'youkaishomecoming:latte',
       Fluid.of('cosmopolitan:cream', 250),
     ])
-    .id('createdelight:filling/cappuccino');
+    .id('createdelightcore:filling/cappuccino');
   create
     .deploying('youkaishomecoming:mocha', ['youkaishomecoming:latte', 'ratatouille:cocoa_powder'])
-    .id('createdelight:filling/mocha');
+    .id('createdelightcore:filling/mocha');
 
   let coffee_list = [
     'espresso',
@@ -338,15 +338,15 @@ ServerEvents.recipes((e) => {
     create
       .filling(`youkaishomecoming:${coffee}`, [
         'minecraft:glass_bottle',
-        Fluid.of(`createdelight:${coffee}_fluid`, 250),
+        Fluid.of(`createdelightcore:${coffee}_fluid`, 250),
       ])
-      .id(`createdelight:filling/${coffee}_from_fluid`);
+      .id(`createdelightcore:filling/${coffee}_from_fluid`);
     create
       .emptying(
-        ['minecraft:glass_bottle', Fluid.of(`createdelight:${coffee}_fluid`, 250)],
+        ['minecraft:glass_bottle', Fluid.of(`createdelightcore:${coffee}_fluid`, 250)],
         `youkaishomecoming:${coffee}`
       )
-      .id(`createdelight:emptying/${coffee}_fluid_from_bottle`);
+      .id(`createdelightcore:emptying/${coffee}_fluid_from_bottle`);
   });
   let tea_list = [
     'scarlet_tea',
@@ -363,15 +363,15 @@ ServerEvents.recipes((e) => {
     create
       .filling(`youkaishomecoming:${tea}`, [
         'minecraft:glass_bottle',
-        Fluid.of(`createdelight:${tea}`, 250),
+        Fluid.of(`createdelightcore:${tea}`, 250),
       ])
-      .id(`createdelight:filling/${tea}`);
+      .id(`createdelightcore:filling/${tea}`);
     create
       .emptying(
-        ['minecraft:glass_bottle', Fluid.of(`createdelight:${tea}`, 250)],
+        ['minecraft:glass_bottle', Fluid.of(`createdelightcore:${tea}`, 250)],
         `youkaishomecoming:${tea}`
       )
-      .id(`createdelight:emptying/${tea}`);
+      .id(`createdelightcore:emptying/${tea}`);
   });
 
   pouring(
@@ -383,240 +383,240 @@ ServerEvents.recipes((e) => {
     e,
     'minecraft:water',
     ['createcafe:coffee_grounds', 'createcafe:coffee_grounds'],
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     'youkaishomecoming:espresso'
   );
   brewingAndPouring(
     e,
     'minecraft:water',
     ['createcafe:coffee_grounds'],
-    'createdelight:americano_fluid',
+    'createdelightcore:americano_fluid',
     'youkaishomecoming:americano'
   );
   brewingAndPouring(
     e,
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     ['createcafe:coffee_grounds'],
-    'createdelight:ristretto_fluid',
+    'createdelightcore:ristretto_fluid',
     'youkaishomecoming:ristretto'
   );
   brewingAndPouring(
     e,
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     ['#forge:milk/milk_bottle'],
-    'createdelight:latte_fluid',
+    'createdelightcore:latte_fluid',
     'youkaishomecoming:latte'
   );
   brewingAndPouring(
     e,
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     ['alexscaves:vanilla_ice_cream_scoop', '#forge:ice_cubes'],
-    'createdelight:affogato_fluid',
+    'createdelightcore:affogato_fluid',
     'youkaishomecoming:affogato'
   );
   brewingAndPouring(
     e,
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     ['#forge:cream', 'createcafe:coffee_grounds'],
-    'createdelight:con_panna_fluid',
+    'createdelightcore:con_panna_fluid',
     'youkaishomecoming:con_panna'
   );
   brewingAndPouring(
     e,
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     ['ratatouille:cocoa_powder', '#forge:milk/milk_bottle'],
-    'createdelight:mocha_fluid',
+    'createdelightcore:mocha_fluid',
     'youkaishomecoming:mocha'
   );
   brewingAndPouring(
     e,
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     ['#forge:cream', '#forge:milk/milk_bottle'],
-    'createdelight:cappuccino_fluid',
+    'createdelightcore:cappuccino_fluid',
     'youkaishomecoming:cappuccino'
   );
   brewingAndPouring(
     e,
-    'createdelight:espresso_fluid',
+    'createdelightcore:espresso_fluid',
     ['#forge:cream'],
-    'createdelight:macchiato_fluid',
+    'createdelightcore:macchiato_fluid',
     'youkaishomecoming:macchiato'
   );
   brewingAndPouring(
     e,
     'butchercraft:blood_fluid',
     ['farmersrespite:black_tea_leaves'],
-    'createdelight:scarlet_tea',
+    'createdelightcore:scarlet_tea',
     'youkaishomecoming:scarlet_tea'
   );
   brewingAndPouring(
     e,
     'farmersrespite:black_tea',
     ['fruitsdelight:lemon_slice', 'minecraft:sugar'],
-    'createdelight:lemon_black_tea',
+    'createdelightcore:lemon_black_tea',
     'youkaishomecoming:lemon_black_tea'
   );
   brewingAndPouring(
     e,
     'farmersrespite:black_tea',
     ['ratatouille:cocoa_powder', '#forge:milk/milk_bottle'],
-    'createdelight:tea_mocha',
+    'createdelightcore:tea_mocha',
     'youkaishomecoming:tea_mocha'
   );
   brewingAndPouring(
     e,
     'farmersrespite:black_tea',
     ['minecraft:sugar', 'minecraft:sugar'],
-    'createdelight:saidi_tea',
+    'createdelightcore:saidi_tea',
     'youkaishomecoming:saidi_tea'
   );
   brewingAndPouring(
     e,
     'minecraft:water',
     ['minecraft:cornflower', 'minecraft:cornflower'],
-    'createdelight:cornflower_tea',
+    'createdelightcore:cornflower_tea',
     'youkaishomecoming:cornflower_tea'
   );
   brewingAndPouring(
     e,
     'minecraft:water',
     ['trailandtales_delight:dried_cherry_petal', 'minecraft:honey_bottle'],
-    'createdelight:sakura_honey_tea',
+    'createdelightcore:sakura_honey_tea',
     'youkaishomecoming:sakura_honey_tea'
   );
   brewingAndPouring(
     e,
     'farmersrespite:green_tea',
     ['#forge:crops/rice', '#forge:crops/rice'],
-    'createdelight:genmai_tea',
+    'createdelightcore:genmai_tea',
     'youkaishomecoming:genmai_tea'
   );
   brewingAndPouring(
     e,
     'minecraft:water',
     ['#forge:salad_ingredients/cabbage', '#forge:salad_ingredients/cabbage'],
-    'createdelight:green_water',
+    'createdelightcore:green_water',
     'youkaishomecoming:green_water'
   );
   brewingAndPouring(
     e,
     'minecraft:water',
     ['youkaishomecoming:white_tea_leaves', 'youkaishomecoming:white_tea_leaves'],
-    'createdelight:white_tea',
+    'createdelightcore:white_tea',
     'youkaishomecoming:white_tea'
   );
   e.recipes.farmersrespite
     .brewing(
       { fluid: 'minecraft:water', count: 1000 },
       ['#forge:cream', 'createcafe:coffee_grounds'],
-      { fluid: 'createdelight:macchiato_fluid', count: 1000 },
+      { fluid: 'createdelightcore:macchiato_fluid', count: 1000 },
       200,
       0.35
     )
-    .id('createdelight:brewing/macchiato_fluid_from_water');
-  // pouring(e, "youkaishomecoming:espresso", "createdelight:espresso_fluid")
-  // pouring(e, "youkaishomecoming:americano", "createdelight:americano_fluid")
-  // pouring(e, "youkaishomecoming:ristretto", "createdelight:ristretto_fluid")
-  // brewing_2(e, "minecraft:water", ["#forge:milk/milk_bottle", "createcafe:coffee_grounds"], "createdelight:latte_fluid", "youkaishomecoming:latte")
-  // pouring(e, "youkaishomecoming:latte", "createdelight:latte_fluid")
-  // pouring(e, "youkaishomecoming:affogato", "createdelight:affogato_fluid")
-  // pouring(e, "youkaishomecoming:con_panna", "createdelight:con_panna_fluid")
-  // pouring(e, "youkaishomecoming:mocha", "createdelight:mocha_fluid")
-  // pouring(e, "youkaishomecoming:cappuccino", "createdelight:cappuccino_fluid")
-  // pouring(e, "youkaishomecoming:macchiato", "createdelight:macchiato_fluid")
+    .id('createdelightcore:brewing/macchiato_fluid_from_water');
+  // pouring(e, "youkaishomecoming:espresso", "createdelightcore:espresso_fluid")
+  // pouring(e, "youkaishomecoming:americano", "createdelightcore:americano_fluid")
+  // pouring(e, "youkaishomecoming:ristretto", "createdelightcore:ristretto_fluid")
+  // brewing_2(e, "minecraft:water", ["#forge:milk/milk_bottle", "createcafe:coffee_grounds"], "createdelightcore:latte_fluid", "youkaishomecoming:latte")
+  // pouring(e, "youkaishomecoming:latte", "createdelightcore:latte_fluid")
+  // pouring(e, "youkaishomecoming:affogato", "createdelightcore:affogato_fluid")
+  // pouring(e, "youkaishomecoming:con_panna", "createdelightcore:con_panna_fluid")
+  // pouring(e, "youkaishomecoming:mocha", "createdelightcore:mocha_fluid")
+  // pouring(e, "youkaishomecoming:cappuccino", "createdelightcore:cappuccino_fluid")
+  // pouring(e, "youkaishomecoming:macchiato", "createdelightcore:macchiato_fluid")
   create
-    .mixing(Fluid.of('createdelight:scarlet_tea', 1000), [
+    .mixing(Fluid.of('createdelightcore:scarlet_tea', 1000), [
       Fluid.of('butchercraft:blood_fluid', 1000),
       'farmersrespite:black_tea_leaves',
     ])
-    .id('createdelight:mixing/scarlet_tea');
+    .id('createdelightcore:mixing/scarlet_tea');
   create
-    .mixing(Fluid.of('createdelight:lemon_black_tea', 1000), [
+    .mixing(Fluid.of('createdelightcore:lemon_black_tea', 1000), [
       Fluid.of('farmersrespite:black_tea', 1000),
       'fruitsdelight:lemon_slice',
       'minecraft:sugar',
     ])
-    .id('createdelight:mixing/lemon_black_tea');
+    .id('createdelightcore:mixing/lemon_black_tea');
   create
-    .mixing(Fluid.of('createdelight:saidi_tea', 1000), [
+    .mixing(Fluid.of('createdelightcore:saidi_tea', 1000), [
       Fluid.of('farmersrespite:black_tea', 1000),
       'minecraft:sugar',
       'minecraft:sugar',
     ])
-    .id('createdelight:mixing/saidi_tea');
+    .id('createdelightcore:mixing/saidi_tea');
   create
-    .mixing(Fluid.of('createdelight:cornflower_tea', 500), [
+    .mixing(Fluid.of('createdelightcore:cornflower_tea', 500), [
       Fluid.of('minecraft:water', 500),
       'minecraft:cornflower',
     ])
-    .id('createdelight:mixing/cornflower_tea');
+    .id('createdelightcore:mixing/cornflower_tea');
   create
-    .mixing(Fluid.of('createdelight:sakura_honey_tea', 500), [
+    .mixing(Fluid.of('createdelightcore:sakura_honey_tea', 500), [
       Fluid.of('minecraft:water', 500),
       Fluid.of('create:honey', 250),
       'trailandtales_delight:dried_cherry_petal',
     ])
-    .id('createdelight:mixing/sakura_honey_tea');
+    .id('createdelightcore:mixing/sakura_honey_tea');
   create
-    .mixing(Fluid.of('createdelight:genmai_tea', 500), [
+    .mixing(Fluid.of('createdelightcore:genmai_tea', 500), [
       Fluid.of('farmersrespite:green_tea', 500),
       '#forge:crops/rice',
     ])
-    .id('createdelight:mixing/genmai_tea');
+    .id('createdelightcore:mixing/genmai_tea');
   create
-    .mixing(Fluid.of('createdelight:green_water', 500), [
+    .mixing(Fluid.of('createdelightcore:green_water', 500), [
       Fluid.of('minecraft:water', 500),
       '#forge:salad_ingredients/cabbage',
     ])
-    .id('createdelight:mixing/green_water');
+    .id('createdelightcore:mixing/green_water');
   create
-    .mixing(Fluid.of('createdelight:white_tea', 500), [
+    .mixing(Fluid.of('createdelightcore:white_tea', 500), [
       Fluid.of('minecraft:water', 500),
       'youkaishomecoming:white_tea_leaves',
     ])
-    .id('createdelight:mixing/white_tea');
+    .id('createdelightcore:mixing/white_tea');
   create
-    .mixing(Fluid.of('createdelight:espresso_fluid', 1000), [
-      Fluid.of('createdelight:americano_fluid', 1000),
+    .mixing(Fluid.of('createdelightcore:espresso_fluid', 1000), [
+      Fluid.of('createdelightcore:americano_fluid', 1000),
       'createcafe:coffee_grounds',
     ])
     .heated()
-    .id('createdelight:mixing/espresso_fluid');
+    .id('createdelightcore:mixing/espresso_fluid');
   create
     .crushing(
       ['3x youkaishomecoming:ice_cube', Item.of('3x youkaishomecoming:ice_cube').withChance(0.25)],
       'minecraft:ice'
     )
-    .id('createdelight:crushing/compat/neapolitan/ice');
+    .id('createdelightcore:crushing/compat/neapolitan/ice');
   create
     .compacting('youkaishomecoming:tamagoyaki', [
-      Fluid.of('createdelight:egg_yolk', 500),
+      Fluid.of('createdelightcore:egg_yolk', 500),
       FluidIngredients('neoforge:milk', 250),
       'minecraft:sugar',
     ])
     .heated()
-    .id('createdelight:compacting/tamagoyaki');
+    .id('createdelightcore:compacting/tamagoyaki');
   kubejs
     .shapeless('youkaishomecoming:shaved_ice_over_rice', [
       'minecraft:glass_bottle',
       'youkaishomecoming:ice_cube',
       '#forge:crops/rice',
-      'createdelight:adzuki_beans_seed',
+      'createdelightcore:adzuki_beans_seed',
       'farmersdelight:cod_roll',
     ])
-    .id('createdelight:shapeless/shaved_ice_over_rice');
+    .id('createdelightcore:shapeless/shaved_ice_over_rice');
   {
     let iner = 'minecraft:glass_bottle';
     create
       .sequenced_assembly('youkaishomecoming:shaved_ice_over_rice', iner, [
         create.deploying(iner, [iner, '#forge:crops/rice']),
-        create.deploying(iner, [iner, 'createdelight:adzuki_beans_seed']),
+        create.deploying(iner, [iner, 'createdelightcore:adzuki_beans_seed']),
         create.deploying(iner, [iner, 'farmersdelight:cod_roll']),
         create.deploying(iner, [iner, 'youkaishomecoming:ice_cube']),
       ])
       .loops(1)
       .transitionalItem(iner)
-      .id('createdelight:sequenced_assembly/shaved_ice_over_rice');
+      .id('createdelightcore:sequenced_assembly/shaved_ice_over_rice');
   }
 
   cutting(e, 'youkaishomecoming:steamed_crab', [

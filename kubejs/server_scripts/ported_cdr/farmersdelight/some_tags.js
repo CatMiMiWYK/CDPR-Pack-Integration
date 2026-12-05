@@ -16,7 +16,7 @@ ServerEvents.tags('item', (e) => {
     'festival_delicacies:chinese_cabbage',
     'festival_delicacies:chinese_cabbage_leaf',
   ]);
-  e.add('createdelight:cabbage_leaves', [
+  e.add('createdelightcore:cabbage_leaves', [
     'festival_delicacies:chinese_cabbage_leaf',
     'farmersdelight:cabbage_leaf',
   ]);
@@ -116,12 +116,12 @@ ServerEvents.tags('item', (e) => {
   e.add('neoforge:seeds/corn', ['culturaldelights:corn_kernels']);
   e.add('neoforge:crops', ['kinetic_pixel:graycotton']);
   e.add('neoforge:crops/graycotton', ['kinetic_pixel:graycotton']);
-  e.add('neoforge:seeds', ['createdelight:graycotton_seed']);
-  e.add('neoforge:seeds/graycotton', ['createdelight:graycotton_seed']);
+  e.add('neoforge:seeds', ['createdelightcore:graycotton_seed']);
+  e.add('neoforge:seeds/graycotton', ['createdelightcore:graycotton_seed']);
   // 香肠
   e.add('neoforge:sausage/cooked', [
     'ratatouille:sausage',
-    'createdelight:salami',
+    'createdelightcore:salami',
     'butchercraft:cooked_blood_sausage',
     'dungeonsdelight:cooked_snifferwurst',
   ]);

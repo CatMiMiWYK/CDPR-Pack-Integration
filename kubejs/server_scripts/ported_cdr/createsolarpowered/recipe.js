@@ -23,5 +23,5 @@ ServerEvents.recipes((e) => {
       E: 'minecraft:bucket',
       F: 'minecraft:deepslate',
     })
-    .id('createdelight:sculk_panel');
+    .id('createdelightcore:sculk_panel');
 });

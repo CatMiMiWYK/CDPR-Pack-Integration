@@ -52,5 +52,5 @@ ServerEvents.recipes((e) => {
       'bakeries:flour',
       Fluid.of('create:honey', 250),
     ])
-    .id('createdelight:honey_candy_recipe');
+    .id('createdelightcore:honey_candy_recipe');
 });

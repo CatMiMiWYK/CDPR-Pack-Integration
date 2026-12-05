@@ -3,7 +3,16 @@
 let MoneyUtil = {};
 
 MoneyUtil.getMoneyChain = function () {
-  return global.CDLightmansCurrencyApi.CDConfig.moneyChain;
+  // 1.21 的 Core 不再暴露 CDConfig.moneyChain（已并入 ModConfigSpec.MONEY_CHAIN），
+  // 默认值与 config/createdelightcore-common.toml 的 moneyChain 一致，为 "main"。
+  try {
+    let api = global.CDLightmansCurrencyApi;
+    let cfg = api == null ? null : api.CDConfig;
+    if (cfg != null && cfg.moneyChain != null) return String(cfg.moneyChain);
+  } catch (err) {
+    console.warn('[money] 读取 moneyChain 失败，回退默认值 main: ' + err);
+  }
+  return 'main';
 };
 
 MoneyUtil.coinValueFromBase = function (value) {
@@ -61,7 +70,7 @@ MoneyUtil.addCoreCoinDownExchangeRecipes = function (e) {
 
     e.recipes.minecraft
       .crafting_shapeless(Item.of(MoneyUtil.getItemId(output), count), [MoneyUtil.getItemId(input)])
-      .id(`createdelight:${MoneyUtil.getCoinName(input)}_2_${MoneyUtil.getCoinName(output)}`);
+      .id(`createdelightcore:${MoneyUtil.getCoinName(input)}_2_${MoneyUtil.getCoinName(output)}`);
   });
 };
 
@@ -89,36 +98,36 @@ MoneyUtil.convertBaseValueToString = function (values) {
         case 'createdelightcore:iron_coin':
           component
             .append(item.count.toString())
-            .append(Component.of('§f\uAA01§r').font('createdelight:coin_font'))
+            .append(Component.of('§f\uAA01§r').font('createdelightcore:coin_font'))
             .append(' ');
           break;
         case 'createdelightcore:copper_coin':
           component
             .append(item.count.toString())
-            .append(Component.of('§f\uAA02§r').font('createdelight:coin_font'))
+            .append(Component.of('§f\uAA02§r').font('createdelightcore:coin_font'))
             .append(' ');
           break;
         case 'createdelightcore:gold_coin':
           component
             .append(item.count.toString())
-            .append(Component.of('§f\uAA03§r').font('createdelight:coin_font'))
+            .append(Component.of('§f\uAA03§r').font('createdelightcore:coin_font'))
             .append(' ');
           break;
         case 'createdelightcore:emerald_coin':
           component
             .append(item.count.toString())
-            .append(Component.of('§f\uAA04§r').font('createdelight:coin_font'))
+            .append(Component.of('§f\uAA04§r').font('createdelightcore:coin_font'))
             .append(' ');
           break;
         case 'createdelightcore:netherite_coin':
           component
             .append(item.count.toString())
-            .append(Component.of('§f\uAA05§r').font('createdelight:coin_font'))
+            .append(Component.of('§f\uAA05§r').font('createdelightcore:coin_font'))
             .append(' ');
           break;
       }
     });
-  else component = Component.of('§f\uAA01§r').font('createdelight:coin_font');
+  else component = Component.of('§f\uAA01§r').font('createdelightcore:coin_font');
   return component;
 };
 
