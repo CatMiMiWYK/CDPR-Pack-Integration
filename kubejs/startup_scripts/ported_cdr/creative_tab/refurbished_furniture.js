@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('refurbished_furniture:creative_tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'refurbished_furniture:sea_salt',
     'refurbished_furniture:wheat_flour',
     'refurbished_furniture:dough',

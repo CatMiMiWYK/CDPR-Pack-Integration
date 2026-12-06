@@ -25,7 +25,7 @@
   "item.itemfilters.strong_nbt": "NBT过滤器（强）",
   "item.itemfilters.strong_nbt.description": "匹配完整NBT",
   "item.itemfilters.tag": "标签过滤器",
-  "item.itemfilters.tag.description": "标签名称，例如“minecraft:wool”或“forge:cobblestone”",
+  "item.itemfilters.tag.description": "标签名称，例如“minecraft:wool”或“c:cobblestone”",
   "item.itemfilters.weak_nbt": "NBT过滤器（弱）",
   "item.itemfilters.weak_nbt.description": "匹配部分NBT",
   "item.itemfilters.xor": "异或过滤器",

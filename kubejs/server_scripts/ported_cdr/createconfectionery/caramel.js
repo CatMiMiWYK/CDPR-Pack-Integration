@@ -24,8 +24,7 @@ ServerEvents.recipes((e) => {
     ])
     .id('createdelightcore:caramel_popcorn');
   e.recipes.farmersdelight
-    .cooking(
-      ['create_confectionery:bar_of_caramel', 'culturaldelights:corn_kernels'],
+    .cooking('meals', ['create_confectionery:bar_of_caramel', 'culturaldelights:corn_kernels'],
       'corn_delight:caramel_popcorn',
       1.0,
       200

@@ -37,9 +37,9 @@ ServerEvents.recipes((event) => {
         'create:brass_sheet',
         [
           e.recipes.vintageimprovements.curving(iner, iner),
-          e.recipes.create.deploying(iner, [iner, '#c:wires/electric']),
-          e.recipes.create.deploying(iner, [iner, 'createaddition:capacitor']),
-          e.recipes.create.deploying(iner, [iner, 'create:brass_sheet']),
+          cd_step_deploying(iner, iner, '#c:wires/electric'),
+          cd_step_deploying(iner, iner, 'createaddition:capacitor'),
+          cd_step_deploying(iner, iner, 'create:brass_sheet'),
         ]
       );
     }
@@ -57,9 +57,9 @@ ServerEvents.recipes((event) => {
         'createaddition:alternator',
         'createaddition:copper_spool',
         [
-          e.recipes.create.deploying(iner_3, [iner_3, 'create_sa:copper_magnet']),
-          e.recipes.create.deploying(iner_3, [iner_3, 'createaddition:iron_rod']),
-          e.recipes.create.deploying(iner_3, [iner_3, 'createaddition:copper_wire']),
+          cd_step_deploying(iner_3, iner_3, 'create_sa:copper_magnet'),
+          cd_step_deploying(iner_3, iner_3, 'createaddition:iron_rod'),
+          cd_step_deploying(iner_3, iner_3, 'createaddition:copper_wire'),
         ]
       );
     }
@@ -77,9 +77,9 @@ ServerEvents.recipes((event) => {
         'createaddition:electric_motor',
         'create_sa:copper_magnet',
         [
-          e.recipes.create.deploying(iner_4, [iner_4, 'createaddition:copper_spool']),
-          e.recipes.create.deploying(iner_4, [iner_4, 'createaddition:iron_rod']),
-          e.recipes.create.deploying(iner_4, [iner_4, 'createaddition:copper_wire']),
+          cd_step_deploying(iner_4, iner_4, 'createaddition:copper_spool'),
+          cd_step_deploying(iner_4, iner_4, 'createaddition:iron_rod'),
+          cd_step_deploying(iner_4, iner_4, 'createaddition:copper_wire'),
         ]
       );
     }
@@ -114,15 +114,15 @@ ServerEvents.recipes((event) => {
           incompleteSuperconductingMetal,
           Fluid.of('createdelightcore:sky_solution', 250),
         ]),
-        e.recipes.create.deploying(incompleteSuperconductingMetal, [
+        cd_deploy(incompleteSuperconductingMetal, [
           incompleteSuperconductingMetal,
           'createaddition:capacitor',
         ]),
-        e.recipes.create.deploying(incompleteSuperconductingMetal, [
+        cd_deploy(incompleteSuperconductingMetal, [
           incompleteSuperconductingMetal,
           'createdelightcore:bleak_electron_tube',
         ]),
-        e.recipes.create.pressing(incompleteSuperconductingMetal, incompleteSuperconductingMetal),
+        cd_step_pressing(incompleteSuperconductingMetal, incompleteSuperconductingMetal),
       ]);
     }
   );

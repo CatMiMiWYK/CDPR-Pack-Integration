@@ -1,5 +1,5 @@
 ServerEvents.tags('minecraft:item', (e) => {
-  e.add('neoforge:gelatin', ['minecraft:slime_ball']);
+  e.add('c:gelatin', ['minecraft:slime_ball']);
   e.add('create:upright_on_belt', ['createdelightcore:lush_confiture_jelly_bottle']);
   e.removeAllTagsFrom([
     'vintagedelight:apple_sauce_bottle',

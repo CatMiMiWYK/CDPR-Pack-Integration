@@ -5,12 +5,10 @@ ServerEvents.recipes((e) => {
     '4x minecraft:glass_bottle',
   ]).id('minecraft:dragon_breath_from_dragon_tooth');
   e.recipes.farmersdelight
-    .cooking(
-      [
-        '#forge:shulker_meat',
+    .cooking('meals', [
         'ends_delight:dried_endermite_meat',
         'ends_delight:chorus_sauce',
-        '#forge:mushrooms',
+        'minecraft:brown_mushroom',
         'createdelightcore:vermicelli',
       ],
       'ends_delight:ender_noodle',

@@ -87,10 +87,10 @@ function blast_and_smelting(event, input, output, xp, time) {
   const inputPath = cdrPath(input);
 
   event
-    .blasting(output, input, xp, time)
+    .blasting(Item.of(output), input, xp, time)
     .id(`createdelightcore:blasting/${outputPath}_from_blasting_${inputPath}`);
   event
-    .smelting(output, input, xp, time * 2)
+    .smelting(Item.of(output), input, xp, time * 2)
     .id(`createdelightcore:smelting/${outputPath}_from_melting_${inputPath}`);
 }
 
@@ -132,7 +132,7 @@ function combination(event, inputs, output, count) {
     .id(`createdelightcore:refurbished_furniture/combining/${outputPath}`);
 
   if (inputs.length === 2) {
-    event.recipes.create.deploying(result, inputs).id(`createdelightcore:deploying/${outputPath}`);
+    cd_deploy(result, inputs).id(`createdelightcore:deploying/${outputPath}`);
   }
 }
 
@@ -307,8 +307,13 @@ function cdr_fermenting(event, results, inputs, processingTime, heatRequirement)
  * @param {string} output
  */
 function make_cake(event, input, output) {
-  event.recipes.create
-    .deploying(output, ['minecraft:cake', input])
+  if (String(input).charAt(0) !== '#' && Item.of(input).isEmpty()) return;
+  event
+    .custom({
+      type: 'create:deploying',
+      ingredients: [cd_item_in('minecraft:cake'), cd_item_in(input)],
+      results: [cd_item_out(output)],
+    })
     .id(`createdelightcore:deploying/${cdrPath(output)}`);
 }
 
@@ -318,4 +323,63 @@ function make_cake(event, input, output) {
  */
 function dragonsPlus(event) {
   return event.recipes.create_dragons_plus;
+}
+
+function cd_any_out(x) {
+  if (x && typeof x.getFluid === 'function') {
+    try {
+      return { id: String(x.getFluid()), amount: x.getAmount() };
+    } catch (e) {}
+  }
+  // Create 的 ProcessingOutput / ItemStack：1.21 里只能通过 getStack() 取，
+  // 直接 String() 会得到 com.simibubi...ProcessingOutput@hash 这种垃圾 id。
+  try {
+    var st = null;
+    if (x && typeof x.getStack === 'function') st = x.getStack();
+    else if (x && typeof x.getId === 'function' && typeof x.getCount === 'function') st = x;
+    if (st) {
+      var out = { item: String(st.id), count: st.count || 1 };
+      if (typeof x.getChance === 'function') out.chance = x.getChance();
+      return out;
+    }
+  } catch (e) {}
+  const sAnyOutV = String(x);
+  const mAnyOutV = sAnyOutV.match(/^(\d+)\s*x?\s+(.+)$/);
+  if (mAnyOutV) {
+    return { item: mAnyOutV[2], count: parseInt(mAnyOutV[1], 10) };
+  }
+  return { item: sAnyOutV, count: 1 };
+}
+function cd_any_in(x) {
+  if (x && typeof x.getFluid === 'function') {
+    try {
+      return { type: 'neoforge:single', fluid: String(x.getFluid()), amount: x.getAmount() };
+    } catch (e) {}
+  }
+  const sAnyInV = String(x);
+  if (sAnyInV.charAt(0) === '#') return { tag: sAnyInV.slice(1) };
+  return { item: sAnyInV.replace(/^\d+x\s+/, '') };
+}
+/**
+ * 离心：1.21 只保留 vintageimprovements 侧配方（CDR 的 createdelight.big_centrifugation
+ * 是 MBD2 机器配方，1.21 由 createdelightcore 的 mbd2 snbt 提供）。
+ * 直接写 JSON：构建器不接受 NativeArray，且 '4x #tag' / FluidStack 混排会解析失败。
+ */
+function centrifugation(e, results, ingredients, processingTime, minimalRPM) {
+  var res = [];
+  var input = results instanceof Array ? results : [results];
+  for (var i = 0; i < input.length; i++) {
+    var one = cd_any_out(input[i]);
+    // 输出不能是标签（'4x #c:xxx'），跳过这类非法产物
+    if (one && one.id && String(one.id).charAt(0) !== '#') res.push(one);
+  }
+  const ings = (ingredients instanceof Array ? ingredients : [ingredients]).map(cd_any_in);
+  // results 为空时整条配方非法（Invalid component results），直接不注册
+  if (res.length === 0) return null;
+  return e.custom({
+    type: 'vintageimprovements:centrifugation',
+    ingredients: ings,
+    results: res,
+    processingTime: processingTime || 100,
+  });
 }

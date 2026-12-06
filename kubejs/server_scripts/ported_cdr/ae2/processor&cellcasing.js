@@ -48,20 +48,18 @@ ServerEvents.recipes((event) => {
    * @returns
    */
   let custom_inscribe = (result, top, middle, bottom, mode) => {
-    top = Ingredient.of(top || 'minecraft:air');
-    middle = Ingredient.of(middle || 'minecraft:air');
-    bottom = Ingredient.of(bottom || 'minecraft:air');
-    result = Item.of(result || 'minecraft:air');
+    // 1.21 的 ae2:inscriber 用 codec 校验 ingredients，空槽必须整个省略，
+    // 写成 Ingredient.of('minecraft:air') 会序列化成 [] 并被拒绝。
+    let ingredients = {};
+    if (top) ingredients.top = Ingredient.of(top);
+    if (middle) ingredients.middle = Ingredient.of(middle);
+    if (bottom) ingredients.bottom = Ingredient.of(bottom);
     mode = mode || 'press';
     return event.custom({
       type: 'ae2:inscriber',
-      ingredients: {
-        top: top,
-        middle: middle,
-        bottom: bottom,
-      },
+      ingredients: ingredients,
       mode: mode,
-      result: result,
+      result: Item.of(result),
     });
   };
 
@@ -115,8 +113,8 @@ ServerEvents.recipes((event) => {
 
   event.remove({ id: 'create:mixing/compat/ae2/fluix_crystal' });
 
-  event.remove({ id: 'expatternprovider:cobblestone_cell' });
-  event.remove({ id: 'expatternprovider:water_cell' });
+  event.remove({ id: 'extendedae:cobblestone_cell' });
+  event.remove({ id: 'extendedae:water_cell' });
   event.remove({ id: 'megacells:cells/standard/bulk_item_cell' });
 
   remove_recipes_id(event, [
@@ -150,11 +148,9 @@ ServerEvents.recipes((event) => {
   // 电路板相关配方
   vintageimprovements
     .curving('ae2:printed_silicon', 'ae2:silicon')
-    .head('createdelightcore:universal_press')
     .id('createdelightcore:curving/printed_silicon_from_universal_press');
   vintageimprovements
     .curving('ae2:printed_silicon', 'ae2:silicon')
-    .head('createdelightcore:ultimate_universal_press')
     .id('createdelightcore:curving/printed_silicon_from_ultimate_universal_press');
   custom_inscribe(
     'ae2:printed_silicon',
@@ -172,20 +168,17 @@ ServerEvents.recipes((event) => {
   );
   vintageimprovements
     .curving('ae2:printed_silicon', 'ae2:silicon')
-    .head('ae2:silicon_press')
     .id('createdelightcore:curving/printed_silicon');
   vintageimprovements
-    .curving('createdelightcore:universal_press', '#forge:storage_blocks/iron')
-    .head('createdelightcore:universal_press')
+    .curving('createdelightcore:universal_press', Ingredient.of('#c:storage_blocks/iron'))
     .id('createdelightcore:curving/universal_press_duplicate');
   vintageimprovements
     .curving('createdelightcore:ultimate_universal_press', 'ae2omnicells:singularity_block')
-    .head('createdelightcore:ultimate_universal_press')
     .id('createdelightcore:curving/ultimate_universal_press_duplicate');
   custom_inscribe(
     'createdelightcore:universal_press',
     'createdelightcore:universal_press',
-    '#forge:storage_blocks/iron',
+    Ingredient.of('#c:storage_blocks/iron'),
     null,
     'inscribe'
   );
@@ -199,16 +192,16 @@ ServerEvents.recipes((event) => {
 
   // 膏合成
   create
-    .mixing('createdelightcore:redstone_paste', ['32x #forge:dusts/redstone', '#forge:plates/iron'])
+    .mixing('createdelightcore:redstone_paste', ['32x #c:dusts/redstone', Ingredient.of('#c:plates/iron')])
     .heated();
   create
     .mixing('createdelightcore:glowstone_paste', [
-      '32x #forge:dusts/glowstone',
-      '#forge:plates/iron',
+      '32x #c:dusts/glowstone',
+      Ingredient.of('#c:plates/iron'),
     ])
     .heated();
   create
-    .mixing('createdelightcore:sky_stone_paste', ['32x ae2:sky_dust', '#forge:plates/iron'])
+    .mixing('createdelightcore:sky_stone_paste', ['32x ae2:sky_dust', Ingredient.of('#c:plates/iron')])
     .heated();
 
   // 通用压印模板的配方
@@ -241,19 +234,16 @@ ServerEvents.recipes((event) => {
    */
   function process_processor(items, dust, paste, press, press_level, copy_press) {
     press_level = press_level || 2;
-    copy_press = copy_press || '#forge:storage_blocks/iron';
+    copy_press = copy_press || Ingredient.of('#c:storage_blocks/iron');
     vintageimprovements
       .curving(items[1], items[0])
-      .head(press)
       .id(`createdelightcore:curving/${items[1].split(':')[1]}`);
     vintageimprovements
       .curving(press, copy_press)
-      .head(press)
       .id(`createdelightcore:curving/${press.split(':')[1]}_duplicate`);
     if (press_level > 0) {
       vintageimprovements
         .curving(items[1], items[0])
-        .head('createdelightcore:ultimate_universal_press')
         .id(`createdelightcore:curving/${items[1].split(':')[1]}_from_ultimate_universal_press`);
       custom_inscribe(
         items[1],
@@ -265,22 +255,20 @@ ServerEvents.recipes((event) => {
       if (press_level > 1) {
         vintageimprovements
           .curving(items[1], items[0])
-          .head('createdelightcore:universal_press')
           .id(`createdelightcore:curving/${items[1].split(':')[1]}_from_universal_press`);
         custom_inscribe(items[1], 'createdelightcore:universal_press', items[0], null, 'inscribe');
       }
     }
     kubejs.shapeless(items[2], [items[1], Ingredient.of(dust, 2)]);
     create
-      .sequenced_assembly(items[2], items[1], create.deploying(items[1], [items[1], dust]))
+      .sequenced_assembly(items[2], items[1], cd_deploy(items[1], [items[1], dust]))
       .transitionalItem(items[1])
       .loops(2)
       .id(`createdelightcore:sequenced_assembly/${items[2].split(':')[1]}_from_dust`);
 
     kubejs.shapeless(items[3], [items[2], 'ae2:printed_silicon']);
 
-    create
-      .deploying(items[3], [items[2], 'ae2:printed_silicon'])
+    cd_deploy(items[3], [items[2], 'ae2:printed_silicon'])
       .id(`createdelightcore:deploying/${items[3].split(':')[1]}`);
     vintageimprovements.vacuumizing(items[2], [items[1], dust]);
 
@@ -290,7 +278,7 @@ ServerEvents.recipes((event) => {
       .id(`createdelightcore:curving/${items[4].split(':')[1]}`);
     if (paste != null) {
       create
-        .sequenced_assembly(items[2], items[1], create.deploying(items[1], [items[1], paste]))
+        .sequenced_assembly(items[2], items[1], cd_deploy(items[1], [items[1], paste]))
         .transitionalItem(items[1])
         .loops(1)
         .id(`createdelightcore:sequenced_assembly/${items[2].split(':')[1]}_from_paste`);
@@ -338,7 +326,7 @@ ServerEvents.recipes((event) => {
         i === 0 ? cfg.first_dust : 'minecraft:redstone',
         cfg.processor,
         i === 0 ? cfg.first_input : `${cfg.prefix}${OMNI_CELL_TIERS[i - 1]}`,
-        i === 0 ? 'ae2:cell_component_1k' : '#createdelightcore:quartz_glass'
+        i === 0 ? 'ae2:cell_component_1k' : Ingredient.of('#createdelightcore:quartz_glass')
       );
     }
   }
@@ -366,18 +354,17 @@ ServerEvents.recipes((event) => {
 
   // 硅压印板需要单独写复制配方
   vintageimprovements
-    .curving('ae2:silicon_press', '#forge:storage_blocks/iron')
-    .head('ae2:silicon_press')
+    .curving('ae2:silicon_press', Ingredient.of('#c:storage_blocks/iron'))
     .id(`createdelightcore:curving/silicon_press_duplicate`);
   process_processor(
     [
-      '#forge:gems/diamond',
+      Ingredient.of('#c:gems/diamond'),
       'ae2:printed_engineering_processor',
       'createdelightcore:initial_processing_of_printed_engineering_processor',
       'createdelightcore:engineering_processor_inscribed',
       'ae2:engineering_processor',
     ],
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
     'createdelightcore:redstone_paste',
     'ae2:engineering_processor_press'
   );
@@ -389,7 +376,7 @@ ServerEvents.recipes((event) => {
       'createdelightcore:calculation_processor_inscribed',
       'ae2:calculation_processor',
     ],
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
     'createdelightcore:redstone_paste',
     'ae2:calculation_processor_press'
   );
@@ -401,7 +388,7 @@ ServerEvents.recipes((event) => {
       'createdelightcore:logic_processor_inscribed',
       'ae2:logic_processor',
     ],
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
     'createdelightcore:redstone_paste',
     'ae2:logic_processor_press'
   );
@@ -413,7 +400,7 @@ ServerEvents.recipes((event) => {
       'createdelightcore:accumulation_processor_inscribed',
       'megacells:accumulation_processor',
     ],
-    '#forge:dusts/fluix',
+    Ingredient.of('#c:dusts/fluix'),
     null,
     'megacells:accumulation_processor_press'
   );
@@ -425,11 +412,11 @@ ServerEvents.recipes((event) => {
       'createdelightcore:omni_link_processor_inscribed',
       'ae2omnicells:omni_link_processor',
     ],
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
     'createdelightcore:redstone_paste',
     'ae2omnicells:omni_link_print_press',
     1,
-    '#forge:storage_blocks/void_steel'
+    Ingredient.of('#c:storage_blocks/void_steel')
   );
   process_processor(
     [
@@ -439,11 +426,11 @@ ServerEvents.recipes((event) => {
       'createdelightcore:complex_link_processor_inscribed',
       'ae2omnicells:complex_link_processor',
     ],
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
     'createdelightcore:redstone_paste',
     'ae2omnicells:complex_link_print_press',
     1,
-    '#forge:storage_blocks/void_steel'
+    Ingredient.of('#c:storage_blocks/void_steel')
   );
   process_processor(
     [
@@ -453,17 +440,17 @@ ServerEvents.recipes((event) => {
       'createdelightcore:multidimensional_expansion_processor_inscribed',
       'ae2omnicells:multidimensional_expansion_processor',
     ],
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
     'createdelightcore:redstone_paste',
     'ae2omnicells:multidimensional_expansion_print_press',
     1,
-    '#forge:storage_blocks/void_steel'
+    Ingredient.of('#c:storage_blocks/void_steel')
   );
 
   // 陨钢锭
   create
     .mixing('16x megacells:sky_steel_ingot', [
-      '8x #forge:ingots/iron',
+      '8x #c:ingots/iron',
       '8x ae2:charged_certus_quartz_crystal',
       '8x ae2:sky_stone_block',
       Fluid.of('minecraft:lava', 500),
@@ -496,22 +483,22 @@ ServerEvents.recipes((event) => {
   create.milling('4x ae2:sky_dust', 'ae2:sky_stone_block').id('createdelightcore:sky_dust_1');
   create
     .crushing(
-      ['4x ae2:sky_dust', Item.of('ae2:sky_dust', 2).withChance(0.1)],
+      ['4x ae2:sky_dust', CreateItem.of('2x ae2:sky_dust', 0.1)],
       'ae2:sky_stone_block'
     )
     .id('createdelightcore:sky_dust_2');
   create
     .mixing('createdelightcore:enriched_sky_stone_block', [
       'ae2:sky_stone_block',
-      '#forge:dusts/redstone',
+      Ingredient.of('#c:dusts/redstone'),
     ])
     .id('createdelightcore:enriched_sky_stone_block');
   create
     .crushing(
       [
         '4x ae2:sky_dust',
-        Item.of('ae2:sky_dust', 2).withChance(0.3),
-        Item.of('ae2:sky_dust', 2).withChance(0.3),
+        CreateItem.of('2x ae2:sky_dust', 0.3),
+        CreateItem.of('2x ae2:sky_dust', 0.3),
       ],
       'createdelightcore:enriched_sky_stone_block'
     )
@@ -529,21 +516,21 @@ ServerEvents.recipes((event) => {
     .id('createdelightcore:regeneration_of_redstone_1');
   centrifugation(
     event,
-    ['4x #forge:dusts/redstone', Fluid.of('createdelightcore:spent_liquor', 250)],
+    ['4x #c:dusts/redstone', Fluid.of('createdelightcore:spent_liquor', 250)],
     Fluid.of('createdelightcore:sky_solution', 250)
   ).id('createdelightcore:regeneration_of_redstone_2');
   create
     .mixing(
-      ['2x #forge:dusts/redstone', Fluid.of('createdelightcore:spent_liquor', 250)],
+      ['2x minecraft:redstone', Fluid.of('createdelightcore:spent_liquor', 250)],
       Fluid.of('createdelightcore:sky_solution', 250)
     )
     .id('createdelightcore:regeneration_of_redstone_3');
 
   // 线缆锚
-  vintageimprovements.turning(Item.of('ae2:cable_anchor', 64), '#forge:ingots/iron');
+  vintageimprovements.turning(Item.of('ae2:cable_anchor', 64), Ingredient.of('#c:ingots/iron'));
 
   // 添加福鲁伊克斯升级配方
-  create.deploying('2x ae2:fluix_upgrade_smithing_template', [
+  cd_deploy('2x ae2:fluix_upgrade_smithing_template', [
     'minecraft:paper',
     'ae2:fluix_crystal',
   ]);
@@ -551,7 +538,7 @@ ServerEvents.recipes((event) => {
   // 陨铜锭
   create
     .mixing('2x createdelightcore:sky_copper_ingot', [
-      '#forge:ingots/copper',
+      Ingredient.of('#c:ingots/copper'),
       'ae2:charged_certus_quartz_crystal',
       'ae2:sky_stone_block',
       Fluid.of('minecraft:lava', 250),
@@ -569,7 +556,7 @@ ServerEvents.recipes((event) => {
           item: 'ae2:charged_certus_quartz_crystal',
         },
         {
-          tag: 'neoforge:ingots/copper',
+          tag: 'c:ingots/copper',
         },
         {
           item: 'ae2:sky_stone_block',
@@ -577,82 +564,75 @@ ServerEvents.recipes((event) => {
       ],
       result: {
         count: 2,
-        item: 'createdelightcore:sky_copper_ingot',
+        id: 'createdelightcore:sky_copper_ingot',
       },
     })
     .id('createdelightcore:sky_copper_ingot_transform');
 
   // ME元件外壳坯件
   vintageimprovements
-    .curving('4x createdelightcore:item_cell_housing_blank', '#forge:ingots/iron')
-    .head('createdelightcore:cell_housing_curving_head')
+    .curving('4x createdelightcore:item_cell_housing_blank', Ingredient.of('#c:ingots/iron'))
     .id('createdelightcore:item_cell_housing_blank_curving');
   vintageimprovements
-    .curving('4x createdelightcore:fluid_cell_housing_blank', '#forge:ingots/copper')
-    .head('createdelightcore:cell_housing_curving_head')
+    .curving('4x createdelightcore:fluid_cell_housing_blank', Ingredient.of('#c:ingots/copper'))
     .id('createdelightcore:fluid_cell_housing_blank_curving');
   vintageimprovements
-    .curving('4x createdelightcore:mega_item_cell_housing_blank', '#forge:ingots/sky_steel')
-    .head('createdelightcore:cell_housing_curving_head')
+    .curving('4x createdelightcore:mega_item_cell_housing_blank', Ingredient.of('#c:ingots/sky_steel'))
     .id('createdelightcore:mega_item_cell_housing_blank_curving');
   vintageimprovements
     .curving(
       '4x createdelightcore:mega_fluid_cell_housing_blank',
       'createdelightcore:sky_copper_ingot'
     )
-    .head('createdelightcore:cell_housing_curving_head')
     .id('createdelightcore:mega_fluid_cell_housing_blank_curving');
   vintageimprovements
     .curving('4x createdelightcore:omni_cell_housing_blank', 'createutilities:void_steel_ingot')
-    .head('createdelightcore:cell_housing_curving_head')
     .id('createdelightcore:omni_cell_housing_blank_curving');
   vintageimprovements
     .curving(
       '4x createdelightcore:complex_omni_cell_housing_blank',
       'createdelightcore:forged_steel_ingot'
     )
-    .head('createdelightcore:cell_housing_curving_head')
     .id('createdelightcore:complex_omni_cell_housing_blank_curving');
   vintageimprovements
     .curving(
       '4x createdelightcore:quantum_omni_cell_housing_blank',
       'ae2omnicells:charged_ender_ingot'
     )
-    .head('createdelightcore:cell_housing_curving_head')
     .id('createdelightcore:quantum_omni_cell_housing_blank_curving');
 
   // 未加工的元件外壳
   kubejs.shapeless('createdelightcore:initial_processing_of_item_cell_housing', [
     'createdelightcore:item_cell_housing_blank',
-    '3x #forge:dusts/redstone',
+    '3x #c:dusts/redstone',
   ]);
   kubejs.shapeless('createdelightcore:initial_processing_of_fluid_cell_housing', [
     'createdelightcore:fluid_cell_housing_blank',
-    '3x #forge:dusts/redstone',
+    '3x #c:dusts/redstone',
   ]);
   kubejs.shapeless('createdelightcore:initial_processing_of_mega_item_cell_housing', [
     'createdelightcore:mega_item_cell_housing_blank',
-    '3x #forge:dusts/redstone',
+    '3x #c:dusts/redstone',
     '3x ae2:sky_dust',
   ]);
   kubejs.shapeless('createdelightcore:initial_processing_of_mega_fluid_cell_housing', [
     'createdelightcore:mega_fluid_cell_housing_blank',
-    '3x #forge:dusts/redstone',
+    '3x #c:dusts/redstone',
     '3x ae2:sky_dust',
   ]);
 
   kubejs.shapeless('createdelightcore:initial_processing_of_omni_cell_housing', [
     'createdelightcore:omni_cell_housing_blank',
-    '3x #forge:dusts/ender_pearl',
+    '3x #c:dusts/ender_pearl',
   ]);
   kubejs.shapeless('createdelightcore:initial_processing_of_complex_omni_cell_housing', [
     'createdelightcore:complex_omni_cell_housing_blank',
-    '3x #forge:dusts/ender_pearl',
+    '3x #c:dusts/ender_pearl',
     'ae2omnicells:complex_link_processor',
   ]);
   kubejs.shapeless('createdelightcore:initial_processing_of_quantum_omni_cell_housing', [
     'createdelightcore:quantum_omni_cell_housing_blank',
-    '3x #forge:dusts/ender_pearl',
+    '3x #c:dusts/ender_pearl',
     'ae2omnicells:multidimensional_expansion_processor',
   ]);
 
@@ -690,9 +670,9 @@ ServerEvents.recipes((event) => {
     .sequenced_assembly(
       'createdelightcore:initial_processing_of_item_cell_housing',
       'createdelightcore:item_cell_housing_blank',
-      create.deploying('createdelightcore:item_cell_housing_blank', [
+      cd_deploy('createdelightcore:item_cell_housing_blank', [
         'createdelightcore:item_cell_housing_blank',
-        '#forge:dusts/redstone',
+        Ingredient.of('#c:dusts/redstone'),
       ])
     )
     .loops(2)
@@ -702,9 +682,9 @@ ServerEvents.recipes((event) => {
     .sequenced_assembly(
       'createdelightcore:initial_processing_of_fluid_cell_housing',
       'createdelightcore:fluid_cell_housing_blank',
-      create.deploying('createdelightcore:fluid_cell_housing_blank', [
+      cd_deploy('createdelightcore:fluid_cell_housing_blank', [
         'createdelightcore:fluid_cell_housing_blank',
-        '#forge:dusts/redstone',
+        Ingredient.of('#c:dusts/redstone'),
       ])
     )
     .loops(2)
@@ -715,11 +695,11 @@ ServerEvents.recipes((event) => {
       'createdelightcore:initial_processing_of_mega_item_cell_housing',
       'createdelightcore:mega_item_cell_housing_blank',
       [
-        create.deploying('createdelightcore:mega_item_cell_housing_blank', [
+        cd_deploy('createdelightcore:mega_item_cell_housing_blank', [
           'createdelightcore:mega_item_cell_housing_blank',
-          '#forge:dusts/redstone',
+          Ingredient.of('#c:dusts/redstone'),
         ]),
-        create.deploying('createdelightcore:mega_item_cell_housing_blank', [
+        cd_deploy('createdelightcore:mega_item_cell_housing_blank', [
           'createdelightcore:mega_item_cell_housing_blank',
           'ae2:sky_dust',
         ]),
@@ -733,11 +713,11 @@ ServerEvents.recipes((event) => {
       'createdelightcore:initial_processing_of_mega_fluid_cell_housing',
       'createdelightcore:mega_fluid_cell_housing_blank',
       [
-        create.deploying('createdelightcore:mega_item_cell_housing_blank', [
+        cd_deploy('createdelightcore:mega_item_cell_housing_blank', [
           'createdelightcore:mega_item_cell_housing_blank',
-          '#forge:dusts/redstone',
+          Ingredient.of('#c:dusts/redstone'),
         ]),
-        create.deploying('createdelightcore:mega_item_cell_housing_blank', [
+        cd_deploy('createdelightcore:mega_item_cell_housing_blank', [
           'createdelightcore:mega_item_cell_housing_blank',
           'ae2:sky_dust',
         ]),
@@ -752,9 +732,9 @@ ServerEvents.recipes((event) => {
       'createdelightcore:initial_processing_of_omni_cell_housing',
       'createdelightcore:omni_cell_housing_blank',
       [
-        create.deploying('createdelightcore:omni_cell_housing_blank', [
+        cd_deploy('createdelightcore:omni_cell_housing_blank', [
           'createdelightcore:omni_cell_housing_blank',
-          '#forge:dusts/ender_pearl',
+          Ingredient.of('#c:dusts/ender_pearl'),
         ]),
       ]
     )
@@ -766,15 +746,15 @@ ServerEvents.recipes((event) => {
       'createdelightcore:initial_processing_of_complex_omni_cell_housing',
       'createdelightcore:complex_omni_cell_housing_blank',
       [
-        create.deploying('createdelightcore:omni_cell_housing_blank', [
+        cd_deploy('createdelightcore:omni_cell_housing_blank', [
           'createdelightcore:omni_cell_housing_blank',
-          '#forge:dusts/ender_pearl',
+          Ingredient.of('#c:dusts/ender_pearl'),
         ]),
-        create.deploying('createdelightcore:omni_cell_housing_blank', [
+        cd_deploy('createdelightcore:omni_cell_housing_blank', [
           'createdelightcore:omni_cell_housing_blank',
-          '#forge:dusts/ender_pearl',
+          Ingredient.of('#c:dusts/ender_pearl'),
         ]),
-        create.deploying('createdelightcore:complex_omni_cell_housing_blank', [
+        cd_deploy('createdelightcore:complex_omni_cell_housing_blank', [
           'createdelightcore:complex_omni_cell_housing_blank',
           'ae2omnicells:complex_link_processor',
         ]),
@@ -788,15 +768,15 @@ ServerEvents.recipes((event) => {
       'createdelightcore:initial_processing_of_quantum_omni_cell_housing',
       'createdelightcore:quantum_omni_cell_housing_blank',
       [
-        create.deploying('createdelightcore:omni_cell_housing_blank', [
+        cd_deploy('createdelightcore:omni_cell_housing_blank', [
           'createdelightcore:omni_cell_housing_blank',
-          '#forge:dusts/ender_pearl',
+          Ingredient.of('#c:dusts/ender_pearl'),
         ]),
-        create.deploying('createdelightcore:omni_cell_housing_blank', [
+        cd_deploy('createdelightcore:omni_cell_housing_blank', [
           'createdelightcore:omni_cell_housing_blank',
-          '#forge:dusts/ender_pearl',
+          Ingredient.of('#c:dusts/ender_pearl'),
         ]),
-        create.deploying('createdelightcore:complex_omni_cell_housing_blank', [
+        cd_deploy('createdelightcore:complex_omni_cell_housing_blank', [
           'createdelightcore:complex_omni_cell_housing_blank',
           'ae2omnicells:multidimensional_expansion_processor',
         ]),
@@ -808,30 +788,30 @@ ServerEvents.recipes((event) => {
 
   vintageimprovements.vacuumizing('createdelightcore:initial_processing_of_item_cell_housing', [
     'createdelightcore:item_cell_housing_blank',
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
   ]);
   vintageimprovements.vacuumizing('createdelightcore:initial_processing_of_fluid_cell_housing', [
     'createdelightcore:fluid_cell_housing_blank',
-    '#forge:dusts/redstone',
+    Ingredient.of('#c:dusts/redstone'),
   ]);
   vintageimprovements.vacuumizing(
     'createdelightcore:initial_processing_of_mega_item_cell_housing',
-    ['createdelightcore:mega_item_cell_housing_blank', '#forge:dusts/redstone', 'ae2:sky_dust']
+    ['createdelightcore:mega_item_cell_housing_blank', Ingredient.of('#c:dusts/redstone'), 'ae2:sky_dust']
   );
   vintageimprovements.vacuumizing(
     'createdelightcore:initial_processing_of_mega_fluid_cell_housing',
-    ['createdelightcore:mega_fluid_cell_housing_blank', '#forge:dusts/redstone', 'ae2:sky_dust']
+    ['createdelightcore:mega_fluid_cell_housing_blank', Ingredient.of('#c:dusts/redstone'), 'ae2:sky_dust']
   );
 
   vintageimprovements.vacuumizing('createdelightcore:initial_processing_of_omni_cell_housing', [
     'createdelightcore:omni_cell_housing_blank',
-    '#forge:dusts/ender_pearl',
+    Ingredient.of('#c:dusts/ender_pearl'),
   ]);
   vintageimprovements.vacuumizing(
     'createdelightcore:initial_processing_of_complex_omni_cell_housing',
     [
       'createdelightcore:complex_omni_cell_housing_blank',
-      '#forge:dusts/ender_pearl',
+      Ingredient.of('#c:dusts/ender_pearl'),
       'ae2omnicells:complex_link_processor',
     ]
   );
@@ -839,7 +819,7 @@ ServerEvents.recipes((event) => {
     'createdelightcore:initial_processing_of_quantum_omni_cell_housing',
     [
       'createdelightcore:quantum_omni_cell_housing_blank',
-      '#forge:dusts/ender_pearl',
+      Ingredient.of('#c:dusts/ender_pearl'),
       'ae2omnicells:multidimensional_expansion_processor',
     ]
   );
@@ -881,7 +861,7 @@ ServerEvents.recipes((event) => {
     .sequenced_assembly(
       'createdelightcore:unformed_item_cell_housing',
       'createdelightcore:initial_processing_of_item_cell_housing',
-      create.deploying('createdelightcore:initial_processing_of_item_cell_housing', [
+      cd_deploy('createdelightcore:initial_processing_of_item_cell_housing', [
         'createdelightcore:initial_processing_of_item_cell_housing',
         'ae2:quartz_glass',
       ])
@@ -893,7 +873,7 @@ ServerEvents.recipes((event) => {
     .sequenced_assembly(
       'createdelightcore:unformed_fluid_cell_housing',
       'createdelightcore:initial_processing_of_fluid_cell_housing',
-      create.deploying('createdelightcore:initial_processing_of_fluid_cell_housing', [
+      cd_deploy('createdelightcore:initial_processing_of_fluid_cell_housing', [
         'createdelightcore:initial_processing_of_fluid_cell_housing',
         'ae2:quartz_glass',
       ])
@@ -905,7 +885,7 @@ ServerEvents.recipes((event) => {
     .sequenced_assembly(
       'createdelightcore:unformed_mega_item_cell_housing',
       'createdelightcore:initial_processing_of_mega_item_cell_housing',
-      create.deploying('createdelightcore:initial_processing_of_mega_item_cell_housing', [
+      cd_deploy('createdelightcore:initial_processing_of_mega_item_cell_housing', [
         'createdelightcore:initial_processing_of_mega_item_cell_housing',
         'ae2:quartz_vibrant_glass',
       ])
@@ -917,7 +897,7 @@ ServerEvents.recipes((event) => {
     .sequenced_assembly(
       'createdelightcore:unformed_mega_fluid_cell_housing',
       'createdelightcore:initial_processing_of_mega_fluid_cell_housing',
-      create.deploying('createdelightcore:initial_processing_of_mega_fluid_cell_housing', [
+      cd_deploy('createdelightcore:initial_processing_of_mega_fluid_cell_housing', [
         'createdelightcore:initial_processing_of_mega_fluid_cell_housing',
         'ae2:quartz_vibrant_glass',
       ])
@@ -958,26 +938,22 @@ ServerEvents.recipes((event) => {
     'createdelightcore:quartz_glass_parts',
   ]);
 
-  create
-    .deploying('createdelightcore:unformed_item_cell_housing', [
+  cd_deploy('createdelightcore:unformed_item_cell_housing', [
       'createdelightcore:initial_processing_of_item_cell_housing',
       'createdelightcore:quartz_glass_parts',
     ])
     .id('createdelightcore:unformed_item_cell_housing_deploying');
-  create
-    .deploying('createdelightcore:unformed_fluid_cell_housing', [
+  cd_deploy('createdelightcore:unformed_fluid_cell_housing', [
       'createdelightcore:initial_processing_of_fluid_cell_housing',
       'createdelightcore:quartz_glass_parts',
     ])
     .id('createdelightcore:unformed_fluid_cell_housing_deploying');
-  create
-    .deploying('createdelightcore:unformed_mega_item_cell_housing', [
+  cd_deploy('createdelightcore:unformed_mega_item_cell_housing', [
       'createdelightcore:initial_processing_of_mega_item_cell_housing',
       'createdelightcore:quartz_vibrant_glass_parts',
     ])
     .id('createdelightcore:unformed_mega_item_cell_housing_deploying');
-  create
-    .deploying('createdelightcore:unformed_mega_fluid_cell_housing', [
+  cd_deploy('createdelightcore:unformed_mega_fluid_cell_housing', [
       'createdelightcore:initial_processing_of_mega_fluid_cell_housing',
       'createdelightcore:quartz_vibrant_glass_parts',
     ])
@@ -988,12 +964,12 @@ ServerEvents.recipes((event) => {
       'createdelightcore:unformed_omni_cell_housing',
       'createdelightcore:initial_processing_of_omni_cell_housing',
       [
-        create.deploying('createdelightcore:initial_processing_of_omni_cell_housing', [
+        cd_deploy('createdelightcore:initial_processing_of_omni_cell_housing', [
           'createdelightcore:initial_processing_of_omni_cell_housing',
           'createdelightcore:quartz_vibrant_glass_parts',
         ]),
 
-        create.deploying('createdelightcore:initial_processing_of_omni_cell_housing', [
+        cd_deploy('createdelightcore:initial_processing_of_omni_cell_housing', [
           'createdelightcore:initial_processing_of_omni_cell_housing',
           'createdelightcore:quartz_glass_parts',
         ]),
@@ -1007,12 +983,12 @@ ServerEvents.recipes((event) => {
       'createdelightcore:unformed_complex_omni_cell_housing',
       'createdelightcore:initial_processing_of_complex_omni_cell_housing',
       [
-        create.deploying('createdelightcore:initial_processing_of_omni_cell_housing', [
+        cd_deploy('createdelightcore:initial_processing_of_omni_cell_housing', [
           'createdelightcore:initial_processing_of_omni_cell_housing',
           'createdelightcore:quartz_vibrant_glass_parts',
         ]),
 
-        create.deploying('createdelightcore:initial_processing_of_omni_cell_housing', [
+        cd_deploy('createdelightcore:initial_processing_of_omni_cell_housing', [
           'createdelightcore:initial_processing_of_omni_cell_housing',
           'createdelightcore:quartz_glass_parts',
         ]),
@@ -1026,12 +1002,12 @@ ServerEvents.recipes((event) => {
       'createdelightcore:unformed_quantum_omni_cell_housing',
       'createdelightcore:initial_processing_of_quantum_omni_cell_housing',
       [
-        create.deploying('createdelightcore:initial_processing_of_omni_cell_housing', [
+        cd_deploy('createdelightcore:initial_processing_of_omni_cell_housing', [
           'createdelightcore:initial_processing_of_omni_cell_housing',
           'createdelightcore:quartz_vibrant_glass_parts',
         ]),
 
-        create.deploying('createdelightcore:initial_processing_of_omni_cell_housing', [
+        cd_deploy('createdelightcore:initial_processing_of_omni_cell_housing', [
           'createdelightcore:initial_processing_of_omni_cell_housing',
           'createdelightcore:quartz_glass_parts',
         ]),
@@ -1044,43 +1020,36 @@ ServerEvents.recipes((event) => {
   // 元件外壳
   vintageimprovements
     .curving('ae2:item_cell_housing', 'createdelightcore:unformed_item_cell_housing')
-    .head('createdelightcore:cell_housing_curving_head')
     .id('ae2:item_cell_housing_1');
   vintageimprovements
     .curving('ae2:fluid_cell_housing', 'createdelightcore:unformed_fluid_cell_housing')
-    .head('createdelightcore:cell_housing_curving_head')
     .id('ae2:fluid_cell_housing_1');
   vintageimprovements
     .curving(
       'megacells:mega_item_cell_housing',
       'createdelightcore:unformed_mega_item_cell_housing'
     )
-    .head('createdelightcore:cell_housing_curving_head')
     .id('megacells:mega_item_cell_housing_1');
   vintageimprovements
     .curving(
       'megacells:mega_fluid_cell_housing',
       'createdelightcore:unformed_mega_fluid_cell_housing'
     )
-    .head('createdelightcore:cell_housing_curving_head')
     .id('megacells:mega_fluid_cell_housing_1');
   vintageimprovements
     .curving('ae2omnicells:omni_cell_housing', 'createdelightcore:unformed_omni_cell_housing')
-    .head('createdelightcore:cell_housing_curving_head')
     .id('ae2omnicells:omni_cell_housing_1');
   vintageimprovements
     .curving(
       'ae2omnicells:complex_omni_cell_housing',
       'createdelightcore:unformed_complex_omni_cell_housing'
     )
-    .head('createdelightcore:cell_housing_curving_head')
     .id('ae2omnicells:complex_omni_cell_housing_1');
   vintageimprovements
     .curving(
       'ae2omnicells:quantum_omni_cell_housing',
       'createdelightcore:unformed_quantum_omni_cell_housing'
     )
-    .head('createdelightcore:cell_housing_curving_head')
     .id('ae2omnicells:quantum_omni_cell_housing_1');
 
   make_growing_cluster(
@@ -1097,7 +1066,7 @@ ServerEvents.recipes((event) => {
   );
   create
     .crushing(
-      ['4x ae2:certus_quartz_dust', Item.of('ae2:certus_quartz_dust', 4).withChance(0.25)],
+      ['4x ae2:certus_quartz_dust', CreateItem.of('4x ae2:certus_quartz_dust', 0.25)],
       'ae2:quartz_cluster'
     )
     .id('createdelightcore:compat/crushing/certus_quartz_dust');

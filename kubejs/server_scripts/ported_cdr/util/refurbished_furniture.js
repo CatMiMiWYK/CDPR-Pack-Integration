@@ -6,11 +6,15 @@
  * @param { number } count
  */
 function combination(event, inputs, output, count) {
+  // 1.21 的 cutting_board_combining 要求 result 是 item_stack 对象；缺失物品直接跳过
+  let outId = String(output).replace(/^\d+x\s+/, '');
+  if (!cd_stack_ok(outId)) return;
+  if (inputs.some((input) => !cd_ing_ok(input))) return;
   let recipe = {
     type: 'refurbished_furniture:cutting_board_combining',
-    count: count,
+    count: count || 1,
     ingredients: [],
-    result: output,
+    result: { id: outId, count: count || 1 },
   };
   inputs.forEach((input) => {
     recipe.ingredients.push(Ingredient.of(input));
@@ -18,14 +22,13 @@ function combination(event, inputs, output, count) {
   event.custom(recipe).id(`refurbished_furniture:combining/${output.split(':')[1]}`);
   //增加机动兼容
   if (inputs.length == 2)
-    event.recipes.create
-      .deploying(output, inputs)
+    cd_deploy(output, inputs)
       .id(`createdelightcore:deploying/${output.split(':')[1]}`);
   else if (inputs.length > 2) {
     let deploy_list = [];
     for (let index = 1; index < inputs.length; index++) {
       let ingr = inputs[index];
-      deploy_list.push(event.recipes.create.deploying(inputs[0], [inputs[0], ingr]));
+      deploy_list.push(cd_deploy(inputs[0], [inputs[0], ingr]));
     }
     let trans = Item.of(`createdelightcore:incomplete_${output.split(':')[1]}`);
     if (trans.isEmpty()) trans = inputs[0];
@@ -46,6 +49,8 @@ function combination(event, inputs, output, count) {
  * @param { number } time // defult 1200 ticks
  */
 function baking(event, input, output, count, category, time) {
+  // 1.21 侧物品改名/缺失时跳过，避免整条配方解析失败
+  if (!cd_stack_ok(output) || !cd_ing_ok(input)) return;
   event
     .custom({
       type: 'refurbished_furniture:oven_baking',

@@ -2,25 +2,25 @@
 navigation:
     parent: epp_intro/epp_intro-index.md
     title: 装配矩阵
-    icon: extendedae:assembler_matrix_frame
+    icon: expatternprovider:assembler_matrix_frame
 categories:
 - extended devices
 item_ids:
-- extendedae:assembler_matrix_frame
-- extendedae:assembler_matrix_wall
-- extendedae:assembler_matrix_pattern
-- extendedae:assembler_matrix_crafter
-- extendedae:assembler_matrix_speed
+- expatternprovider:assembler_matrix_frame
+- expatternprovider:assembler_matrix_wall
+- expatternprovider:assembler_matrix_pattern
+- expatternprovider:assembler_matrix_crafter
+- expatternprovider:assembler_matrix_speed
 ---
 
 # 装配矩阵
 
 <Row>
-<BlockImage id="extendedae:assembler_matrix_frame" p:formed="true" p:powered="true" scale="5"></BlockImage>
-<BlockImage id="extendedae:assembler_matrix_wall" scale="5"></BlockImage>
-<BlockImage id="extendedae:assembler_matrix_pattern" scale="5"></BlockImage>
-<BlockImage id="extendedae:assembler_matrix_crafter" scale="5"></BlockImage>
-<BlockImage id="extendedae:assembler_matrix_speed" scale="5"></BlockImage>
+<BlockImage id="expatternprovider:assembler_matrix_frame" p:formed="true" p:powered="true" scale="5"></BlockImage>
+<BlockImage id="expatternprovider:assembler_matrix_wall" scale="5"></BlockImage>
+<BlockImage id="expatternprovider:assembler_matrix_pattern" scale="5"></BlockImage>
+<BlockImage id="expatternprovider:assembler_matrix_crafter" scale="5"></BlockImage>
+<BlockImage id="expatternprovider:assembler_matrix_speed" scale="5"></BlockImage>
 </Row>
 
 装配矩阵是一个多方快结构。它是<ItemLink id="ae2:molecular_assembler" /> 和 <ItemLink id="ae2:pattern_provider" />的结合。它可以同时处理大量的合成请求（当你网络中有足时够的<ItemLink id="ae2:crafting_accelerator" />时）并为你节省大量的频道占用。

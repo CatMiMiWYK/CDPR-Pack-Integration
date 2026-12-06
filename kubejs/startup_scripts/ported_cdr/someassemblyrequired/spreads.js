@@ -5,7 +5,7 @@
 // 顶层勿用名 Platform（会覆盖全局 Platform.isLoaded）。
 let SarPlatform = Java.loadClass('dev.architectury.platform.Platform');
 let SarJavaString = Java.loadClass('java.lang.String');
-let SOUND_MOIST = 'some_assembly_required:block.sandwich.add_item.moist';
+let SOUND_MOIST = 'someassemblyrequired:block.sandwich.add_item.moist';
 
 /** 相对游戏根目录拼 Path；rel 用 "/" 分段，避免系统分隔符差异 */
 function sarGameFile(rel) {
@@ -34,7 +34,7 @@ function spread(item, color, opts) {
   let json = {};
   if (container) json.container = { item: container };
   json.displayItem = {
-    item: 'some_assembly_required:spread',
+    item: 'someassemblyrequired:spread',
     nbt: { Color: color },
   };
   if (opts.fullName) json.fullName = { translate: opts.fullName };

@@ -5,18 +5,80 @@ let Difficulty = {};
  * @param {Internal.ServerPlayer} player
  * @returns {number}
  */
+let CDPlayerDifficultyType = null;
+let CDPlayerDifficultyUnavailable = false;
+
+/** 1.21 Improved Mobs 用 TenshiLib attachment 存玩家难度（1.20 的 capability API 已删除）。 */
+function cdPlayerDifficultyAttachment() {
+  if (CDPlayerDifficultyType != null) return CDPlayerDifficultyType;
+  if (CDPlayerDifficultyUnavailable) return null;
+  try {
+    CDPlayerDifficultyType = Java.loadClass(
+      'io.github.flemmli97.improvedmobs.common.registry.ImprovedMobsAttachments'
+    ).PLAYER_DIFFICULTY.get();
+    return CDPlayerDifficultyType;
+  } catch (e) {
+    CDPlayerDifficultyUnavailable = true;
+    console.warn('[CDPort] Improved Mobs 难度 attachment 不可用: ' + e);
+    return null;
+  }
+}
+
+Difficulty.SYNC_PACKET = 'createdelight_difficulty_sync';
+
+/** 把当前难度推给客户端 HUD。 */
+Difficulty.syncToClient = function (player, value) {
+  if (player == null) return;
+  try {
+    player.sendData(Difficulty.SYNC_PACKET, { value: Number(value) });
+  } catch (e) {}
+};
+
+/**
+ *
+ * @param {Internal.ServerPlayer} player
+ * @returns {number}
+ */
 Difficulty.getPlayerRawValue = function (player) {
-  return global.CDServerJavaClasses.$CrossPlatformStuff.INSTANCE.getPlayerDifficultyData(
-    player
-  ).get().difficultyLevel;
+  try {
+    var cdAtt = cdPlayerDifficultyAttachment();
+    if (cdAtt != null) {
+      var cdData = cdAtt.get(player);
+      if (cdData != null) return cdData.getDifficultyLevel();
+    }
+  } catch (e) {}
+  // 老版本（1.20 capability）兜底，CDPR 里通常走不到
+  try {
+    return global.CDServerJavaClasses.$CrossPlatformStuff.INSTANCE.getPlayerDifficultyData(
+      player
+    ).get().difficultyLevel;
+  } catch (e) {
+    return 0;
+  }
 };
 
 Difficulty.setPlayerRawValue = function (player, number) {
-  // Client.tell(number)
-  global.difficultyCache = number;
-  return global.CDServerJavaClasses.$CrossPlatformStuff.INSTANCE.getPlayerDifficultyData(player)
-    .get()
-    .setDifficultyLevel(number);
+  Difficulty.cache = number;
+  try {
+    var cdAtt = cdPlayerDifficultyAttachment();
+    if (cdAtt != null) {
+      var cdData = cdAtt.get(player);
+      if (cdData != null) {
+        cdData.setDifficultyLevel(Number(number));
+        Difficulty.syncToClient(player, Number(number));
+        return number;
+      }
+    }
+  } catch (e) {
+    console.warn('[CDPort] 写入 Improved Mobs 难度失败: ' + e);
+  }
+  try {
+    return global.CDServerJavaClasses.$CrossPlatformStuff.INSTANCE.getPlayerDifficultyData(player)
+      .get()
+      .setDifficultyLevel(number);
+  } catch (e) {
+    return number;
+  }
 };
 
 Difficulty.getPlayerTier = function (player) {
@@ -58,7 +120,15 @@ Difficulty.getPlayerCurrentProcessValue = function (player, process) {
 };
 
 PlayerEvents.loggedIn((e) => {
-  global.difficultyCache = Difficulty.getPlayerRawValue(e.player);
+  Difficulty.cache = Difficulty.getPlayerRawValue(e.player);
+  Difficulty.syncToClient(e.player, Difficulty.cache);
+});
+
+// 难度会随游戏进程/死亡/任务变化，定时把服务器权威值同步给客户端 HUD
+PlayerEvents.tick((e) => {
+  if (e.player.age % 40 != 0) return;
+  Difficulty.cache = Difficulty.getPlayerRawValue(e.player);
+  Difficulty.syncToClient(e.player, Difficulty.cache);
 });
 
 Difficulty.tierThreshold = [0, 100, 200, 300, 450, 600];

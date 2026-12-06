@@ -62,7 +62,7 @@ MBDMachineEvents.onTick('createdelightcore:fission_reactor', (e) => {
         machine.pos.x,
         machine.pos.y,
         machine.pos.z,
-        'alexscaves:nuclear_siren',
+        'alexscavesup:nuclear_siren',
         'blocks',
         1,
         1
@@ -414,7 +414,7 @@ MBDMachineEvents.onFuelRecipeModify('createdelightcore:fission_reactor', (e) => 
 //                          * @type {Internal.LivingEntity}
 //                          */
 //                         let livingEntity = entity
-//                         livingEntity.potionEffects.add("alexscaves:irradiated", 12000, 4, true, true)
+//                         livingEntity.potionEffects.add("alexscavesup:irradiated", 12000, 4, true, true)
 //                     }
 //                 })
 //             })

@@ -23,10 +23,7 @@ ServerEvents.recipes((event) => {
           [
             Fluid.of('createmetallurgy:molten_tin', 10),
             Fluid.of('createmetallurgy:molten_copper', 30),
-          ],
-          150,
-          'heated'
-        )
+          ]).processingTime(150).heatRequirement('heated')
         .id('createdelightcore:mixing/alloying_bronze');
     }
   );
@@ -43,10 +40,7 @@ ServerEvents.recipes((event) => {
           [
             Fluid.of('createmetallurgy:molten_silver', 15),
             Fluid.of('createmetallurgy:molten_gold', 15),
-          ],
-          100,
-          'heated'
-        )
+          ]).processingTime(100).heatRequirement('heated')
         .id('createdelightcore:mixing/molten_electrum');
     }
   );
@@ -63,10 +57,7 @@ ServerEvents.recipes((event) => {
           [
             Fluid.of('createmetallurgy:molten_copper', 15),
             Fluid.of('createmetallurgy:molten_zinc', 15),
-          ],
-          150,
-          'heated'
-        )
+          ]).processingTime(150).heatRequirement('heated')
         .id('createdelightcore:mixing/alloying_brass');
     }
   );
@@ -76,10 +67,7 @@ ServerEvents.recipes((event) => {
       e.recipes.create
         .mixing(
           Fluid.of('createdelightcore:molten_andesite', 270),
-          ['minecraft:andesite', Fluid.of('createmetallurgy:molten_iron', 20)],
-          50,
-          'heated'
-        )
+          ['minecraft:andesite', Fluid.of('createmetallurgy:molten_iron', 20)]).processingTime(50).heatRequirement('heated')
         .id('createdelightcore:mixing/andesite_alloyed_from_iron');
     }
   );
@@ -89,10 +77,7 @@ ServerEvents.recipes((event) => {
       e.recipes.create
         .mixing(
           Fluid.of('createdelightcore:molten_andesite', 270),
-          ['minecraft:andesite', Fluid.of('createmetallurgy:molten_zinc', 20)],
-          50,
-          'heated'
-        )
+          ['minecraft:andesite', Fluid.of('createmetallurgy:molten_zinc', 20)]).processingTime(50).heatRequirement('heated')
         .id('createdelightcore:mixing/andesite_alloyed_from_zinc');
     }
   );
@@ -148,9 +133,9 @@ ServerEvents.recipes((event) => {
 
         e.recipes.create
           .sequenced_assembly('createmetallurgy:industrial_crucible', tank, [
-            e.recipes.create.pressing(iner, iner),
-            e.recipes.create.deploying(iner, [iner, 'createmetallurgy:refractory_mortar']),
-            e.recipes.create.deploying(iner, [iner, '#c:plates/obdurium']),
+            cd_step_pressing(iner, iner),
+            cd_step_deploying(iner, iner, 'createmetallurgy:refractory_mortar'),
+            cd_step_deploying(iner, iner, '#c:plates/obdurium'),
             e.recipes.createmetallurgy.grinding(iner, iner),
           ])
           .loops(1)

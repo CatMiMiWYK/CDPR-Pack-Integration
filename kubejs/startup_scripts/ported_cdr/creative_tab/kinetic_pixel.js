@@ -1,11 +1,11 @@
 StartupEvents.modifyCreativeTab('kinetic_pixel:kineticpixel', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'kinetic_pixel:firearmworktable',
     'kinetic_pixel:bambooshell',
-    Item.of('kinetic_pixel:pressurepoweredfirearmblueprint', '{Inventory:{Items:[],Size:32}}'),
-    Item.of('kinetic_pixel:heatpoweredfirearmblueprint', '{Inventory:{Items:[],Size:32}}'),
-    Item.of('kinetic_pixel:laboratorialfirearmblueprint', '{Inventory:{Items:[],Size:32}}'),
-    Item.of('kinetic_pixel:magicpoweredfirearmblueprint', '{Inventory:{Items:[],Size:32}}'),
+    Item.of('kinetic_pixel:pressurepoweredfirearmblueprint'),
+    Item.of('kinetic_pixel:heatpoweredfirearmblueprint'),
+    Item.of('kinetic_pixel:laboratorialfirearmblueprint'),
+    Item.of('kinetic_pixel:magicpoweredfirearmblueprint'),
     'kinetic_pixel:gascylinder',
     'kinetic_pixel:emptygascylinder',
     'kinetic_pixel:brasscompressionsheet',

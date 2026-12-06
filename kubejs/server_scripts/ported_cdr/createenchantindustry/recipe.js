@@ -28,7 +28,7 @@ ServerEvents.recipes((e) => {
 
   kubejs
     .shaped('create_enchantment_industry:printer', ['ABA', ' C ', ' D '], {
-      A: '#forge:spring/below_500',
+      A: '#c:spring/below_500',
       B: 'create:copper_casing',
       C: 'minecraft:dried_kelp',
       D: 'create:iron_sheet',

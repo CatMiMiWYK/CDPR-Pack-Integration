@@ -1,5 +1,5 @@
 LootJS.modifiers((e) => {
-  e.addBlockLootModifier('culturaldelights:wild_corn').replaceLoot(
+  e.addBlockModifier('culturaldelights:wild_corn').replaceLoot(
     'minecraft:wheat_seeds',
     'culturaldelights:corn_kernels'
   );
@@ -33,7 +33,7 @@ ServerEvents.recipes((e) => {
   ]);
   e.replaceInput(
     { id: 'vintagedelight:stuffed_burrito' },
-    '#forge:bread',
+    '#c:bread',
     'culturaldelights:tortilla'
   );
   e.replaceInput(
@@ -72,7 +72,7 @@ ServerEvents.recipes((e) => {
     'culturaldelights:corn_cob',
     'culturaldelights:corn_kernels'
   );
-  e.replaceInput({ id: 'culturaldelights:cooking/creamed_corn' }, '#forge:milk', '#forge:cream');
+  e.replaceInput({ id: 'culturaldelights:cooking/creamed_corn' }, '#c:drinks/milk', '#c:cream');
   e.replaceInput(
     { id: 'corn_delight:cooking/creamy_corn_drink' },
     'culturaldelights:corn_cob',
@@ -86,7 +86,7 @@ ServerEvents.recipes((e) => {
     'culturaldelights:corn_cob',
     [
       '4x culturaldelights:corn_kernels',
-      Item.of('4x culturaldelights:corn_kernels').withChance(0.5),
+      '4x culturaldelights:corn_kernels',
       'createaddition:biomass',
     ],
     400
@@ -95,7 +95,7 @@ ServerEvents.recipes((e) => {
     .milling(
       [
         '2x createdelightcore:corn_flour',
-        Item.of('2x createdelightcore:corn_flour').withChance(0.5),
+        '2x createdelightcore:corn_flour',
       ],
       'culturaldelights:corn_kernels'
     )
@@ -108,7 +108,7 @@ ServerEvents.recipes((e) => {
     .id('culturaldelights:splashing/corn_dough');
   e.recipes.create
     .pressing(
-      ['corn_delight:tortilla_raw', Item.of('corn_delight:tortilla_raw').withChance(0.5)],
+      ['corn_delight:tortilla_raw', 'corn_delight:tortilla_raw'],
       'culturaldelights:corn_dough'
     )
     .id('createdelightcore:pressing/tortilla_raw');
@@ -116,8 +116,7 @@ ServerEvents.recipes((e) => {
     .shapeless('corn_delight:tortilla_raw', 'culturaldelights:corn_dough')
     .id('createdelightcore:crafting/tortilla_raw');
   e.recipes.farmersdelight
-    .cooking(
-      ['corn_delight:cornbread', '#forge:vegetables', '#forge:sausage', '#forge:vegetables/onion'],
+    .cooking('meals', ['corn_delight:cornbread', '#c:vegetables', '#c:sausage', 'farmersdelight:onion'],
       'corn_delight:cornbread_stuffing',
       1.0,
       200,

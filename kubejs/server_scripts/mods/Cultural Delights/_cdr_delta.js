@@ -20,7 +20,7 @@ ServerEvents.recipes((event) => {
       .milling(
         [
           '2x createdelightcore:corn_flour',
-          Item.of('2x createdelightcore:corn_flour').withChance(0.5),
+          CreateItem.of('2x createdelightcore:corn_flour', 0.5),
         ],
         'culturaldelights:corn_kernels'
       )
@@ -37,7 +37,7 @@ ServerEvents.recipes((event) => {
   run(['corn_delight:tortilla_raw', 'culturaldelights:corn_dough'], () => {
     e.recipes.create
       .pressing(
-        ['corn_delight:tortilla_raw', Item.of('corn_delight:tortilla_raw').withChance(0.5)],
+        ['corn_delight:tortilla_raw', CreateItem.of('corn_delight:tortilla_raw', 0.5)],
         'culturaldelights:corn_dough'
       )
       .id('createdelightcore:pressing/tortilla_raw');
@@ -49,8 +49,7 @@ ServerEvents.recipes((event) => {
   });
   run(['corn_delight:cornbread', 'corn_delight:cornbread_stuffing', 'minecraft:bowl'], () => {
     e.recipes.farmersdelight
-      .cooking(
-        ['corn_delight:cornbread', '#c:vegetables', '#c:sausage', '#c:vegetables/onion'],
+      .cooking('meals', ['corn_delight:cornbread', '#c:vegetables', '#c:sausage', 'farmersdelight:onion'],
         'corn_delight:cornbread_stuffing',
         1.0,
         200,
@@ -63,8 +62,8 @@ ServerEvents.recipes((event) => {
       .shapeless('createdelightcore:raw_empanada', [
         '2x culturaldelights:corn_dough',
         '#culturaldelights:avocados',
-        '#c:vegetables/tomato',
-        '#c:vegetables/onion',
+        'farmersdelight:tomato',
+        'farmersdelight:onion',
       ])
       .id('culturaldelights:cooking/empanada');
   });

@@ -55,14 +55,14 @@ ServerEvents.recipes((e) => {
     .mixing(Fluid.of('fruitsdelight:lychee_cherry_tea', 1000), [
       Fluid.of('farmersrespite:green_tea', 1000),
       'trailandtales_delight:dried_cherry_petal',
-      '#forge:fruits/lychee',
+      'fruitsdelight:lychee',
     ])
     .heated()
     .id('createdelightcore:mixing/flowing_lychee_cherry_tea');
   brewingAndPouring(
     e,
     'farmersrespite:green_tea',
-    ['#forge:fruits/lychee', 'trailandtales_delight:dried_cherry_petal'],
+    ['fruitsdelight:lychee', 'trailandtales_delight:dried_cherry_petal'],
     'fruitsdelight:lychee_cherry_tea',
     'fruitsdelight:lychee_cherry_tea'
   );
@@ -81,37 +81,16 @@ ServerEvents.recipes((e) => {
     'fruitsdelight:hawberry_tea'
   );
   e.recipes.create
-    .mixing(Fluid.of('create_central_kitchen:chorus_flower_tea', 500), [
-      Fluid.water(500),
-      'ends_delight:dried_chorus_flower',
-    ])
-    .heated()
-    .id('createdelightcore:mixing/chorus_flower_tea');
-  brewingAndPouring(
-    e,
-    'minecraft:water',
-    ['ends_delight:dried_chorus_flower', 'ends_delight:dried_chorus_flower'],
-    'create_central_kitchen:chorus_flower_tea',
-    'ends_delight:chorus_flower_tea'
-  );
-  e.recipes.create
-    .filling('ends_delight:chorus_flower_tea', [
-      'minecraft:glass_bottle',
-      Fluid.of('create_central_kitchen:chorus_flower_tea', 250),
-    ])
-    .id('createdelightcore:filling/chorus_flower_tea');
-  e.recipes.create
     .haunting('farmersrespite:yellow_tea_leaves', 'farmersrespite:green_tea_leaves')
     .id('createdelightcore:haunting/yellow_tea_leaves');
   e.recipes.create
     .haunting('farmersrespite:black_tea_leaves', 'farmersrespite:yellow_tea_leaves')
     .id('createdelightcore:haunting/black_tea_leaves');
   e.recipes.farmersdelight
-    .cooking(
-      [
-        '#forge:cooked_fishes/cod',
+    .cooking('meals', [
+        'minecraft:cooked_cod',
         'farmersrespite:black_tea_leaves',
-        '#festival_delicacies:cabbage',
+        'farmersdelight:cabbage',
         'createdelightcore:empty_riceball',
       ],
       'farmersrespite:black_cod',

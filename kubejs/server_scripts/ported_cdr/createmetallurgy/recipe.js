@@ -16,12 +16,12 @@ ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'createmetallurgy:crafting/materials/graphite' },
     'minecraft:coal',
-    '#minecraft:coals'
+    Ingredient.of('#minecraft:coals')
   );
   const { createmetallurgy, create, minecraft, vintageimprovements, kubejs } = e.recipes;
   kubejs
     .shaped('createmetallurgy:sandpaper_belt', ['AAA', 'A A', 'AAA'], {
-      A: '#create:sandpaper',
+      A: Ingredient.of('#create:sandpaper'),
     })
     .id('createdelightcore:crafting/materials/sandpaper_belt');
   metal_production_line_5(e, [
@@ -86,7 +86,7 @@ ServerEvents.recipes((e) => {
     'create:andesite_alloy',
     'createdeco:industrial_iron_ingot'
   );
-  e.replaceInput({ output: 'createmetallurgy:coke' }, '#forge:ores/coal', '#minecraft:coals');
+  e.replaceInput({ output: 'createmetallurgy:coke' }, Ingredient.of('#c:ores/coal'), Ingredient.of('#minecraft:coals'));
   kubejs
     .shapeless('createmetallurgy:refractory_mortar', [
       'minecraft:water_bucket',
@@ -105,7 +105,7 @@ ServerEvents.recipes((e) => {
   createmetallurgy
     .alloying(Fluid.of('createmetallurgy:molten_steel', 270), [
       Fluid.of('createmetallurgy:molten_iron', 270),
-      '#forge:coal_coke',
+      Ingredient.of('#c:coal_coke'),
     ])
     .heatRequirement('superheated')
     .id('createdelightcore:alloying/steel');
@@ -137,10 +137,7 @@ ServerEvents.recipes((e) => {
   e.recipes.create
     .mixing(
       Fluid.of('createmetallurgy:molten_bronze', 40),
-      [Fluid.of('createmetallurgy:molten_tin', 10), Fluid.of('createmetallurgy:molten_copper', 30)],
-      150,
-      'heated'
-    )
+      [Fluid.of('createmetallurgy:molten_tin', 10), Fluid.of('createmetallurgy:molten_copper', 30)]).processingTime(150).heatRequirement('heated')
     .id('createdelightcore:mixing/alloying_bronze');
   e.recipes.create
     .mixing(
@@ -148,10 +145,7 @@ ServerEvents.recipes((e) => {
       [
         Fluid.of('createmetallurgy:molten_silver', 15),
         Fluid.of('createmetallurgy:molten_gold', 15),
-      ],
-      100,
-      'heated'
-    )
+      ]).processingTime(100).heatRequirement('heated')
     .id('createdelightcore:mixing/molten_electrum');
   e.recipes.create
     .mixing(
@@ -159,26 +153,17 @@ ServerEvents.recipes((e) => {
       [
         Fluid.of('createmetallurgy:molten_copper', 15),
         Fluid.of('createmetallurgy:molten_zinc', 15),
-      ],
-      150,
-      'heated'
-    )
+      ]).processingTime(150).heatRequirement('heated')
     .id('createdelightcore:mixing/alloying_brass');
   e.recipes.create
     .mixing(
       Fluid.of('createdelightcore:molten_andesite', 270),
-      ['minecraft:andesite', Fluid.of('createmetallurgy:molten_iron', 20)],
-      50,
-      'heated'
-    )
+      ['minecraft:andesite', Fluid.of('createmetallurgy:molten_iron', 20)]).processingTime(50).heatRequirement('heated')
     .id('createdelightcore:mixing/andesite_alloyed_from_iron');
   e.recipes.create
     .mixing(
       Fluid.of('createdelightcore:molten_andesite', 270),
-      ['minecraft:andesite', Fluid.of('createmetallurgy:molten_zinc', 20)],
-      50,
-      'heated'
-    )
+      ['minecraft:andesite', Fluid.of('createmetallurgy:molten_zinc', 20)]).processingTime(50).heatRequirement('heated')
     .id('createdelightcore:mixing/andesite_alloyed_from_zinc');
   e.recipes.create
     .pressing('createdelightcore:steel_sheet', 'createmetallurgy:steel_ingot')
@@ -196,8 +181,8 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:casting_in_table/steel/plate');
   e.recipes.vintageimprovements
     .pressurizing('createmetallurgy:graphite', [
-      '#forge:coal_coke',
-      '#forge:coal_coke',
+      Ingredient.of('#c:coal_coke'),
+      Ingredient.of('#c:coal_coke'),
       'minecraft:clay_ball',
     ])
     .superheated()
@@ -211,9 +196,9 @@ ServerEvents.recipes((e) => {
 
     e.recipes.create
       .sequenced_assembly('createmetallurgy:industrial_crucible', tank, [
-        e.recipes.create.pressing(iner, iner),
-        e.recipes.create.deploying(iner, [iner, 'createmetallurgy:refractory_mortar']),
-        e.recipes.create.deploying(iner, [iner, '#forge:plates/obdurium']),
+        cd_step_pressing(iner, iner),
+        cd_step_deploying(iner, iner, 'createmetallurgy:refractory_mortar'),
+        cd_step_deploying(iner, iner, Ingredient.of('#c:plates/obdurium')),
         e.recipes.createmetallurgy.grinding(iner, iner),
       ])
       .loops(1)
@@ -221,24 +206,6 @@ ServerEvents.recipes((e) => {
       .id('createdelightcore:sequenced_assembly/industrial_crucible');
   }
   vintageimprovements
-    .hammering('createmetallurgy:obdurium_sheet', '#forge:ingots/obdurium')
+    .hammering('createmetallurgy:obdurium_sheet', Ingredient.of('#c:ingots/obdurium'))
     .id('createdelightcore:hammering/obdurium_sheet');
-  entity_melting(
-    e,
-    Fluid.of('createdelightcore:fire_dragon_blood', 5000),
-    'iceandfire:fire_dragon',
-    4
-  ).id('createdelightcore:entity_melting/fire_dragon');
-  entity_melting(
-    e,
-    Fluid.of('createdelightcore:ice_dragon_blood', 5000),
-    'iceandfire:ice_dragon',
-    4
-  ).id('createdelightcore:entity_melting/ice_dragon');
-  entity_melting(
-    e,
-    Fluid.of('createdelightcore:lightning_dragon_blood', 5000),
-    'iceandfire:lightning_dragon',
-    4
-  ).id('createdelightcore:entity_melting/lightning_dragon');
 });

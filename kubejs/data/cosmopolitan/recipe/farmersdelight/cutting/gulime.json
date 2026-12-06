@@ -1,4 +1,4 @@
-{
+﻿{
   "type": "farmersdelight:cutting",
   "ingredients": [
     {
@@ -6,16 +6,11 @@
     }
   ],
   "tool": {
-    "tag": "forge:shears"
+    "tag": "c:shears"
   },
-  "result": [
-    {
-      "item": {
-        "id": "cosmopolitan:gulime",
-        "count": 1
-      }
-    }
-  ],
+  "result": {
+    "id": "cosmopolitan:gulime"
+  },
   "neoforge:conditions": [
     {
       "type": "neoforge:false"

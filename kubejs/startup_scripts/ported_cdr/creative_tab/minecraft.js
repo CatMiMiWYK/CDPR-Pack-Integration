@@ -1,8 +1,8 @@
 StartupEvents.modifyCreativeTab('minecraft:food_and_drinks', (e) => {
-  e.remove(['farmersrespite:coffee', 'farmersrespite:long_coffee', 'farmersrespite:strong_coffee']);
+  global.cdTabRemove(e, ['farmersrespite:coffee', 'farmersrespite:long_coffee', 'farmersrespite:strong_coffee']);
 });
 StartupEvents.modifyCreativeTab('minecraft:ingredients', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'dreadsteel:dreadsteel_ingot',
     'dreadsteel:kit_default',
     'dreadsteel:kit_white',
@@ -11,8 +11,8 @@ StartupEvents.modifyCreativeTab('minecraft:ingredients', (e) => {
   ]);
 });
 StartupEvents.modifyCreativeTab('minecraft:redstone_blocks', (e) => {
-  e.remove(['mbd2:mbd_gadgets']);
+  global.cdTabRemove(e, ['mbd2:mbd_gadgets']);
 });
 StartupEvents.modifyCreativeTab('minecraft:functional_blocks', (e) => {
-  e.remove(['quark:iron_ladder']);
+  global.cdTabRemove(e, ['quark:iron_ladder']);
 });

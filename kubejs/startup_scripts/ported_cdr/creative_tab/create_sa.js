@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('create_sa:create_stuff_additions_tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'create_sa:blazing_pickaxe',
     'create_sa:blazing_shovel',
     'create_sa:blazing_axe',

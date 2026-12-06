@@ -15,7 +15,7 @@ ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'mynethersdelight:crafting/breakfast_sampler' },
     'mynethersdelight:roasted_sausage',
-    '#forge:sausage/cooked'
+    '#c:sausage/cooked'
   );
   e.replaceInput(
     { id: 'mynethersdelight:cooking/sausage_and_potatoes' },
@@ -25,7 +25,7 @@ ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'mynethersdelight:crafting/hotdog' },
     'mynethersdelight:roasted_sausage',
-    '#forge:sausage/cooked'
+    '#c:sausage/cooked'
   );
   e.recipes.ratatouille
     .squeezing('ratatouille:raw_sausage', [
@@ -35,6 +35,6 @@ ServerEvents.recipes((e) => {
     ])
     .id('createdelightcore:squeezing/raw_sausage');
   e.recipes.kubejs
-    .shapeless('mynethersdelight:hotdog', ['#forge:sausage/cooked', '#forge:bread'])
+    .shapeless('mynethersdelight:hotdog', ['minecraft:cooked_porkchop', 'minecraft:bread'])
     .id('createdelightcore:hotdog');
 });

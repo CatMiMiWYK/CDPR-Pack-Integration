@@ -59,10 +59,10 @@ ServerEvents.recipes((e) => {
       .id(`createdelightcore:steam_letters/solid_fuel/${name}`);
   });
   steam_letters
-    .solid_fuel('#forge:gems/diamond', 1200, true)
+    .solid_fuel('#c:gems/diamond', 1200, true)
     .id('createdelightcore:steam_letters/solid_fuel/diamond');
   steam_letters
-    .solid_fuel('#forge:storage_blocks/diamond', 10800, true)
+    .solid_fuel('#c:storage_blocks/diamond', 10800, true)
     .id('createdelightcore:steam_letters/solid_fuel/diamond_block');
 
   // 流体、每桶时长（tick）、是否超级燃烧、可作为固体燃料的桶。
@@ -101,7 +101,7 @@ ServerEvents.recipes((e) => {
 
 ServerEvents.tags('item', (e) => {
   if (!Platform.isLoaded('steam_letters')) return;
-  e.remove('steam_letters:superheated_fuel', '#forge:storage_blocks/coal_coke');
+  e.remove('steam_letters:superheated_fuel', '#c:storage_blocks/coal_coke');
 });
 
 // [CDPort 1.21] ServerEvents.highPriorityData 在本版本不存在，KubeJS 会记 Unknown event 错误，此段已停用

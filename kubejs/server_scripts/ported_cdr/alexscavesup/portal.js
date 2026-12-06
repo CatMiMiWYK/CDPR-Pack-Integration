@@ -6,13 +6,13 @@ BlockEvents.rightClicked((e) => {
   ) {
     player.swing();
   }
-  if (player.mainHandItem.id == 'alexscaves:sulfur_dust' && block.id == 'alexscaves:sulfur') {
+  if (player.mainHandItem.id == 'alexscavesup:sulfur_dust' && block.id == 'alexscavesup:sulfur') {
     player.swing();
   }
   if (player.mainHandItem.id == 'minecraft:bone' && block.id == 'create:limestone') {
     player.swing();
   }
-  if (player.mainHandItem.id == 'alexscaves:pure_darkness' && block.id == 'minecraft:packed_mud') {
+  if (player.mainHandItem.id == 'alexscavesup:pure_darkness' && block.id == 'minecraft:packed_mud') {
     player.swing();
   } else {
     return 0;

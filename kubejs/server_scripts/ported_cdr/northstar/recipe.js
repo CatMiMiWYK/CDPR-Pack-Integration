@@ -67,7 +67,7 @@ ServerEvents.recipes((e) => {
       output: [
         'northstar:iron_space_suit_boots',
         'northstar:iron_space_suit_leggings',
-        'northstar:iron_space_suit_chestplate',
+        'northstar:iron_space_suit_chestpiece',
         'northstar:iron_space_suit_helmet',
       ],
     },
@@ -95,16 +95,16 @@ ServerEvents.recipes((e) => {
   e.replaceOutput('*', 'northstar:raw_titanium_ore', 'createdelightcore:crushed_raw_titanium');
   kubejs
     .shaped('createdelightcore:electrolyzer', ['AEA', 'BCB', 'ADA'], {
-      A: '#forge:plates/steel',
+      A: '#c:plates/steel',
       B: 'createdieselgenerators:oil_barrel',
-      C: '#forge:graphite',
+      C: '#c:graphite',
       D: 'createaddition:modular_accumulator',
       E: 'northstar:lunar_sapphire_crystal',
     })
     .id('createdelightcore:electrolyzer');
 
   kubejs
-    .shaped('ncc:oxygen_tank', ['AAA', 'BCB', 'DDD'], {
+    .shaped('createdelightcore:oxygen_tank', ['AAA', 'BCB', 'DDD'], {
       A: '#minecraft:wool',
       B: 'create_sa:small_filling_tank',
       C: 'northstar:moon_sand',
@@ -113,7 +113,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:oxygen_tank');
 
   kubejs
-    .shaped('ncc:sturdy_oxygen_tank', ['AAA', 'BCB', 'DDD'], {
+    .shaped('createdelightcore:sturdy_oxygen_tank', ['AAA', 'BCB', 'DDD'], {
       A: '#minecraft:wool',
       B: 'create_sa:medium_fueling_tank',
       C: 'northstar:venus_gravel',
@@ -132,7 +132,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:mechanical_crafting/titanium_ingot_from_nuggets');
 
   create
-    .crushing(Item.of('northstar:rutile_concentrate').withChance(0.1), [
+    .crushing(CreateItem.of('northstar:rutile_concentrate', 0.1), [
       ['northstar:moon_sand', 'northstar:mars_sand'],
     ])
     .id('createdelightcore:crushing/rutile_concentrate_from_sand');
@@ -156,10 +156,10 @@ ServerEvents.recipes((e) => {
   {
     let iner = 'northstar:unfinished_circuit';
     create
-      .sequenced_assembly('northstar:circuit', 'alexscaves:polymer_plate', [
-        create.deploying(iner, [iner, 'northstar:polished_amethyst']),
-        create.deploying(iner, [iner, 'create:copper_sheet']),
-        create.deploying(iner, [iner, 'ae2:logic_processor']),
+      .sequenced_assembly('northstar:circuit', 'alexscavesup:polymer_plate', [
+        cd_deploy(iner, [iner, 'northstar:polished_amethyst']),
+        cd_deploy(iner, [iner, 'create:copper_sheet']),
+        cd_deploy(iner, [iner, 'ae2:logic_processor']),
         vintageimprovements.laser_cutting(iner, iner),
       ])
       .loops(1)
@@ -170,9 +170,9 @@ ServerEvents.recipes((e) => {
     let iner = 'northstar:unfinished_advanced_circuit';
     create
       .sequenced_assembly('northstar:advanced_circuit', 'northstar:circuit', [
-        create.deploying(iner, [iner, 'northstar:polished_lunar_sapphire']),
-        create.deploying(iner, [iner, 'northstar:martian_steel_sheet']),
-        create.deploying(iner, [iner, 'ae2omnicells:omni_link_processor']),
+        cd_deploy(iner, [iner, 'northstar:polished_lunar_sapphire']),
+        cd_deploy(iner, [iner, 'northstar:martian_steel_sheet']),
+        cd_deploy(iner, [iner, 'ae2omnicells:omni_link_processor']),
         vintageimprovements.laser_cutting(iner, iner),
       ])
       .loops(1)
@@ -183,9 +183,9 @@ ServerEvents.recipes((e) => {
     let iner = 'northstar:unfinished_targeting_computer';
     create
       .sequenced_assembly('northstar:targeting_computer', 'createdelightcore:steel_sheet', [
-        create.deploying(iner, [iner, 'northstar:polished_diamond']),
-        create.deploying(iner, [iner, 'northstar:circuit']),
-        create.deploying(iner, [iner, 'create_sa:heat_engine']),
+        cd_deploy(iner, [iner, 'northstar:polished_diamond']),
+        cd_deploy(iner, [iner, 'northstar:circuit']),
+        cd_deploy(iner, [iner, 'create_sa:heat_engine']),
         vintageimprovements.laser_cutting(iner, iner),
       ])
       .loops(1)
@@ -248,7 +248,7 @@ ServerEvents.recipes((e) => {
         Fluid.of('createdelightcore:molten_titanium', 90),
         Fluid.of('createmetallurgy:molten_slag', 45),
       ],
-      '#forge:raw_materials/titanium'
+      '#c:raw_materials/titanium'
     )
     .heatRequirement('heated')
     .processingTime(40)

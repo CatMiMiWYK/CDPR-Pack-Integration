@@ -3,7 +3,7 @@ BlockEvents.rightClicked('createdelightcore:fragment_of_border', (event) => {
   if (item.id === 'createdelightcore:fragment_of_border') {
     level.destroyBlock(block.pos, true);
     item.count--;
-    block.createEntity('alexsmobs:farseer').spawn();
+    block.createEntity('alexsmobsup:farseer').spawn();
   }
   return;
 });

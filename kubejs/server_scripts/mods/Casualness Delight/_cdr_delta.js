@@ -58,11 +58,10 @@ ServerEvents.recipes((event) => {
   );
   run(['mynethersdelight:hoglin_loin', 'mynethersdelight:fried_hoglin_chop'], () => {
     e.recipes.farmersdelight
-      .cooking(
-        [
+      .cooking('meals', [
           'mynethersdelight:hoglin_loin',
-          '#c:dough',
-          '#c:milk',
+          '#c:doughs',
+          '#c:drinks/milk',
           '#c:eggs',
           '#mynethersdelight:hot_spice',
         ],
@@ -156,15 +155,15 @@ ServerEvents.recipes((event) => {
   );
   run(['casualnessdelight:raw_gluten', 'minecraft:water'], () => {
     e.recipes.create
-      .mixing('casualnessdelight:raw_gluten', ['#c:dough', Fluid.of('minecraft:water', 500)])
+      .mixing('casualnessdelight:raw_gluten', ['#c:doughs', Fluid.of('minecraft:water', 500)])
       .id('createdelightcore:mixing/raw_gluten');
   });
   run(['casualnessdelight:raw_spring_roll'], () => {
     e.recipes.kubejs
       .shapeless('casualnessdelight:raw_spring_roll', [
         '#c:meat/processed/raw',
-        '#c:dough',
-        '#c:vegetables/cabbage',
+        '#c:doughs',
+        'farmersdelight:cabbage',
       ])
       .id('createdelightcore:crafting_shaped/raw_spring_roll');
   });
@@ -178,8 +177,7 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.farmersdelight
-        .cooking(
-          [
+        .cooking('meals', [
             'casualnessdelight:raw_cabbage_bobo_chicken',
             'casualnessdelight:raw_cabbage_bobo_chicken',
             'casualnessdelight:raw_potato_bobo_chicken',

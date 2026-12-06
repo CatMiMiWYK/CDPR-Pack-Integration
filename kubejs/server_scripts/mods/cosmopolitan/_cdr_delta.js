@@ -54,7 +54,7 @@ ServerEvents.tags('block', (e) => {
     'fruitsdelight:bayberry_cookie',
     'vintagedelight:oatmeal_cookie',
     'collectorsreap:lime_cookie',
-    'cavedelight:star_cookie',
+    'cavesdelight:star_cookie',
     'minersdelight:bat_cookie',
     'cosmopolitan:arbutus_berry_cookie',
     'cosmopolitan:birch_cookie',

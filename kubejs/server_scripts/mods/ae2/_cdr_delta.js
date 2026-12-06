@@ -14,7 +14,7 @@ ServerEvents.recipes((event) => {
     event.recipes.create_new_age
       .energising(
         'ae2:energy_cell',
-        Item.of('ae2:energy_cell', { internalCurrentPower: 200000 }).weakNBT(),
+        Item.of('ae2:energy_cell', { 'ae2:stored_energy': 200000.0 }).weakNBT(),
         400000
       )
       .id('createdelightcore:energising/energy_cell');
@@ -23,7 +23,7 @@ ServerEvents.recipes((event) => {
     event.recipes.create_new_age
       .energising(
         'ae2:dense_energy_cell',
-        Item.of('ae2:dense_energy_cell', { internalCurrentPower: 1600000 }).weakNBT(),
+        Item.of('ae2:dense_energy_cell', { 'ae2:stored_energy': 1600000.0 }).weakNBT(),
         3200000
       )
       .id('createdelightcore:energising/dense_energy_cell');
@@ -32,7 +32,7 @@ ServerEvents.recipes((event) => {
     event.recipes.create_new_age
       .energising(
         'megacells:mega_energy_cell',
-        Item.of('megacells:mega_energy_cell', { internalCurrentPower: 12800000 }).weakNBT(),
+        Item.of('megacells:mega_energy_cell', { 'ae2:stored_energy': 12800000.0 }).weakNBT(),
         25600000
       )
       .id('createdelightcore:energising/mega_energy_cell');

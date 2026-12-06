@@ -97,7 +97,7 @@ StartupEvents.registry('fluid', (e) => {
   simpleFluid('createdelightcore:spent_liquor', 0x99ffcd);
   simpleFluid('createdelightcore:paper_pulp', 0xf0ffff);
   simpleFluid('createdelightcore:unfermented_paper_pulp', 0xf0ffff, false);
-  simpleFluid('createdelightcore:nut_milk', 0xf5e7c2, true, false).tag('neoforge:milk');
+  simpleFluid('createdelightcore:nut_milk', 0xf5e7c2, true, false).tag('c:milk');
   //simpleFluid("createdelightcore:dragon_breath_soda", 0xdb9bc3, true, false, false)
   simpleFluid('createdelightcore:vinegar', 0x570000, true, false);
   simpleFluid('createdelightcore:radon', 0xa0ffda, true, false);
@@ -116,7 +116,7 @@ StartupEvents.registry('fluid', (e) => {
   simpleFluid('createdelightcore:genmai_tea', 0xb8a32f, true, false, false);
   simpleFluid('createdelightcore:green_water', 0x79ad5c, true, false, false);
   simpleFluid('createdelightcore:white_tea', 0xdbcfaa, true, false, false);
-  simpleFluid('createdelightcore:soya_milk', 0xfef9c1, true, true, true).tag('neoforge:milk');
+  simpleFluid('createdelightcore:soya_milk', 0xfef9c1, true, true, true).tag('c:milk');
   simpleFluid('createdelightcore:spring_soda', 0x7fe3b3, true, false, false);
   simpleFluid('createdelightcore:summer_cordial', 0xf4b12e, true, false, false);
   simpleFluid('createdelightcore:autumn_tea', 0xf46d44, true, false, false);
@@ -139,7 +139,7 @@ StartupEvents.registry('fluid', (e) => {
 
   let bloods = ['fire_dragon', 'ice_dragon', 'lightning_dragon', 'end_dragon'];
   bloods.forEach((blood) => {
-    textureFluid(`createdelightcore:${blood}_blood`).tag('neoforge:bloods');
+    textureFluid(`createdelightcore:${blood}_blood`).tag('c:bloods');
   });
 
   let vinery_fluid_list = [

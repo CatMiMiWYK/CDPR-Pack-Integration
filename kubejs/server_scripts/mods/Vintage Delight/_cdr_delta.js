@@ -22,8 +22,8 @@ ServerEvents.recipes((event) => {
         .shapeless('vintagedelight:stuffed_burrito', [
           'culturaldelights:tortilla',
           'farmersdelight:beef_patty',
-          '#c:vegetables/cabbage',
-          '#c:vegetables/tomato',
+          'farmersdelight:cabbage',
+          'farmersdelight:tomato',
           'trailandtales_delight:cheese_slice',
           '#mynethersdelight:hot_spice',
         ])
@@ -53,8 +53,7 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.farmersdelight
-        .cooking(
-          [
+        .cooking('meals', [
             'minecraft:blaze_powder',
             '#mynethersdelight:hot_spice',
             'minecraft:nether_wart',
@@ -70,7 +69,7 @@ ServerEvents.recipes((event) => {
   );
   run(['bakeries:flour', 'vintagedelight:raw_oats'], () => {
     e.recipes.create
-      .milling(Item.of('bakeries:flour').withChance(0.5), 'vintagedelight:raw_oats')
+      .milling(CreateItem.of('bakeries:flour', 0.5), 'vintagedelight:raw_oats')
       .id('createdelightcore:integration/bakeries/milling/flour');
   });
   run(['ratatouille:raw_sausage'], () => {
@@ -137,7 +136,7 @@ ServerEvents.recipes((event) => {
   });
   run(['vintagedelight:salt_bucket', 'bakeries:salt_water_bucket'], () => {
     e.recipes.minecraft
-      .smelting('vintagedelight:salt_bucket', 'bakeries:salt_water_bucket', 0.7, 200)
+      .smelting(Item.of('vintagedelight:salt_bucket'), 'bakeries:salt_water_bucket', 0.7, 200)
       .id('createdelightcore:salt_from_smelting');
   });
   run(['vintagedelight:salt_bucket'], () => {
@@ -242,10 +241,17 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.vintagedelight
         .fermenting(
-          Item.of(
-            'minecraft:potion',
-            '{Potion:"minecraft:water",CustomPotionEffects:[{Id:12,Amplifier:0,Duration:3600},{Id:2,Amplifier:0,Duration:3600}],CustomPotionColor:3937500,display:{Name:\'{"text":"Frost Fermenta","italic":false}\'}}'
-          ),
+          Item.of('minecraft:potion', {
+            'minecraft:potion_contents': {
+              potion: 'minecraft:water',
+              custom_color: 3937500,
+              custom_effects: [
+                { id: 'minecraft:fire_resistance', amplifier: 0, duration: 3600 },
+                { id: 'minecraft:slowness', amplifier: 0, duration: 3600 },
+              ],
+            },
+            'minecraft:custom_name': { text: 'Frost Fermenta', italic: false },
+          }),
           [
             'vintagedelight:ghost_pepper_seeds',
             'farmersdelight:rotten_tomato',

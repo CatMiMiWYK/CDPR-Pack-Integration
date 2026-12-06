@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('createdeco:props_tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'createdeco:industrial_iron_coin',
     'createdeco:zinc_coin',
     'createdeco:brass_coin',

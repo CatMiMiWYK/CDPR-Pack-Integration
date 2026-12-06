@@ -2,7 +2,6 @@ ServerEvents.recipes((e) => {
   remove_recipes_id(e, [
     'create_central_kitchen:emptying/apple_cider',
     'create_central_kitchen:filling/apple_cider',
-    'minecraft:red_dye',
     'farmersrespite:brewing/gamblers_tea_from_water',
   ]);
   let tea_recipes = [
@@ -40,15 +39,15 @@ ServerEvents.recipes((e) => {
     'farmersrespite:dandelion_tea',
     'farmersrespite:dandelion_tea'
   );
-  e.recipes.farmersrespite
-    .brewing(
-      { fluid: 'minecraft:water', count: 1000 },
-      ['minecraft:glow_berries', 'createcafe:coffee_fruit'],
-      { fluid: 'farmersrespite:gamblers_tea', count: 1000 },
-      200,
-      0.35
-    )
-    .id('createdelightcore:brewing/gamblers_tea_from_water');
+  // farmersrespite:brewing 1.21 用 base/result 流体对象 + cookingtime/experience（字段取自 jar 内示例）
+  e.custom({
+    type: 'farmersrespite:brewing',
+    base: { count: 1000, fluid: 'minecraft:water' },
+    cookingtime: 200,
+    experience: 0.35,
+    ingredients: [{ item: 'minecraft:glow_berries' }, { item: 'createcafe:coffee_fruit' }],
+    result: { count: 1000, fluid: 'farmersrespite:gamblers_tea' },
+  }).id('createdelightcore:brewing/gamblers_tea_from_water');
   e.recipes.create
     .mixing(Fluid.of('farmersrespite:dandelion_tea', 500), [
       Fluid.water(500),

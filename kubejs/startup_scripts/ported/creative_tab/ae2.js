@@ -2,7 +2,7 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('ae2:main', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     add([
       'createdelightcore:universal_press',
       'createdelightcore:bleak_electron_tube',
@@ -27,8 +27,8 @@ try {
   });
 
   StartupEvents.modifyCreativeTab('extendedae_plus:main', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
-    e.remove([
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    global.cdTabRemove(e, [
       'extendedae_plus:infinity_core',
       'extendedae_plus:infinity_biginteger_cell',
       'extendedae_plus:assembler_matrix_upload_core',
@@ -36,10 +36,10 @@ try {
       'extendedae_plus:assembler_matrix_crafter_plus',
       'extendedae_plus:assembler_matrix_pattern_plus',
       'extendedae_plus:entity_speed_ticker',
-      Item.of('extendedae_plus:entity_speed_card', '{"EAS:mult":2}'),
-      Item.of('extendedae_plus:entity_speed_card', '{"EAS:mult":4}'),
-      Item.of('extendedae_plus:entity_speed_card', '{"EAS:mult":8}'),
-      Item.of('extendedae_plus:entity_speed_card', '{"EAS:mult":16}'),
+      Item.of('extendedae_plus:entity_speed_card'),
+      Item.of('extendedae_plus:entity_speed_card'),
+      Item.of('extendedae_plus:entity_speed_card'),
+      Item.of('extendedae_plus:entity_speed_card'),
       'extendedae_plus:oblivion_singularity',
       'extendedae_plus:basic_core',
       'extendedae_plus:storage_core',

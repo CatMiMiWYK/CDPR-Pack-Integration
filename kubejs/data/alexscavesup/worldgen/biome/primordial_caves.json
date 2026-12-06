@@ -80,7 +80,9 @@
       "alexscavesup:flytrap"
     ],
     [],
-    [],
+    [
+      "alexscavesup:amber_monolith"
+    ],
     [
       "alexscavesup:pewen_tree",
       "alexscavesup:ancient_tree",

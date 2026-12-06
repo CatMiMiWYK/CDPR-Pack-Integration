@@ -12,13 +12,12 @@ ServerEvents.recipes((event) => {
   };
   run(['farmersdelight:rice', 'crabbersdelight:seafood_gumbo'], () => {
     e.recipes.farmersdelight
-      .cooking(
-        [
+      .cooking('meals', [
           '#crabbersdelight:lobster',
           '#crabbersdelight:shrimps',
-          '#c:vegetables/onion',
+          'farmersdelight:onion',
           'farmersdelight:rice',
-          '#c:cooked_pork',
+          '#c:foods/cooked_pork',
         ],
         'crabbersdelight:seafood_gumbo',
         1.0,

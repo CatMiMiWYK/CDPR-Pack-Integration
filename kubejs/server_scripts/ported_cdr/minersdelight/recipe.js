@@ -1,31 +1,27 @@
 ServerEvents.recipes((e) => {
   const { farmersdelight, kubejs } = e.recipes;
   remove_recipes_id(e, [
-    'miners_delight:string_from_gossypium',
-    'miners_delight:baked_squid',
-    'miners_delight:baked_squid_smoking',
-    'miners_delight:baked_squid_campfire',
-    'miners_delight:cutting/squid',
-    'miners_delight:cutting/glow_squid',
-    'miners_delight:baked_tentacles',
-    'miners_delight:baked_tentacles_campfire',
-    'miners_delight:baked_tentacles_smoking',
-    'miners_delight:cutting/baked_squid',
-    'miners_delight:vegan_hamburger',
+    'minersdelight:string_from_gossypium',
+    'minersdelight:baked_squid',
+    'minersdelight:baked_squid_smoking',
+    'minersdelight:baked_squid_campfire',
+    'minersdelight:cutting/squid',
+    'minersdelight:cutting/glow_squid',
+    'minersdelight:baked_tentacles',
+    'minersdelight:baked_tentacles_campfire',
+    'minersdelight:baked_tentacles_smoking',
+    'minersdelight:cutting/baked_squid',
+    'minersdelight:vegan_hamburger',
   ]);
-  farmersdelight
-    .cutting('miners_delight:gossypium', '#forge:shears', [
-      'kinetic_pixel:graycotton',
-      Item.of('kinetic_pixel:graycotton').withChance(0.25),
-    ])
-    .id('createdelightcore:cutting/graycotton_fd');
+  const graycottonCut = cutting(e, 'minersdelight:gossypium', ['kinetic_pixel:graycotton', CreateItem.of('kinetic_pixel:graycotton', 0.25)]);
+    if (graycottonCut) graycottonCut.id('createdelightcore:cutting/graycotton_fd');
   kubejs
-    .shapeless('miners_delight:vegan_hamburger', [
-      'some_assembly_required:burger_bun',
-      'miners_delight:vegan_patty',
-      '#forge:salad_ingredients/cabbage',
-      '#forge:vegetables/tomato',
-      '#forge:vegetables/onion',
+    .shapeless('minersdelight:vegan_hamburger', [
+      'someassemblyrequired:burger_bun',
+      'minersdelight:vegan_patty',
+      '#c:salad_ingredients/cabbage',
+      'farmersdelight:tomato',
+      'farmersdelight:onion',
     ])
     .id('createdelightcore:vegan_hamburger');
 });

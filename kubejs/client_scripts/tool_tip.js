@@ -53,7 +53,7 @@ ItemEvents.modifyTooltips((e) => {
     'createdelightcore:frost_lily_cluster',
     'createdelightcore:lightning_lily_cluster',
     'createdelightcore:quality_absorber',
-    'createdelightcore:life_matter_extractor',
+    'createdelightcore:life_matter_injector',
     'createdelightcore:life_matter',
     'createdelightcore:quality_harvest_calibrator_tier_1',
     'createdelightcore:quality_harvest_calibrator_tier_2',

@@ -17,7 +17,7 @@ ServerEvents.recipes((e) => {
 
   create
     .compacting(
-      'alexscaves:block_of_chocolate',
+      'alexscavesup:block_of_chocolate',
       Fluid.of('create_confectionery:black_chocolate', 100)
     )
     .heatRequirement('cooled')
@@ -45,8 +45,8 @@ ServerEvents.recipes((e) => {
     const essence = `eclipticseasons:${season}_greenhouse_essence`;
     create
       .sequenced_assembly(`2x ${essence}`, essence, [
-        create.deploying(essence, [essence, 'create:blaze_burner']),
-        create.deploying(essence, [essence, 'createdelightcore:snowman_cooler']),
+        cd_deploy(essence, [essence, 'create:blaze_burner']),
+        cd_deploy(essence, [essence, 'createdelightcore:snowman_cooler']),
         create.filling(essence, [essence, Fluid.of('create_enchantment_industry:experience', 250)]),
       ])
       .loops(1)

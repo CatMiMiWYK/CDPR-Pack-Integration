@@ -15,16 +15,16 @@ ServerEvents.recipes((e) => {
   combination(
     e,
     [
-      'some_assembly_required:bread_slice',
+      'someassemblyrequired:bread_slice',
       'trailandtales_delight:cheese_slice',
-      'some_assembly_required:bread_slice',
+      'someassemblyrequired:bread_slice',
     ],
     'refurbished_furniture:cheese_sandwich',
     1
   );
   combination(
     e,
-    ['some_assembly_required:toasted_bread_slice', 'culturaldelights:cut_avocado'],
+    ['someassemblyrequired:toasted_bread_slice', 'culturaldelights:cut_avocado'],
     'culturaldelights:avocado_toast',
     1
   );

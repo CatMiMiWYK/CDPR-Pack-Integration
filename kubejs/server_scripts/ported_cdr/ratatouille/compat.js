@@ -36,7 +36,7 @@ ServerEvents.recipes((e) => {
     .mixing('ratatouille:salty_dough', [
       'bakeries:flour',
       'vintagedelight:salt_dust',
-      FluidIngredients('neoforge:egg_yolk', 50),
+      FluidIngredients('c:egg_yolk', 50),
     ])
     .id('createdelightcore:mixing/salty_dough');
 });

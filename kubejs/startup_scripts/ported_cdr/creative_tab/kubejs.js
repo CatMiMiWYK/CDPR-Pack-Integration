@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('kubejs:tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'createdelightcore:fire_dragonsteel_armorplate',
     'createdelightcore:ice_dragonsteel_armorplate',
     'createdelightcore:lightning_dragonsteel_armorplate',
@@ -146,7 +146,7 @@ StartupEvents.modifyCreativeTab('kubejs:tab', (e) => {
     'createdelightcore:sky_steel_casing',
     'createdelightcore:electrolyzer',
     'createdelightcore:universal_press',
-    'createdelightcore:life_matter_extractor',
+    'createdelightcore:life_matter_injector',
     'createdelightcore:dread_heart',
     'createdelightcore:devil_eye',
     'createdelightcore:demonic_codex',

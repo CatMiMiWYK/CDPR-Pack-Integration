@@ -2,7 +2,7 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('megacells:tab', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     add([
       'createdelightcore:sky_stone_paste',
       'createdelightcore:initial_processing_of_printed_accumulation_processor',
@@ -14,7 +14,7 @@ try {
       'createdelightcore:unformed_mega_item_cell_housing',
       'createdelightcore:unformed_mega_fluid_cell_housing',
     ]);
-    e.remove([
+    global.cdTabRemove(e, [
       'megacells:mega_interface',
       'megacells:mega_pattern_provider',
       'megacells:cable_mega_interface',

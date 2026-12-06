@@ -1,5 +1,5 @@
 ServerEvents.tags('item', (e) => {
-  e.add('neoforge:bars/chocolate', [
+  e.add('c:bars/chocolate', [
     'create_confectionery:bar_of_white_chocolate',
     'create_confectionery:bar_of_ruby_chocolate',
     'create_confectionery:bar_of_black_chocolate',
@@ -79,15 +79,14 @@ ServerEvents.recipes((e) => {
     ])
     .heated()
     .id('createdelightcore:mixing/hot_cocoa');
-  e.recipes.farmersrespite
-    .brewing(
-      { fluid: 'minecraft:milk', count: 1000 },
-      ['ratatouille:cocoa_powder', 'minecraft:sugar'],
-      { fluid: 'farmersrespite:hot_cocoa', count: 1000 },
-      200,
-      0.35
-    )
-    .id('createdelightcore:brewing/hot_cocoa_from_milk');
+  e.custom({
+    type: 'farmersrespite:brewing',
+    base: { count: 1000, fluid: 'minecraft:milk' },
+    cookingtime: 200,
+    experience: 0.35,
+    ingredients: [{ item: 'ratatouille:cocoa_powder' }, { item: 'minecraft:sugar' }],
+    result: { count: 1000, fluid: 'farmersrespite:hot_cocoa' },
+  }).id('createdelightcore:brewing/hot_cocoa_from_milk');
   // 巧克力
   create
     .mixing(Fluid.of('create:chocolate', 250), [
@@ -192,7 +191,7 @@ ServerEvents.recipes((e) => {
   );
   threshing(e, 'ratatouille:dried_cocoa_beans', [
     '2x ratatouille:dried_cocoa_nibs',
-    Item.of('2x ratatouille:dried_cocoa_nibs').withChance(0.5),
+    '2x ratatouille:dried_cocoa_nibs',
     'createaddition:biomass',
   ]);
 });

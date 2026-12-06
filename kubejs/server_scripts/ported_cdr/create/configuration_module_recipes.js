@@ -3,13 +3,15 @@ ServerEvents.recipes((event) => {
 
   const moduleStack = (item, mode, target, charge, chargeCost) =>
     Item.of(item, {
-      Mode: mode,
-      Target: target,
-      Charge: charge,
-      ChargeCost: chargeCost,
-      MaxCharge: 64,
-      Tier: 0,
-      DataVersion: 1,
+      'minecraft:custom_data': {
+        Mode: mode,
+        Target: target,
+        Charge: charge,
+        ChargeCost: chargeCost,
+        MaxCharge: 64,
+        Tier: 0,
+        DataVersion: 1,
+      },
     });
 
   minecraft

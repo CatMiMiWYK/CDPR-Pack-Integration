@@ -10,17 +10,20 @@ ServerEvents.recipes((event) => {
       console.warn('[CDR增量跳过] ' + err);
     }
   };
+  const refillModule = (module, requirements, charge, id) => {
+    e.custom({
+      type: 'createdelightcore:configuration_module_refill',
+      category: 'misc',
+      module: { item: module },
+      ingredients: requirements.map(([item, count]) => ({ ingredient: { item: item }, count: count })),
+      charge: charge
+    }).id(id);
+  };
   run(
     ['createdelightcore:control_configuration_module', 'createdelightcore:brass_control_component'],
-    () => {
-      e.recipes.createdelightcore
-        .configuration_module_refill(
-          'createdelightcore:control_configuration_module',
-          ['createdelightcore:brass_control_component'],
-          4
-        )
-        .id('createdelightcore:control_configuration_module_refill');
-    }
+    () => refillModule('createdelightcore:control_configuration_module',
+      [['createdelightcore:brass_control_component', 1]], 4,
+      'createdelightcore:control_configuration_module_refill')
   );
   run(
     [
@@ -28,57 +31,33 @@ ServerEvents.recipes((event) => {
       'createdelightcore:copper_fluid_component',
       'createdelightcore:sealed_joint_component',
     ],
-    () => {
-      e.recipes.createdelightcore
-        .configuration_module_refill(
-          'createdelightcore:fluid_configuration_module',
-          ['createdelightcore:copper_fluid_component', 'createdelightcore:sealed_joint_component'],
-          8
-        )
-        .id('createdelightcore:fluid_configuration_module_refill');
-    }
+    () => refillModule('createdelightcore:fluid_configuration_module',
+      [['createdelightcore:copper_fluid_component', 1], ['createdelightcore:sealed_joint_component', 1]], 8,
+      'createdelightcore:fluid_configuration_module_refill')
   );
   run(
     [
       'createdelightcore:kinetic_configuration_module',
       'createdelightcore:kinetic_transmission_component',
     ],
-    () => {
-      e.recipes.createdelightcore
-        .configuration_module_refill(
-          'createdelightcore:kinetic_configuration_module',
-          ['createdelightcore:kinetic_transmission_component'],
-          4
-        )
-        .id('createdelightcore:kinetic_configuration_module_refill');
-    }
+    () => refillModule('createdelightcore:kinetic_configuration_module',
+      [['createdelightcore:kinetic_transmission_component', 1]], 4,
+      'createdelightcore:kinetic_configuration_module_refill')
   );
   run(
     ['createdelightcore:logistics_configuration_module', 'createdelightcore:logic_component'],
-    () => {
-      e.recipes.createdelightcore
-        .configuration_module_refill(
-          'createdelightcore:logistics_configuration_module',
-          ['createdelightcore:logic_component'],
-          4
-        )
-        .id('createdelightcore:logistics_configuration_module_refill');
-    }
+    () => refillModule('createdelightcore:logistics_configuration_module',
+      [['createdelightcore:logic_component', 1]], 4,
+      'createdelightcore:logistics_configuration_module_refill')
   );
   run(
     [
       'createdelightcore:structural_configuration_module',
       'createdelightcore:andesite_structure_component',
     ],
-    () => {
-      e.recipes.createdelightcore
-        .configuration_module_refill(
-          'createdelightcore:structural_configuration_module',
-          ['createdelightcore:andesite_structure_component'],
-          4
-        )
-        .id('createdelightcore:structural_configuration_module_refill');
-    }
+    () => refillModule('createdelightcore:structural_configuration_module',
+      [['createdelightcore:andesite_structure_component', 1]], 4,
+      'createdelightcore:structural_configuration_module_refill')
   );
 });
 

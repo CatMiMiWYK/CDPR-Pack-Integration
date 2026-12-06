@@ -28,7 +28,7 @@ ServerEvents.tags('item', (e) => {
     'alexscavesup:fiddlehead',
   ]);
   add('eclipticseasons:crops/spring_autumn', [
-    'festival_delicacies:greenonion_seeds',
+    'dumplings_delight:greenonion_seeds',
     'frycooks_delight:canola_seeds',
     'vintagedelight:cucumber_seeds',
     'festival_delicacies:eggplant_seeds',
@@ -36,7 +36,7 @@ ServerEvents.tags('item', (e) => {
     'neapolitan:strawberry_pips',
     'createdelightcore:adzuki_beans_seed',
   ]);
-  add('eclipticseasons:crops/spring_autumn_winter', ['festival_delicacies:chinese_cabbage_seeds']);
+  add('eclipticseasons:crops/spring_autumn_winter', ['dumplings_delight:chinese_cabbage_seeds']);
   add('eclipticseasons:crops/spring_summer_autumn', [
     'festival_delicacies:garlic_chive_seeds',
     'createdelightcore:artemisia_argyi_seed',
@@ -79,9 +79,9 @@ ServerEvents.tags('item', (e) => {
     'culturaldelights:corn_kernels',
     'culturaldelights:eggplant_seeds',
     'vintagedelight:cucumber_seeds',
-    'festival_delicacies:chinese_cabbage_seeds',
+    'dumplings_delight:chinese_cabbage_seeds',
     'festival_delicacies:garlic',
-    'festival_delicacies:greenonion_seeds',
+    'dumplings_delight:greenonion_seeds',
     'festival_delicacies:eggplant_seeds',
     'festival_delicacies:fennel_seeds',
     'createdelightcore:artemisia_argyi_seed',

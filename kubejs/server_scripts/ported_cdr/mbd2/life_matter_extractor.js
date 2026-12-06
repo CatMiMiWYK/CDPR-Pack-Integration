@@ -1,7 +1,7 @@
 const LIFE_MATTER_EXTRACTOR_INTERVAL = 200;
 const LIFE_MATTER_EXTRACTOR_MAX_BATCH = 8;
 
-MBDMachineEvents.onTick('createdelightcore:life_matter_extractor', (e) => {
+MBDMachineEvents.onTick('createdelightcore:life_matter_injector', (e) => {
   const { machine } = e.event;
   if (machine.level.time % LIFE_MATTER_EXTRACTOR_INTERVAL != 0) return;
 

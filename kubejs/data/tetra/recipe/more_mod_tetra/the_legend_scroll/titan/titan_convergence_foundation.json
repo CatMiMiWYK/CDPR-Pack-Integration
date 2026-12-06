@@ -25,24 +25,31 @@
     }
   ],
   "result": {
-    "item": "tetra:scroll_rolled",
     "count": 1,
-    "nbt": {
-      "BlockEntityTag": {
-        "data": [
-          {
-            "key": "shared/titan_convergence_foundation",
-            "schematics": [
-              "tetra:shared/the_legend_scroll_of_earth_titan",
-              "tetra:shared/the_legend_scroll_of_ocean_titan",
-              "tetra:shared/the_legend_scroll_of_sky_titan"
-            ],
-            "intricate": true,
-            "material": 3,
-            "ribbon": "D8B44A",
-            "glyphs": [3, 8, 1, 4]
-          }
-        ]
+    "id": "tetra:scroll_rolled",
+    "components": {
+      "minecraft:custom_data": {
+        "BlockEntityTag": {
+          "data": [
+            {
+              "key": "shared/titan_convergence_foundation",
+              "schematics": [
+                "tetra:shared/the_legend_scroll_of_earth_titan",
+                "tetra:shared/the_legend_scroll_of_ocean_titan",
+                "tetra:shared/the_legend_scroll_of_sky_titan"
+              ],
+              "intricate": true,
+              "material": 3,
+              "ribbon": "D8B44A",
+              "glyphs": [
+                3,
+                8,
+                1,
+                4
+              ]
+            }
+          ]
+        }
       }
     }
   }

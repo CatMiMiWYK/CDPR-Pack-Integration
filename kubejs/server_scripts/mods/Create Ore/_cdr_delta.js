@@ -170,12 +170,12 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.create.crushing(
         [
-          Item.of('create:crushed_raw_copper').withChance(0.75),
-          Item.of('create:crushed_raw_tin').withChance(0.75),
-          Item.of('minecraft:coal').withChance(0.6),
-          Item.of('create:crushed_raw_iron').withChance(0.5),
-          Item.of('create:crushed_raw_zinc').withChance(0.5),
-          Item.of('minecraft:redstone', 4).withChance(0.3),
+          CreateItem.of('create:crushed_raw_copper', 0.75),
+          CreateItem.of('create:crushed_raw_tin', 0.75),
+          CreateItem.of('minecraft:coal', 0.6),
+          CreateItem.of('create:crushed_raw_iron', 0.5),
+          CreateItem.of('create:crushed_raw_zinc', 0.5),
+          CreateItem.of('4x minecraft:redstone', 0.3),
         ],
         ['createdelightcore:overworld_metal_ore_cluster']
       );
@@ -194,12 +194,12 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.vintageimprovements.vibrating(
         [
-          Item.of('createoreexcavation:raw_redstone').withChance(0.75),
-          Item.of('minecraft:raw_iron').withChance(0.6),
-          Item.of('create:raw_zinc').withChance(0.6),
-          Item.of('minecraft:coal').withChance(0.5),
-          Item.of('minecraft:raw_copper').withChance(0.25),
-          Item.of('createdelightcore:raw_tin').withChance(0.25),
+          CreateItem.of('createoreexcavation:raw_redstone', 0.75),
+          CreateItem.of('minecraft:raw_iron', 0.6),
+          CreateItem.of('create:raw_zinc', 0.6),
+          CreateItem.of('minecraft:coal', 0.5),
+          CreateItem.of('minecraft:raw_copper', 0.25),
+          CreateItem.of('createdelightcore:raw_tin', 0.25),
         ],
         ['createdelightcore:overworld_metal_ore_cluster']
       );
@@ -208,11 +208,11 @@ ServerEvents.recipes((event) => {
   run(['createdelightcore:overworld_metal_ore_cluster', 'ae2:matter_ball'], () => {
     e.recipes.vintageimprovements.vacuumizing(
       [
-        Item.of('4x create:veridium').withChance(0.5),
-        Item.of('4x create:asurine').withChance(0.5),
-        Item.of('4x create:crimsite').withChance(0.5),
-        Item.of('4x create:scoria').withChance(0.25),
-        Item.of('4x create:ochrum').withChance(0.2),
+        CreateItem.of('4x create:veridium', 0.5),
+        CreateItem.of('4x create:asurine', 0.5),
+        CreateItem.of('4x create:crimsite', 0.5),
+        CreateItem.of('4x create:scoria', 0.25),
+        CreateItem.of('4x create:ochrum', 0.2),
       ],
       ['createdelightcore:overworld_metal_ore_cluster', 'ae2:matter_ball']
     );
@@ -229,11 +229,11 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.create.crushing(
         [
-          Item.of('create:crushed_raw_silver').withChance(0.5),
-          Item.of('create:crushed_raw_gold').withChance(0.5),
-          Item.of('minecraft:lapis_lazuli', 4).withChance(0.4),
-          Item.of('minecraft:emerald').withChance(0.2),
-          Item.of('minecraft:diamond').withChance(0.1),
+          CreateItem.of('create:crushed_raw_silver', 0.5),
+          CreateItem.of('create:crushed_raw_gold', 0.5),
+          CreateItem.of('4x minecraft:lapis_lazuli', 0.4),
+          CreateItem.of('minecraft:emerald', 0.2),
+          CreateItem.of('minecraft:diamond', 0.1),
         ],
         ['createdelightcore:overworld_noble_metal_ore_cluster']
       );
@@ -251,11 +251,11 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.vintageimprovements.vibrating(
         [
-          Item.of('createoreexcavation:raw_diamond').withChance(0.2),
-          Item.of('createoreexcavation:raw_emerald').withChance(0.3),
-          Item.of('minecraft:lapis_lazuli', 4).withChance(0.4),
-          Item.of('iceandfire:raw_silver').withChance(0.25),
-          Item.of('minecraft:raw_gold').withChance(0.25),
+          CreateItem.of('createoreexcavation:raw_diamond', 0.2),
+          CreateItem.of('createoreexcavation:raw_emerald', 0.3),
+          CreateItem.of('4x minecraft:lapis_lazuli', 0.4),
+          CreateItem.of('iceandfire:raw_silver', 0.25),
+          CreateItem.of('minecraft:raw_gold', 0.25),
         ],
         ['createdelightcore:overworld_noble_metal_ore_cluster']
       );
@@ -272,10 +272,10 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.create.crushing(
         [
-          Item.of('minecraft:quartz').withChance(0.75),
-          Item.of('minecraft:gold_nugget', 3).withChance(0.5),
-          Item.of('createmetallurgy:crushed_raw_tungsten').withChance(0.3),
-          Item.of('minecraft:netherite_scrap').withChance(0.05),
+          CreateItem.of('minecraft:quartz', 0.75),
+          CreateItem.of('3x minecraft:gold_nugget', 0.5),
+          CreateItem.of('createmetallurgy:crushed_raw_tungsten', 0.3),
+          CreateItem.of('minecraft:netherite_scrap', 0.05),
         ],
         ['createdelightcore:nether_ore_cluster']
       );
@@ -292,10 +292,10 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.vintageimprovements.vibrating(
         [
-          Item.of('createmetallurgy:raw_tungsten').withChance(0.5),
-          Item.of('minecraft:ancient_debris').withChance(0.3),
-          Item.of('minecraft:quartz').withChance(0.25),
-          Item.of('minecraft:gold_nugget', 3).withChance(0.25),
+          CreateItem.of('createmetallurgy:raw_tungsten', 0.5),
+          CreateItem.of('minecraft:ancient_debris', 0.3),
+          CreateItem.of('minecraft:quartz', 0.25),
+          CreateItem.of('3x minecraft:gold_nugget', 0.25),
         ],
         ['createdelightcore:nether_ore_cluster']
       );
@@ -317,9 +317,9 @@ ServerEvents.recipes((event) => {
           Item.of('create:crushed_raw_zinc', 2),
           Item.of('northstar:rutile_concentrate'),
           Item.of('minecraft:glowstone_dust'),
-          Item.of('minecraft:lapis_lazuli', 4).withChance(0.5),
-          Item.of('minecraft:redstone', 2).withChance(0.5),
-          Item.of('northstar:lunar_sapphire_shard').withChance(0.1),
+          CreateItem.of('4x minecraft:lapis_lazuli', 0.5),
+          CreateItem.of('2x minecraft:redstone', 0.5),
+          CreateItem.of('northstar:lunar_sapphire_shard', 0.1),
         ],
         ['createdelightcore:moon_ore_cluster']
       );
@@ -341,9 +341,9 @@ ServerEvents.recipes((event) => {
           Item.of('create:raw_zinc'),
           Item.of('northstar:rutile_concentrate'),
           Item.of('northstar:raw_glowstone_ore'),
-          Item.of('minecraft:lapis_lazuli', 2).withChance(0.5),
-          Item.of('createoreexcavation:raw_redstone').withChance(0.2),
-          Item.of('northstar:lunar_sapphire_shard').withChance(0.3),
+          CreateItem.of('2x minecraft:lapis_lazuli', 0.5),
+          CreateItem.of('createoreexcavation:raw_redstone', 0.2),
+          CreateItem.of('northstar:lunar_sapphire_shard', 0.3),
         ],
         ['createdelightcore:moon_ore_cluster']
       );
@@ -365,11 +365,11 @@ ServerEvents.recipes((event) => {
         [
           Item.of('create:crushed_raw_iron', 2),
           Item.of('minecraft:quartz', 2),
-          Item.of('northstar:raw_martian_iron_ore', 2).withChance(0.3),
-          Item.of('create:crushed_raw_zinc').withChance(0.4),
-          Item.of('create:crushed_raw_copper').withChance(0.5),
+          CreateItem.of('2x northstar:raw_martian_iron_ore', 0.3),
+          CreateItem.of('create:crushed_raw_zinc', 0.4),
+          CreateItem.of('create:crushed_raw_copper', 0.5),
           Item.of('minecraft:redstone', 2),
-          Item.of('createdelightcore:crushed_raw_titanium').withChance(0.2),
+          CreateItem.of('createdelightcore:crushed_raw_titanium', 0.2),
         ],
         ['createdelightcore:mars_ore_cluster']
       );
@@ -391,11 +391,11 @@ ServerEvents.recipes((event) => {
         [
           Item.of('minecraft:raw_iron'),
           Item.of('minecraft:quartz'),
-          Item.of('northstar:raw_martian_iron_ore', 2).withChance(0.4),
-          Item.of('create:raw_zinc').withChance(0.3),
-          Item.of('minecraft:raw_copper').withChance(0.4),
-          Item.of('createoreexcavation:raw_redstone').withChance(0.4),
-          Item.of('northstar:raw_titanium_ore').withChance(0.4),
+          CreateItem.of('2x northstar:raw_martian_iron_ore', 0.4),
+          CreateItem.of('create:raw_zinc', 0.3),
+          CreateItem.of('minecraft:raw_copper', 0.4),
+          CreateItem.of('createoreexcavation:raw_redstone', 0.4),
+          CreateItem.of('northstar:raw_titanium_ore', 0.4),
         ],
         ['createdelightcore:mars_ore_cluster']
       );
@@ -403,13 +403,13 @@ ServerEvents.recipes((event) => {
   );
   run(['minecraft:diamond', 'createdelightcore:mars_gemstone_cluster'], () => {
     // e.recipes.create.crushing([
-    //     Item.of("minecraft:diamond").withChance(0.2)
+    //     CreateItem.of("minecraft:diamond", 0.2)
     // ],
     //     ["createdelightcore:mars_gemstone_cluster"]);
   });
   run(['createoreexcavation:raw_diamond', 'createdelightcore:mars_gemstone_cluster'], () => {
     // e.recipes.vintageimprovements.vibrating([
-    //     Item.of("createoreexcavation:raw_diamond").withChance(0.4)
+    //     CreateItem.of("createoreexcavation:raw_diamond", 0.4)
     // ],
     //     ["createdelightcore:mars_gemstone_cluster"]);
   });
@@ -428,12 +428,12 @@ ServerEvents.recipes((event) => {
       e.recipes.create.crushing(
         [
           Item.of('minecraft:quartz', 3),
-          Item.of('create:crushed_raw_iron', 3).withChance(0.6),
+          CreateItem.of('3x create:crushed_raw_iron', 0.6),
           Item.of('createdelightcore:crushed_raw_titanium'),
-          Item.of('create:crushed_raw_gold', 2).withChance(0.75),
-          Item.of('create:crushed_raw_zinc').withChance(0.5),
-          Item.of('minecraft:redstone').withChance(0.5),
-          Item.of('minecraft:diamond').withChance(0.1),
+          CreateItem.of('2x create:crushed_raw_gold', 0.75),
+          CreateItem.of('create:crushed_raw_zinc', 0.5),
+          CreateItem.of('minecraft:redstone', 0.5),
+          CreateItem.of('minecraft:diamond', 0.1),
         ],
         ['createdelightcore:venus_ore_cluster']
       );
@@ -457,9 +457,9 @@ ServerEvents.recipes((event) => {
           Item.of('minecraft:raw_iron'),
           Item.of('northstar:raw_titanium_ore'),
           Item.of('minecraft:raw_gold'),
-          Item.of('create:raw_zinc').withChance(0.5),
-          Item.of('createoreexcavation:raw_redstone').withChance(0.25),
-          Item.of('createoreexcavation:raw_diamond').withChance(0.1),
+          CreateItem.of('create:raw_zinc', 0.5),
+          CreateItem.of('createoreexcavation:raw_redstone', 0.25),
+          CreateItem.of('createoreexcavation:raw_diamond', 0.1),
         ],
         ['createdelightcore:venus_ore_cluster']
       );
@@ -481,9 +481,9 @@ ServerEvents.recipes((event) => {
           Item.of('minecraft:redstone', 2),
           Item.of('minecraft:lapis_lazuli', 2),
           Item.of('minecraft:glowstone_dust'),
-          Item.of('createmetallurgy:crushed_raw_tungsten').withChance(0.8),
-          Item.of('create:crushed_raw_gold').withChance(0.5),
-          Item.of('createdelightcore:crushed_raw_titanium').withChance(0.3),
+          CreateItem.of('createmetallurgy:crushed_raw_tungsten', 0.8),
+          CreateItem.of('create:crushed_raw_gold', 0.5),
+          CreateItem.of('createdelightcore:crushed_raw_titanium', 0.3),
         ],
         ['createdelightcore:mercury_ore_cluster']
       );
@@ -502,12 +502,12 @@ ServerEvents.recipes((event) => {
     () => {
       e.recipes.vintageimprovements.vibrating(
         [
-          Item.of('createoreexcavation:raw_redstone').withChance(0.2),
+          CreateItem.of('createoreexcavation:raw_redstone', 0.2),
           Item.of('minecraft:lapis_lazuli'),
           Item.of('northstar:raw_glowstone_ore'),
           Item.of('createmetallurgy:raw_tungsten'),
-          Item.of('minecraft:raw_gold').withChance(0.75),
-          Item.of('northstar:raw_titanium_ore').withChance(0.5),
+          CreateItem.of('minecraft:raw_gold', 0.75),
+          CreateItem.of('northstar:raw_titanium_ore', 0.5),
         ],
         ['createdelightcore:mercury_ore_cluster']
       );

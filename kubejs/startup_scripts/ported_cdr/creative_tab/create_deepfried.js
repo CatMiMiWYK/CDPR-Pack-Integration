@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('create_deepfried:deepfried', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'create_deepfried:apple_slices',
     'create_deepfried:chicken_nuggets',
     'create_deepfried:fish_and_chips',

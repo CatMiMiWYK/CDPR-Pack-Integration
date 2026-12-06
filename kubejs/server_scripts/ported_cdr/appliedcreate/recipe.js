@@ -30,7 +30,7 @@ ServerEvents.recipes((e) => {
         A: 'create:brass_sheet',
         B: 'northstar:martian_steel_sheet',
         C: 'create:brass_casing',
-        D: 'expatternprovider:ex_pattern_provider',
+        D: 'extendedae:ex_pattern_provider',
         E: 'createdelightcore:mechanical_craft_encoder',
       }
     )

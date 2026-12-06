@@ -93,12 +93,12 @@ ServerEvents.recipes((e) => {
     let iner = 'createdelightcore:steel_fan';
     e.recipes.create
       .sequenced_assembly('createdelightcore:forge_steel_fan', iner, [
-        e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
+        cd_step_deploying(iner, iner, 'ae2:sky_dust'),
         e.recipes.create.filling(iner, [
           iner,
           Fluid.of('createdelightcore:molten_forged_steel', 90),
         ]),
-        e.recipes.create.pressing(iner, iner),
+        cd_step_pressing(iner, iner),
       ])
       .transitionalItem(iner)
       .loops(4)
@@ -108,12 +108,12 @@ ServerEvents.recipes((e) => {
     let iner = 'createdelightcore:forge_steel_fan';
     e.recipes.create
       .sequenced_assembly('createdelightcore:dragon_steel_fan', iner, [
-        e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
+        cd_step_deploying(iner, iner, 'ae2:sky_dust'),
         e.recipes.create.filling(iner, [
           iner,
           FluidIngredients('createdelightcore:molten_dragon_steel', 90),
         ]),
-        e.recipes.create.pressing(iner, iner),
+        cd_step_pressing(iner, iner),
       ])
       .transitionalItem(iner)
       .loops(4)
@@ -126,8 +126,8 @@ ServerEvents.recipes((e) => {
       'createdelightcore:alloy_electric_furnace',
       ['ABBBA', 'ACCCA', 'ADEDA', 'AFFFA', 'AAAAA'],
       {
-        A: '#forge:plates/steel',
-        B: '#forge:plates/bronze',
+        A: '#c:plates/steel',
+        B: '#c:plates/bronze',
         C: 'northstar:circuit',
         D: 'createmetallurgy:industrial_crucible',
         E: 'vintageimprovements:redstone_module',
@@ -135,30 +135,6 @@ ServerEvents.recipes((e) => {
       }
     )
     .id('createdelightcore:mechanical_crafting/alloy_electric_furnace');
-  e.recipes.kubejs
-    .shaped('createdelightcore:greenhouse_builder', ['ABA', 'CDC', 'ABA'], {
-      A: '#forge:glass/colorless',
-      B: 'create:iron_sheet',
-      C: 'create:andesite_casing',
-      D: 'create:schematicannon',
-    })
-    .id('createdelightcore:greenhouse_builder');
-  e.recipes.kubejs
-    .shaped('createdelightcore:sell_bin', ['ABA', 'ACA', 'AAA'], {
-      A: '#minecraft:planks',
-      B: '#forge:chests',
-      C: 'lightmanscurrency:trading_core',
-    })
-    .id('createdelightcore:sell_bin');
-  e.recipes.kubejs
-    .shaped('createdelightcore:life_matter_extractor', ['ABA', 'CDC', 'AEA'], {
-      A: 'create:brass_sheet',
-      B: 'create:brass_funnel',
-      C: 'create:brass_casing',
-      D: 'createdelightcore:quality_absorber',
-      E: 'vintageimprovements:centrifuge',
-    })
-    .id('createdelightcore:life_matter_extractor');
 
   e.recipes.create
     .mechanical_crafting(
@@ -167,9 +143,9 @@ ServerEvents.recipes((e) => {
       {
         A: 'createdelightcore:steel_casing',
         B: 'createdelightcore:magnetic_mechanism',
-        C: 'alexscaves:azure_neodymium_ingot',
-        D: 'alexscaves:scarlet_neodymium_ingot',
-        E: 'alexscaves:heart_of_iron',
+        C: 'alexscavesup:azure_neodymium_ingot',
+        D: 'alexscavesup:scarlet_neodymium_ingot',
+        E: 'alexscavesup:heart_of_iron',
         F: 'northstar:circuit',
       }
     )
@@ -180,7 +156,7 @@ ServerEvents.recipes((e) => {
       [' A A ', 'ABABA', ' ACA ', 'ABABA', ' A A '],
       {
         A: 'northstar:titanium_sheet',
-        B: '#forge:spring/over_1000',
+        B: '#c:spring/over_1000',
         C: 'vintageimprovements:centrifuge',
       }
     )
@@ -191,8 +167,8 @@ ServerEvents.recipes((e) => {
       ['AAAAA', 'ABCBA', 'ABCBA', 'AAAAA'],
       {
         A: 'create_new_age:reactor_casing',
-        B: 'alexscaves:uranium_rod',
-        C: 'alexscaves:fissile_core',
+        B: 'alexscavesup:uranium_rod',
+        C: 'alexscavesup:fissile_core',
       }
     )
     .id('createdelightcore:mechanical_crafting/fission_fuel_assembly');
@@ -203,19 +179,12 @@ ServerEvents.recipes((e) => {
       {
         A: 'create_new_age:reactor_casing',
         B: 'northstar:circuit',
-        C: 'alexscaves:fissile_core',
+        C: 'alexscavesup:fissile_core',
         D: 'northstar:advanced_circuit',
         E: 'vintageimprovements:redstone_module',
       }
     )
     .id('createdelightcore:mechanical_crafting/fission_reactor');
-  e.recipes.kubejs
-    .shaped('createdelightcore:order_deliverer_item', ['AB ', 'BC '], {
-      A: 'createdelightcore:unopened_order',
-      B: 'lightmanscurrency:trading_core',
-      C: '#forge:chests',
-    })
-    .id('createdelightcore:order_deliverer_item');
 
   let orderBoardCertificate = global.Order.reputation.getPermitIngredient('order_board');
   let supplyCommissionCertificate =
@@ -231,9 +200,9 @@ ServerEvents.recipes((e) => {
       C: 'create:sturdy_sheet',
       D: 'minecraft:cartography_table',
       E: 'lightmanscurrency:trading_core',
-      F: supplyCommissionCertificate,
+      F: 'createdelightcore:order_reputation_certificate',
     })
-    .keepIngredient(supplyCommissionCertificate)
+    .keepIngredient('createdelightcore:order_reputation_certificate')
     .id('createdelightcore:supply_commission_table');
 
   e.recipes.kubejs
@@ -243,9 +212,9 @@ ServerEvents.recipes((e) => {
       C: 'create:packager',
       D: 'create:clipboard',
       E: 'create:redstone_link',
-      F: orderRequesterCertificate,
+      F: 'createdelightcore:order_reputation_certificate',
     })
-    .keepIngredient(orderRequesterCertificate)
+    .keepIngredient('createdelightcore:order_reputation_certificate')
     .id('createdelightcore:order_requester');
 
   e.recipes.kubejs
@@ -255,22 +224,23 @@ ServerEvents.recipes((e) => {
       C: 'minecraft:item_frame',
       D: 'create:stock_link',
       E: 'lightmanscurrency:trading_core',
-      F: orderBoardCertificate,
+      F: 'createdelightcore:order_reputation_certificate',
     })
-    .keepIngredient(orderBoardCertificate)
+    .keepIngredient('createdelightcore:order_reputation_certificate')
     .id('createdelightcore:order_board');
 
-  e.recipes.kubejs
-    .shaped('createdelightcore:order_submission_port', ['FBA', 'CDC', 'AEA'], {
+  if (cd_item_ok('createdelightcore:order_submission_port'))
+    e.recipes.kubejs
+      .shaped('createdelightcore:order_submission_port', ['FBA', 'CDC', 'AEA'], {
       A: 'create:brass_sheet',
       B: 'create:packager',
       C: 'create:brass_funnel',
       D: 'createdelightcore:order_deliverer_item',
-      E: 'lightmanscurrency:trading_core',
-      F: orderSubmissionCertificate,
-    })
-    .keepIngredient(orderSubmissionCertificate)
-    .id('createdelightcore:order_submission_port');
+        E: 'lightmanscurrency:trading_core',
+        F: 'createdelightcore:order_reputation_certificate',
+      })
+      .keepIngredient('createdelightcore:order_reputation_certificate')
+      .id('createdelightcore:order_submission_port');
   // e.recipes.kubejs.shapeless(
   //     "createdelightcore:contract_executor",
   //     [
@@ -279,18 +249,6 @@ ServerEvents.recipes((e) => {
   //     ]
   // ).id("createdelightcore:contract_executor")
 
-  e.recipes.create
-    .mechanical_crafting(
-      'createdelightcore:mechanical_craft_encoder',
-      ['AABAA', 'ABCBA', 'BCDCB', 'ABCBA', 'AABAA'],
-      {
-        A: 'create:brass_sheet',
-        B: 'quark:crafter',
-        C: 'create:brass_casing',
-        D: 'create:factory_gauge',
-      }
-    )
-    .id('createdelightcore:mechanical_crafting/mechanical_craft_encoder');
 
   e.recipes.create
     .item_application('createdelightcore:fission_reactor_controller', [

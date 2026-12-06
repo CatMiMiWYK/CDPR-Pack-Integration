@@ -1,3 +1,3 @@
 StartupEvents.modifyCreativeTab('sophisticatedcore:main', (e) => {
-  e.remove('sophisticatedcore:xp_bucket');
+  global.cdTabRemove(e, 'sophisticatedcore:xp_bucket');
 });

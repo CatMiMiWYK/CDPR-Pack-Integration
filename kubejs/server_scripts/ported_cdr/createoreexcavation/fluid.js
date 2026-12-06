@@ -25,7 +25,7 @@ ServerEvents.recipes((e) => {
 });
 
 ServerEvents.tags('minecraft:worldgen/biome', (e) => {
-  e.add('createdelightcore:has_cocoa_liquor', ['alexscaves:candy_cavity']);
+  e.add('createdelightcore:has_cocoa_liquor', ['alexscavesup:candy_cavity']);
   e.add('createdelightcore:has_honey', [
     'the_bumblezone:crystal_canyon',
     'the_bumblezone:floral_meadow',

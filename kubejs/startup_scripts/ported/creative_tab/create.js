@@ -2,7 +2,7 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('create:base', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     add(['create:chocolate_bucket', 'create:honey_bucket']);
   });
 } catch (err) {

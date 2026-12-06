@@ -9,7 +9,7 @@ StartupEvents.postInit((e) => {
 
   global.CDStartupJavaClasses.$CustomPortalBuilder
     .beginPortal() //开始构建自定义传送门
-    ['frameBlock(net.minecraft.resources.ResourceLocation)']('alexscaves:candy_cane_block') //传送门的框架方块
+    ['frameBlock(net.minecraft.resources.ResourceLocation)']('alexscavesup:candy_cane_block') //传送门的框架方块
     .destDimID('createdelightcore:candy_cavity_dimension') //传送维度
     .lightWithFluid('create_confectionery:caramel')
     .tintColor(216, 131, 51) // 传送门的RGB颜色

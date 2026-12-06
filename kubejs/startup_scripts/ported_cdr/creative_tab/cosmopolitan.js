@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('cosmopolitan:tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'cosmopolitan:chorus_fruit_popsicle',
     'cosmopolitan:bagel',
     'cosmopolitan:sugarcane_pieces',

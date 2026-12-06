@@ -11,7 +11,7 @@ ServerEvents.recipes((event) => {
     }
   };
   run(['minecraft:bread', 'bakeries:whole_wheat_dough'], () => {
-    e.recipes.minecraft.smoking('minecraft:bread', 'bakeries:whole_wheat_dough', 0.7, 100);
+    e.recipes.minecraft.smoking(Item.of('minecraft:bread'), 'bakeries:whole_wheat_dough', 0.7, 100);
   });
   run(['minecraft:bread', 'minecraft:wheat'], () => {
     e.recipes.kubejs

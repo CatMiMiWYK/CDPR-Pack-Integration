@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('brewinandchewin:brewinandchewin', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'brewinandchewin:kimchi',
     'brewinandchewin:pizza_slice',
     'brewinandchewin:quiche',

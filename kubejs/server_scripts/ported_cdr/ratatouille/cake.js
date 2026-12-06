@@ -21,8 +21,8 @@ ServerEvents.recipes((e) => {
   // 肉酱配方修改
   e.recipes.create
     .mixing(Fluid.of('luncheonmeatsdelight:flesh_mud', 250), [
-      '#forge:meat/raw',
-      '#forge:salt',
+      '#c:meat/raw',
+      '#c:salt',
       'bakeries:flour',
     ])
     .id('createdelightcore:mixing/mince_meat');
@@ -31,8 +31,8 @@ ServerEvents.recipes((e) => {
   baking(e, 'ratatouille:cake_mold_filled', 'ratatouille:cake_mold_baked', 1, 'food', 600);
   e.recipes.create
     .mixing(Fluid.of('createdelightcore:cake_batter', 1000), [
-      FluidIngredients('neoforge:milk', 250),
-      FluidIngredients('neoforge:egg_yolk', 250),
+      FluidIngredients('c:milk', 250),
+      FluidIngredients('c:egg_yolk', 250),
       '2x bakeries:flour',
       'minecraft:sugar',
     ])
@@ -56,7 +56,7 @@ ServerEvents.recipes((e) => {
         'ratatouille:cake_base',
         Fluid.of('createdelightcore:espresso_fluid', 1000),
       ]),
-      e.recipes.create.deploying('ratatouille:cake_base', [
+      cd_deploy('ratatouille:cake_base', [
         'ratatouille:cake_base',
         'createcafe:roasted_coffee_beans',
       ]),
@@ -68,9 +68,9 @@ ServerEvents.recipes((e) => {
   e.recipes.create
     .sequenced_assembly('mynethersdelight:magma_cake_block', 'ratatouille:cake_base', [
       e.recipes.create.filling(iner, [iner, Fluid.lava(250)]),
-      e.recipes.create.deploying(iner, [iner, 'minecraft:gunpowder']),
-      e.recipes.create.deploying([iner, 'minecraft:bucket'], [iner, 'mynethersdelight:hot_cream']),
-      e.recipes.create.deploying(iner, [iner, 'minecraft:magma_cream']),
+      cd_step_deploying(iner, iner, 'minecraft:gunpowder'),
+      cd_deploy([iner, 'minecraft:bucket'], [iner, 'mynethersdelight:hot_cream']),
+      cd_step_deploying(iner, iner, 'minecraft:magma_cream'),
     ])
     .transitionalItem(iner)
     .loops(1)

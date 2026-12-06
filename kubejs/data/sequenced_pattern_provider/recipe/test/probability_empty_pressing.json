@@ -7,11 +7,15 @@
   "results": [
     {
       "chance": 1.0,
-      "id": "minecraft:nether_star"
+      "item": {
+        "id": "minecraft:nether_star"
+      }
     },
     {
       "chance": 1.0,
-      "id": "minecraft:air"
+      "item": {
+        "id": "minecraft:air"
+      }
     }
   ],
   "sequence": [

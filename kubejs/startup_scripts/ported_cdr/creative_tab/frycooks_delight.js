@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('frycooks_delight:frycooks_delight_tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'frycooks_delight:burnt_morsel',
     'frycooks_delight:canola_oil',
     'frycooks_delight:fried_fish_slice',

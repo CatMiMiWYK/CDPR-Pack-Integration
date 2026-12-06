@@ -14,9 +14,9 @@ ServerEvents.recipes((e) => {
     'dungeonsdelight:gunk',
     [
       'dungeonsdelight:wormroot_tendrils',
-      Item.of('dungeonsdelight:wormroot_tendrils').withChance(0.5),
+      CreateItem.of('dungeonsdelight:wormroot_tendrils', 0.5),
       'farmersdelight:straw',
-      Item.of('2x minecraft:slime_ball').withChance(0.4),
+      CreateItem.of('2x minecraft:slime_ball', 0.4),
     ],
     400
   );
@@ -29,33 +29,30 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:monster_cooking/misc/snifferwurst');
 
   // 怪物烹饪配方（原为 kubejs/data/dungeonsdelight/recipes/monster_cooking/ 下的数据包配方）
-  e.recipes.dungeonsdelight
-    .monster_cooking(
-      'dungeonsdelight:bloody_mary',
-      [
-        'dungeonsdelight:gritty_flesh',
-        'dungeonsdelight:gritty_flesh',
-        '#createdelightcore:silverfish_meat',
-        '#forge:crops/cabbage',
-      ],
-      200,
-      1.0,
-      'drinks'
-    )
-    .id('dungeonsdelight:monster_cooking/drinks/bloody_mary');
-  e.recipes.dungeonsdelight
-    .monster_cooking(
-      'dungeonsdelight:silverfish_fried_rice',
-      [
-        '#createdelightcore:silverfish_meat',
-        'minecraft:carrot',
-        '#forge:crops/cabbage',
-        'farmersdelight:rice',
-        '#forge:cooked_eggs',
-      ],
-      200,
-      1.0,
-      'meals'
-    )
-    .id('dungeonsdelight:monster_cooking/meals/silverfish_fried_rice');
+  // 1.21 的 monster_cooking 没有 cookingtime；用 JSON 直写（字段取自 jar 内示例）
+  e.custom({
+    type: 'dungeonsdelight:monster_cooking',
+    experience: 1.0,
+    ingredients: [
+      { item: 'dungeonsdelight:gritty_flesh' },
+      { item: 'dungeonsdelight:gritty_flesh' },
+      { tag: 'createdelightcore:silverfish_meat' },
+      { tag: 'c:crops/cabbage' },
+    ],
+    recipe_book_tab: 'monster_drinks',
+    result: { id: 'dungeonsdelight:bloody_mary', count: 1 },
+  }).id('dungeonsdelight:monster_cooking/drinks/bloody_mary');
+  e.custom({
+    type: 'dungeonsdelight:monster_cooking',
+    experience: 1.0,
+    ingredients: [
+      { tag: 'createdelightcore:silverfish_meat' },
+      { item: 'minecraft:carrot' },
+      { tag: 'c:crops/cabbage' },
+      { item: 'farmersdelight:rice' },
+      { tag: 'c:cooked_eggs' },
+    ],
+    recipe_book_tab: 'monster_meals',
+    result: { id: 'dungeonsdelight:silverfish_fried_rice', count: 1 },
+  }).id('dungeonsdelight:monster_cooking/meals/silverfish_fried_rice');
 });

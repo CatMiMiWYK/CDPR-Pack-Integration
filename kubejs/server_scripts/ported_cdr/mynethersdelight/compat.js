@@ -5,18 +5,18 @@ ServerEvents.recipes((e) => {
   ]);
   cutting(e, 'mynethersdelight:ghasta', [
     'mynethersdelight:ghasmati',
-    Item.of('mynethersdelight:ghasmati').withChance(0.05),
+    CreateItem.of('mynethersdelight:ghasmati', 0.05),
   ]);
   cutting(e, 'mynethersdelight:strider_slice', [
     '2x mynethersdelight:minced_strider',
     'minecraft:string',
-    Item.of('minecraft:string', 2).withChance(0.5),
+    CreateItem.of('2x minecraft:string', 0.5),
   ]);
 });
 
 BlockEvents.rightClicked((e) => {
   const { player, block } = e;
-  if (player.mainHandItem.hasTag('neoforge:tools/knives')) {
+  if (player.mainHandItem.hasTag('c:tools/knives')) {
     if (block.id === 'mynethersdelight:bread_loaf_block') {
       let prop = block.properties;
       let bites = parseInt(prop.get('bites'));

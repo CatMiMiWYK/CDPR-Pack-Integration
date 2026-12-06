@@ -2,7 +2,7 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('extendedae:tab_main', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     const Inf_Fluid = [
       'minecraft:water',
       'minecraft:lava',
@@ -40,9 +40,9 @@ try {
       'the_bumblezone:sugar_water_still',
     ];
     Inf_Fluid.forEach((f) => {
-      add(Item.of('extendedae:infinity_cell', `{record:{"#c":"ae2:f",id:"${f}"}}`));
+      add(Item.of('extendedae:infinity_cell'));
     });
-    e.remove([
+    global.cdTabRemove(e, [
       'extendedae:assembler_matrix_frame',
       'extendedae:assembler_matrix_wall',
       'extendedae:assembler_matrix_pattern',

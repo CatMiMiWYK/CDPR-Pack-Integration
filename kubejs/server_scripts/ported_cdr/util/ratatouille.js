@@ -10,13 +10,21 @@ function freezing(event, ingredients, results, time) {
   let resultKey = Array.isArray(results) ? results[0] : results;
   let resultName = String(resultKey).split(':')[1];
   event.recipes.ratatouille
-    .freezing(results, ingredients)
+    .freezing(resultKey, ingredients)
     .id(`createdelightcore:freezing/${resultName}`);
   event.recipes.create_dragons_plus
-    .freezing(results, ingredients)
+    .freezing(resultKey, ingredients)
     .id(`createdelightcore:fan_freezing/${ingredients.split(':')[1]}`);
-  event.recipes.refurbished_furniture
-    .freezer_solidifying(ingredients, resultKey, 'blocks', time)
+  // 1.21.1 的 refurbished_furniture 没有 4 参构造，改成写 json：
+  // { type, category, ingredient{item|tag}, result{count,id}, time }
+  event
+    .custom({
+      type: 'refurbished_furniture:freezer_solidifying',
+      category: 'blocks',
+      ingredient: cdIngredientJson(ingredients),
+      result: { count: 1, id: String(resultKey) },
+      time: Math.round(time),
+    })
     .id(`refurbished_furniture:freezer_solidifying/${resultName}`);
 }
 

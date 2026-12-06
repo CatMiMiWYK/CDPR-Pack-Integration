@@ -67,7 +67,7 @@ ServerEvents.tags('minecraft:block', (e) => {
     'createdelightcore:mechanic_grinding_wheel',
     'createdelightcore:small_centrifugation',
   ]);
-  e.add('neoforge:needs_iron_tool', [
+  e.add('c:needs_iron_tool', [
     'createdelightcore:andesite_import_bus',
     'createdelightcore:andesite_export_bus',
     'createdelightcore:forged_steel_export_bus',

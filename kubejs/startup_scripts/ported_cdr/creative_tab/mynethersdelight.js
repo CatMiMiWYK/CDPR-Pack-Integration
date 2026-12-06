@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('mynethersdelight:main', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'mynethersdelight:roasted_sausage',
     'mynethersdelight:hoglin_sausage',
     'mynethersdelight:slices_of_bread',

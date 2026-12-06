@@ -17,7 +17,7 @@ MoreJS.villagerTrades((e) => {
       [['16x festival_delicacies:eggplant'], 'createdelightcore:copper_coin'],
       [['16x farmersdelight:tomato'], 'createdelightcore:copper_coin'],
       [['16x farmersdelight:onion'], 'createdelightcore:copper_coin'],
-      [['16x festival_delicacies:greenonion'], 'createdelightcore:copper_coin'],
+      [['16x dumplings_delight:greenonion'], 'createdelightcore:copper_coin'],
       [['16x vintagedelight:ghost_pepper'], 'createdelightcore:copper_coin'],
       [['createdelightcore:copper_coin'], '8x minecraft:bread'],
     ],
@@ -26,7 +26,7 @@ MoreJS.villagerTrades((e) => {
   TradeUtil.addVillageTradeIndex(
     e,
     'minecraft:farmer',
-    [[['16x festival_delicacies:chinese_cabbage'], 'createdelightcore:copper_coin']],
+    [[['16x dumplings_delight:chinese_cabbage'], 'createdelightcore:copper_coin']],
     2
   );
   TradeUtil.replaceVillageTradeIndex(

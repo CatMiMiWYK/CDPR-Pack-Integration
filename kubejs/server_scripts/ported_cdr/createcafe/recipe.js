@@ -67,12 +67,6 @@ ServerEvents.recipes((e) => {
     .compacting('createdelightcore:mint_syrup', Fluid.of('createdelightcore:mint_syrup', 1000))
     .id('createdelightcore:compacting/mint_syrup');
   create
-    .compacting(
-      'createdelightcore:coconut_syrup',
-      Fluid.of('createdelightcore:coconut_syrup', 1000)
-    )
-    .id('createdelightcore:compacting/coconut_syrup');
-  create
     .mixing(Fluid.of('createdelightcore:vanilla_syrup', 250), [
       Fluid.of('createdelightcore:base_syrup', 250),
       '#neapolitan:vanilla',
@@ -82,14 +76,14 @@ ServerEvents.recipes((e) => {
   create
     .mixing(Fluid.of('createdelightcore:banana_syrup', 250), [
       Fluid.of('createdelightcore:base_syrup', 250),
-      '#forge:fruits/banana',
+      '#c:fruits/banana',
     ])
     .heated()
     .id('createdelightcore:mixing/syrups/banana_syrup_mixing');
   create
     .mixing(Fluid.of('createdelightcore:strawberry_syrup', 250), [
       Fluid.of('createdelightcore:base_syrup', 250),
-      '#forge:fruits/strawberry',
+      '#c:fruits/strawberry',
     ])
     .heated()
     .id('createdelightcore:mixing/syrups/strawberry_syrup_mixing');
@@ -100,13 +94,6 @@ ServerEvents.recipes((e) => {
     ])
     .heated()
     .id('createdelightcore:mixing/syrups/mint_syrup_mixing');
-  create
-    .mixing(Fluid.of('createdelightcore:coconut_syrup', 250), [
-      Fluid.of('createdelightcore:base_syrup', 250),
-      '#forge:fruits/coconut',
-    ])
-    .heated()
-    .id('createdelightcore:mixing/syrups/coconut_syrup_mixing');
   create
     .mixing('createcafe:boba', [
       'createcafe:raw_boba',
@@ -158,18 +145,12 @@ ServerEvents.recipes((e) => {
       Fluid.of('createdelightcore:banana_syrup', 250),
     ])
     .id('createdelightcore:filling/coffee/banana_iced_coffee_filling');
-  create
-    .filling('createcafe:coconut_iced_coffee', [
-      'createcafe:iced_coffee',
-      Fluid.of('createdelightcore:coconut_syrup', 250),
-    ])
-    .id('createdelightcore:filling/coffee/coconut_iced_coffee_filling');
   {
     let iner = 'createcafe:oreo_incomplete';
     create
       .sequenced_assembly('createcafe:oreo', 'createcafe:oreo_half', [
         create.filling(iner, [iner, Fluid.of('createdelightcore:filling', 250)]),
-        create.deploying(iner, [iner, 'createcafe:oreo_half']),
+        cd_deploy(iner, [iner, 'createcafe:oreo_half']),
       ])
       .loops(1)
       .transitionalItem(iner)
@@ -177,13 +158,13 @@ ServerEvents.recipes((e) => {
   }
   create
     .milling(
-      ['2x createcafe:oreo_crushed', Item.of('createcafe:oreo_crushed').withChance(0.25)],
+      ['2x createcafe:oreo_crushed', CreateItem.of('createcafe:oreo_crushed', 0.25)],
       'createcafe:oreo'
     )
     .id('createdelightcore:milling/oreo_milling');
   create
     .crushing(
-      ['2x createcafe:oreo_crushed', Item.of('createcafe:oreo_crushed').withChance(0.25)],
+      ['2x createcafe:oreo_crushed', CreateItem.of('createcafe:oreo_crushed', 0.25)],
       'createcafe:oreo'
     )
     .id('createdelightcore:crushing/oreo_crushing');
@@ -192,7 +173,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:crushing/oreo_half_crushing');
   threshing(e, 'createcafe:coffee_fruit', [
     '2x createcafe:coffee_beans',
-    Item.of('2x createcafe:coffee_beans').withChance(0.5),
+    CreateItem.of('2x createcafe:coffee_beans', 0.5),
     'createaddition:biomass',
   ]);
 });

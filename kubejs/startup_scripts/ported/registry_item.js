@@ -42,7 +42,7 @@ StartupEvents.registry('item', (e) => {
   });
   register('createdelightcore:radgill_sushi', () => {
     e.create('createdelightcore:radgill_sushi')
-      .texture('cavedelight:item/radgill_roll')
+      .texture('cavesdelight:item/radgill_roll')
       .food((food) => {
         food
           .nutrition(7)

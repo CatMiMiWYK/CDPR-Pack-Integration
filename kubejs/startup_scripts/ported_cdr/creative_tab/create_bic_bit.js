@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('create_bic_bit:tabs', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'create_bic_bit:unripe_cheese',
     'create_bic_bit:waxed_unripe_cheese',
     'create_bic_bit:young_cheese',

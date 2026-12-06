@@ -22,11 +22,11 @@ ServerEvents.recipes((e) => {
     'create_central_kitchen:compacting/honey_cookie',
     'farmersdelight:sweet_berry_cookie',
     'create_central_kitchen:compacting/sweet_berry_cookie',
-    'miners_delight:bat_cookie',
+    'minersdelight:bat_cookie',
     'cosmopolitan:farmersdelight/paw_cookie',
     'cosmopolitan:farmersdelight/birch_cookie',
     'cosmopolitan:general/birch_cookie',
-    'cavedelight:star_cookie',
+    'cavesdelight:star_cookie',
   ]);
   let recipes = [
     [
@@ -34,7 +34,7 @@ ServerEvents.recipes((e) => {
       'vintagedelight:raw_oats',
       'vintagedelight:oatmeal_cookie',
     ],
-    ['4x createdelightcore:chocolate_cookie_dough', '#forge:bars/chocolate', 'minecraft:cookie'],
+    ['4x createdelightcore:chocolate_cookie_dough', '#c:bars/chocolate', 'minecraft:cookie'],
     [
       '4x createdelightcore:persimmon_cookie_dough',
       'fruitsdelight:dried_persimmon',
@@ -70,31 +70,42 @@ ServerEvents.recipes((e) => {
       'minecraft:honeycomb',
       'farmersdelight:honey_cookie',
     ],
-    ['4x createdelightcore:lime_cookie_dough', '#forge:fruits/lime', 'collectorsreap:lime_cookie'],
+    ['4x createdelightcore:lime_cookie_dough', '#c:fruits/lime', 'collectorsreap:lime_cookie'],
     [
       '4x createdelightcore:bat_cookie_dough',
-      '#miners_delight:bat_wing',
-      'miners_delight:bat_cookie',
+      '#minersdelight:bat_wing',
+      'minersdelight:bat_cookie',
     ],
     [
       '4x createdelightcore:chorus_cookie_dough',
-      '#forge:chorus_fruits',
+      '#c:chorus_fruits',
       'ends_delight:chorus_cookie',
     ],
     [
       '4x createdelightcore:star_cookie_dough',
-      ['alexscaves:tree_star', 'alexscaves:pewen_sap'],
-      'cavedelight:star_cookie',
+      ['alexscavesup:tree_star', 'alexscavesup:pewen_sap'],
+      'cavesdelight:star_cookie',
     ],
   ];
   recipes.forEach(([result, input, cookie]) => {
+    try {
+    const outId = String(result).split(' ').pop();
+    if (!cd_item_ok(outId)) return;
     let ingredients = input instanceof Array ? input.slice() : [input];
-    ingredients.push('#forge:animal_oil');
-    ingredients.push(Fluid.of('createdelightcore:cake_batter', 100));
-    e.recipes.create
-      .mixing(result, ingredients)
-      .id(`createdelightcore:mixing/${result.split(':')[1]}`);
+    ingredients = ingredients.filter((x) => typeof x !== 'string' || (x.charAt(0) === '#' ? cd_tag_ok(x) : cd_item_ok(x)));
+    if (ingredients.length === 0) return;
+    if (cd_tag_ok('#c:animal_oil')) ingredients.push('#c:animal_oil');
+    // 流体只通过下面的 neoforge:single 追加，不能再 push 进 items 列表（会序列化成 {id,amount} 非法 item ingredient）
+    e.custom({
+        type: 'create:mixing',
+        ingredients: ingredients
+          .map((x) => cd_item_in(x))
+          .concat([{ type: 'neoforge:single', fluid: 'createdelightcore:cake_batter', amount: 100 }]),
+        results: [cd_item_out(result)],
+        processing_time: 200,
+      }).id(`createdelightcore:mixing/${result.split(':')[1]}`);
     baking(e, result.split(' ')[1], cookie, 4, 'food', 100);
+    } catch (err) {}
   });
   const { $SuspiciousEffectHolder, $MobEffect, $MobEffects, $ForgeRegistries } =
     global.CDServerJavaClasses;
@@ -103,28 +114,16 @@ ServerEvents.recipes((e) => {
     return Math.floor(duration / 2);
   }
   function herbalCookieData(effect, duration) {
-    const effectId = $MobEffect.getId(effect);
-    const effectKey = String($ForgeRegistries.MOB_EFFECTS.getKey(effect));
-    return {
-      key: effectKey,
-      duration: duration,
-      nbt: {
-        Effects: [
-          {
-            EffectId: effectId,
-            'neoforge:effect_id': effectKey,
-            EffectDuration: duration,
-          },
-        ],
-      },
-    };
+    // 1.21 的物品数据是组件化的，1.20 时代的 Effects NBT 写进自定义物品会被
+    // DataComponentWrapper 当成未知组件解析（NPE: type is null），这里不再塞效果数据。
+    return null;
   }
   function herbalCookieStack(item, count, data) {
-    return Item.of(item, count, data.nbt);
+    return data == null ? Item.of(item, count) : Item.of(item, count, data);
   }
   Ingredient.of('#minecraft:small_flowers').stacks.forEach((flowerStack) => {
     const effectHolder = $SuspiciousEffectHolder.tryGet(flowerStack.getItem());
-    if (effectHolder == null) return;
+    if (effectHolder == null || typeof effectHolder.getSuspiciousEffect !== 'function') return;
     const flower = flowerStack.id;
     const effect = effectHolder.getSuspiciousEffect();
     const duration = herbalCookieDuration(effect, effectHolder.getEffectDuration());
@@ -132,7 +131,7 @@ ServerEvents.recipes((e) => {
     e.recipes.create
       .mixing(herbalCookieStack('createdelightcore:herbal_cookie_dough', 4, data), [
         flower,
-        '#forge:animal_oil',
+        '#c:animal_oil',
         Fluid.of('createdelightcore:cake_batter', 100),
       ])
       .id(`createdelightcore:mixing/herbal_cookie_dough_from_${flower.split(':')[1]}`);

@@ -54,10 +54,10 @@ ServerEvents.recipes((event) => {
       .id('createdelightcore:compacting/cardboard');
   });
   run(['create:zinc_block', 'create:raw_zinc_block'], () => {
-    e.recipes.minecraft.blasting('create:zinc_block', 'create:raw_zinc_block');
+    e.recipes.minecraft.blasting(Item.of('create:zinc_block'), 'create:raw_zinc_block');
   });
   run(['create:zinc_block', 'create:raw_zinc_block'], () => {
-    e.recipes.minecraft.smelting('create:zinc_block', 'create:raw_zinc_block');
+    e.recipes.minecraft.smelting(Item.of('create:zinc_block'), 'create:raw_zinc_block');
   });
   run(['create:polished_rose_quartz', 'create:rose_quartz'], () => {
     e.recipes.create
@@ -180,18 +180,18 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.create.sequenced_assembly('create:precision_mechanism', 'create:golden_sheet', [
-        e.recipes.create.deploying(iner, [iner, 'create:cogwheel']),
-        e.recipes.create.deploying(iner, [iner, 'create:large_cogwheel']),
-        e.recipes.create.deploying(iner, [iner, '#c:spring/between_500_2_1000']),
+        cd_step_deploying(iner, iner, 'create:cogwheel'),
+        cd_step_deploying(iner, iner, 'create:large_cogwheel'),
+        cd_step_deploying(iner, iner, '#c:spring/between_500_2_1000'),
       ]);
     }
   );
   run(['create:iron_sheet', 'createmetallurgy:molten_tin', 'create:polished_rose_quartz'], () => {
     e.recipes.create.sequenced_assembly('2x create:electron_tube', 'create:iron_sheet', [
-      e.recipes.create.deploying(iner_2, [iner_2, '#c:wires/electric']),
-      e.recipes.create.filling(iner_2, [iner_2, Fluid.of('createmetallurgy:molten_tin', 10)]),
-      e.recipes.create.deploying(iner_2, [iner_2, 'create:polished_rose_quartz']),
-      e.recipes.create.cutting(iner_2, iner_2),
+      cd_step_deploying(iner_2, iner_2, '#c:wires/electric'),
+      cd_step_filling(iner_2, iner_2, 'createmetallurgy:molten_tin', 10),
+      cd_step_deploying(iner_2, iner_2, 'create:polished_rose_quartz'),
+      cd_step_cutting(iner_2, iner_2),
     ]);
   });
   run(
@@ -206,7 +206,7 @@ ServerEvents.recipes((event) => {
         let iner = 'createdelightcore:incomplete_electron_tube';
         e.recipes.create
           .sequenced_assembly(['create:electron_tube', 'create:iron_sheet'], 'create:iron_sheet', [
-            e.recipes.create.deploying(iner, [iner, 'create:polished_rose_quartz']),
+            cd_step_deploying(iner, iner, 'create:polished_rose_quartz'),
           ])
           .transitionalItem(iner_2)
           .loops(1)
@@ -296,18 +296,18 @@ ServerEvents.recipes((event) => {
   });
   run(['minecraft:ink_sac', 'ratatouille:sausage_casing', 'create_dragons_plus:black_dye'], () => {
     e.recipes.create.sequenced_assembly('minecraft:ink_sac', 'ratatouille:sausage_casing', [
-      e.recipes.create.filling(iner_3, [iner_3, Fluid.of('create_dragons_plus:black_dye', 500)]),
-      e.recipes.create.deploying(iner_3, [iner_3, '#c:slimeballs']),
+      cd_step_filling(iner_3, iner_3, 'create_dragons_plus:black_dye', 500),
+      cd_step_deploying(iner_3, iner_3, '#c:slimeballs'),
     ]);
   });
   run(['minecraft:tnt', 'supplementaries:lumisene'], () => {
     e.recipes.create.sequenced_assembly('minecraft:tnt', '#c:sand', [
-      e.recipes.create.filling(iner_4, [iner_4, Fluid.of('supplementaries:lumisene', 100)]),
+      cd_step_filling(iner_4, iner_4, 'supplementaries:lumisene', 100),
     ]);
   });
   run(['ae2:tiny_tnt', 'ae2:certus_quartz_dust', 'supplementaries:lumisene'], () => {
     e.recipes.create.sequenced_assembly('ae2:tiny_tnt', 'ae2:certus_quartz_dust', [
-      e.recipes.create.filling(iner_5, [iner_5, Fluid.of('supplementaries:lumisene', 100)]),
+      cd_step_filling(iner_5, iner_5, 'supplementaries:lumisene', 100),
     ]);
   });
   run(['create:empty_blaze_burner', 'createaddition:iron_rod', 'minecraft:netherrack'], () => {
@@ -320,13 +320,13 @@ ServerEvents.recipes((event) => {
   });
   run(['createmetallurgy:steel_ingot'], () => {
     e.recipes.minecraft.stonecutting(
-      '6x create:industrial_iron_block',
+      Item.of('6x create:industrial_iron_block'),
       'createmetallurgy:steel_ingot'
     );
   });
   run(['createmetallurgy:steel_ingot'], () => {
     e.recipes.minecraft.stonecutting(
-      '6x create:industrial_iron_block',
+      Item.of('6x create:industrial_iron_block'),
       'createmetallurgy:steel_ingot'
     );
   });
@@ -353,8 +353,7 @@ ServerEvents.recipes((event) => {
       .id('createdelightcore:crafting/portable_fuel_interface');
   });
   run(['create:brass_sheet', 'alexscavesup:telecore'], () => {
-    e.recipes.create
-      .deploying('2x create:precision_mechanism', ['create:brass_sheet', 'alexscavesup:telecore'])
+    cd_deploy('2x create:precision_mechanism', ['create:brass_sheet', 'alexscavesup:telecore'])
       .id('createdelightcore:deploying/precision_mechanism_from_telecore');
   });
   run(

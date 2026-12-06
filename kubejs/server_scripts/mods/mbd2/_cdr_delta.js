@@ -115,12 +115,12 @@ ServerEvents.recipes((event) => {
         let iner = 'createdelightcore:steel_fan';
         e.recipes.create
           .sequenced_assembly('createdelightcore:forge_steel_fan', iner, [
-            e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
+            cd_step_deploying(iner, iner, 'ae2:sky_dust'),
             e.recipes.create.filling(iner, [
               iner,
               Fluid.of('createdelightcore:molten_forged_steel', 90),
             ]),
-            e.recipes.create.pressing(iner, iner),
+            cd_step_pressing(iner, iner),
           ])
           .transitionalItem(iner)
           .loops(4)
@@ -140,12 +140,12 @@ ServerEvents.recipes((event) => {
         let iner = 'createdelightcore:forge_steel_fan';
         e.recipes.create
           .sequenced_assembly('createdelightcore:dragon_steel_fan', iner, [
-            e.recipes.create.deploying(iner, [iner, 'ae2:sky_dust']),
+            cd_step_deploying(iner, iner, 'ae2:sky_dust'),
             e.recipes.create.filling(iner, [
               iner,
               FluidIngredients('createdelightcore:molten_dragon_steel', 90),
             ]),
-            e.recipes.create.pressing(iner, iner),
+            cd_step_pressing(iner, iner),
           ])
           .transitionalItem(iner)
           .loops(4)
@@ -178,7 +178,7 @@ ServerEvents.recipes((event) => {
   );
   run(
     [
-      'createdelightcore:life_matter_extractor',
+      'createdelightcore:life_matter_injector',
       'create:brass_sheet',
       'create:brass_funnel',
       'create:brass_casing',
@@ -187,14 +187,14 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.kubejs
-        .shaped('createdelightcore:life_matter_extractor', ['ABA', 'CDC', 'AEA'], {
+        .shaped('createdelightcore:life_matter_injector', ['ABA', 'CDC', 'AEA'], {
           A: 'create:brass_sheet',
           B: 'create:brass_funnel',
           C: 'create:brass_casing',
           D: 'createdelightcore:quality_absorber',
           E: 'vintageimprovements:centrifuge',
         })
-        .id('createdelightcore:life_matter_extractor');
+        .id('createdelightcore:life_matter_injector');
     }
   );
   run(

@@ -1,19 +1,22 @@
 ServerEvents.recipes((e) => {
   const { create, kubejs } = e.recipes;
   remove_recipes_id(e, [
-    'alexscaves:vanilla_ice_cream',
-    'alexscaves:chocolate_ice_cream',
-    'alexscaves:sweetberry_ice_cream',
+    'alexscavesup:vanilla_ice_cream',
+    'alexscavesup:chocolate_ice_cream',
+    'alexscavesup:sweetberry_ice_cream',
   ]);
   function make_snowman_cooler_ice_cream(e, ingredient, outputFluidIcecream, icecreamscoop) {
-    e.recipes.create
-      .mixing(Fluid.of(outputFluidIcecream, 750), [
-        ingredient,
-        Fluid.of('cosmopolitan:cream', 500),
-        Fluid.of('createdelightcore:base_syrup', 250),
-      ])
-      .heatRequirement('cooled')
-      .id(`createdelightcore:cooling_mixing/${outputFluidIcecream.split(':')[1]}`);
+    e.custom({
+        type: 'create:mixing',
+        heat_requirement: 'cooled',
+        ingredients: [
+          cd_item_in(ingredient),
+          cd_fluid_in('cosmopolitan:cream', 500),
+          cd_fluid_in('createdelightcore:base_syrup', 250),
+        ],
+        results: [cd_fluid_out(outputFluidIcecream, 750)],
+        processing_time: 200,
+      }).id(`createdelightcore:cooling_mixing/${outputFluidIcecream.split(':')[1]}`);
     e.recipes.create
       .mixing(icecreamscoop, Fluid.of(outputFluidIcecream, 250))
       .heatRequirement('frozen')
@@ -43,6 +46,7 @@ ServerEvents.recipes((e) => {
     icecreamcone,
     icecreamblock
   ) {
+    if (!cd_fluid_ok(outputFluidIcecream) || !cd_fluid_ok(outputFluidMilkshake)) return;
     const originalFluidRecipes = [];
     const fluidRecipeTypes = ['create:emptying', 'create:mixing'];
     fluidRecipeTypes.forEach((type) => {
@@ -71,13 +75,23 @@ ServerEvents.recipes((e) => {
       .mixing([Fluid.of(outputFluidIcecream, 250), 'minecraft:bowl'], icecream)
       .heated()
       .id(`createdelightcore:empty_mixing/${icecream.split(':')[1]}`);
-    e.recipes.createdelight
-      .big_centrifugation()
-      .inputFluids(Fluid.of(outputFluidMilkshake, 250))
-      .outputFluids(Fluid.of('minecraft:milk', 250))
-      .outputFluids(Fluid.of(outputFluidIcecream, 250))
-      .duration(100)
-      .id(`createdelightcore:big_centrifugation/separation/${outputFluidMilkshake.split(':')[1]}`);
+    if (cd_fluid_ok(outputFluidMilkshake)) {
+
+      e.recipes.createdelightcore
+
+        .big_centrifugation()
+
+        .inputFluids(Fluid.of(outputFluidMilkshake, 250))
+
+        .outputFluids(Fluid.of('minecraft:milk', 250))
+
+        .outputFluids(Fluid.of(outputFluidIcecream, 250))
+
+        .duration(100)
+
+        .id(`createdelightcore:big_centrifugation/separation/${outputFluidMilkshake.split(':')[1]}`);
+
+    }
 
     create
       .mixing(Fluid.of(outputFluidMilkshake, 250), [icecreamscoop, Fluid.of('minecraft:milk', 250)])
@@ -94,15 +108,13 @@ ServerEvents.recipes((e) => {
       .shapeless(`4x ${icecreamscoop}`, [icecreamblock])
       .id(`createdelightcore:shapeless/${icecreamblock.split(':')[1]}`);
 
-    create
-      .deploying(icecream, ['minecraft:bowl', icecreamscoop])
+    cd_deploy(icecream, ['minecraft:bowl', icecreamscoop])
       .id(`createdelightcore:deploying/${icecream.split(':')[1]}`);
     kubejs
       .shapeless(icecream, ['minecraft:bowl', icecreamscoop])
       .id(`createdelightcore:shapeless/${icecream.split(':')[1]}`);
 
-    e.recipes.create
-      .deploying(icecreamcone, ['cosmopolitan:wafer_cone', icecreamscoop])
+    cd_deploy(icecreamcone, ['cosmopolitan:wafer_cone', icecreamscoop])
       .id(`createdelightcore:deploying/${icecreamcone.split(':')[1]}`);
     e.recipes.kubejs
       .shapeless(icecreamcone, ['cosmopolitan:wafer_cone', icecreamscoop])
@@ -113,14 +125,13 @@ ServerEvents.recipes((e) => {
       .replaceIngredient(icecream, 'minecraft:bowl');
 
     e.recipes.kubejs
-      .shapeless(milkshake, ['minecraft:glass_bottle', icecream, '#forge:milk'])
+      .shapeless(milkshake, ['minecraft:glass_bottle', icecream, '#c:drinks/milk'])
       .id(`createdelightcore:shapeless/${milkshake.split(':')[1]}`)
       .replaceIngredient(icecream, 'minecraft:bowl');
     create
       .filling(milkshake, ['minecraft:glass_bottle', Fluid.of(outputFluidMilkshake, 250)])
       .id(`createdelightcore:filling/${milkshake.split(':')[1]}`);
-    create
-      .deploying(milkshake, ['farmersdelight:milk_bottle', icecreamscoop])
+    cd_deploy(milkshake, ['farmersdelight:milk_bottle', icecreamscoop])
       .id(`createdelightcore:deploying/${milkshake.split(':')[1]}_form_milk`);
 
     e.recipes.kubejs
@@ -131,10 +142,10 @@ ServerEvents.recipes((e) => {
   }
   make_ice_cream(
     e,
-    '#forge:bars/chocolate',
+    '#c:bars/chocolate',
     'cosmopolitan:chocolate_ice_cream',
     'create_central_kitchen:chocolate_milkshake',
-    'alexscaves:chocolate_ice_cream_scoop',
+    'alexscavesup:chocolate_ice_cream_scoop',
     'neapolitan:chocolate_ice_cream',
     'neapolitan:chocolate_milkshake',
     'cosmopolitan:chocolate_ice_cream_cone',
@@ -158,7 +169,7 @@ ServerEvents.recipes((e) => {
     'neapolitan:dried_vanilla_pods',
     'cosmopolitan:vanilla_ice_cream',
     'create_central_kitchen:vanilla_milkshake',
-    'alexscaves:vanilla_ice_cream_scoop',
+    'alexscavesup:vanilla_ice_cream_scoop',
     'neapolitan:vanilla_ice_cream',
     'neapolitan:vanilla_milkshake',
     'cosmopolitan:vanilla_ice_cream_cone',
@@ -167,7 +178,7 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#forge:fruits/banana',
+    '#c:fruits/banana',
     'cosmopolitan:banana_ice_cream',
     'create_central_kitchen:banana_milkshake',
     'createdelightcore:banana_ice_cream_scoop',
@@ -179,7 +190,7 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#forge:fruits/strawberry',
+    '#c:fruits/strawberry',
     'cosmopolitan:strawberry_ice_cream',
     'create_central_kitchen:strawberry_milkshake',
     'createdelightcore:strawberry_ice_cream_scoop',
@@ -203,7 +214,7 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#forge:fruits/lime',
+    '#c:fruits/lime',
     'cosmopolitan:lime_ice_cream',
     'create_central_kitchen:lime_milkshake',
     'createdelightcore:lime_ice_cream_scoop',
@@ -215,7 +226,7 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#forge:fruits/pomegranate',
+    '#c:fruits/pomegranate',
     'cosmopolitan:pomegranate_ice_cream',
     'create_central_kitchen:pomegranate_milkshake',
     'createdelightcore:pomegranate_ice_cream_scoop',
@@ -230,7 +241,7 @@ ServerEvents.recipes((e) => {
     'collectorsreap:pink_dragon_fruit',
     'cosmopolitan:pink_dragon_fruit_ice_cream',
     'createdelightcore:pink_dragon_fruit_milkshake',
-    'createdelightcore:pink_dragon_fruit_ice_cream_scoop',
+    'collectorsreap:pink_dragon_fruit_ice_cream',
     'collectorsreap:pink_dragon_fruit_ice_cream',
     'collectorsreap:pink_dragon_fruit_milkshake',
     'cosmopolitan:pink_dragon_fruit_ice_cream_cone',
@@ -242,7 +253,7 @@ ServerEvents.recipes((e) => {
     'collectorsreap:lucuma',
     'cosmopolitan:lucuma_ice_cream',
     'createdelightcore:lucuma_milkshake',
-    'createdelightcore:lucuma_ice_cream_scoop',
+    'collectorsreap:lucuma_ice_cream',
     'collectorsreap:lucuma_ice_cream',
     'collectorsreap:lucuma_milkshake',
     'cosmopolitan:lucuma_ice_cream_cone',
@@ -251,10 +262,10 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#alexscaves:sweet_berries',
+    '#alexscavesup:sweet_berries',
     'cosmopolitan:sweet_berry_ice_cream',
     'create_central_kitchen:sweet_berry_milkshake',
-    'alexscaves:sweetberry_ice_cream_scoop',
+    'alexscavesup:sweetberry_ice_cream_scoop',
     'seasonals:sweet_berry_ice_cream',
     'seasonals:sweet_berry_milkshake',
     'cosmopolitan:sweet_berry_ice_cream_cone',
@@ -287,7 +298,7 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#forge:fruits/apple',
+    '#c:fruits/apple',
     'cosmopolitan:apple_ice_cream',
     'createdelightcore:apple_milkshake',
     'createdelightcore:apple_ice_cream_scoop',
@@ -299,7 +310,7 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#forge:vegetables/carrot',
+    'minecraft:carrot',
     'cosmopolitan:carrot_ice_cream',
     'createdelightcore:carrot_milkshake',
     'createdelightcore:carrot_ice_cream_scoop',
@@ -323,7 +334,7 @@ ServerEvents.recipes((e) => {
 
   make_ice_cream(
     e,
-    '#forge:fruits/glow_berries',
+    '#c:fruits/glow_berries',
     'cosmopolitan:glow_berry_ice_cream',
     'createdelightcore:glow_berry_milkshake',
     'createdelightcore:glow_berry_ice_cream_scoop',

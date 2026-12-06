@@ -23,12 +23,12 @@ ServerEvents.tags('item', (e) => {
   e.add(
     'eclipticseasons:crops/all_seasons',
     'neapolitan:vanilla_pods',
-    'miners_delight:cave_carrot',
-    'alexscaves:fiddlehead'
+    'minersdelight:cave_carrot',
+    'alexscavesup:fiddlehead'
   );
   e.add(
     'eclipticseasons:crops/spring_autumn',
-    'festival_delicacies:greenonion_seeds',
+    'dumplings_delight:greenonion_seeds',
     'frycooks_delight:canola_seeds',
     'vintagedelight:cucumber_seeds',
     'festival_delicacies:eggplant_seeds',
@@ -36,7 +36,7 @@ ServerEvents.tags('item', (e) => {
     'neapolitan:strawberry_pips',
     'createdelightcore:adzuki_beans_seed'
   );
-  e.add('eclipticseasons:crops/spring_autumn_winter', 'festival_delicacies:chinese_cabbage_seeds');
+  e.add('eclipticseasons:crops/spring_autumn_winter', 'dumplings_delight:chinese_cabbage_seeds');
 
   e.add(
     'eclipticseasons:crops/spring_summer_autumn',

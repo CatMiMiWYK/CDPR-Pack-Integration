@@ -14,8 +14,8 @@ ServerEvents.recipes((event) => {
     ['supplementaries:antique_ink', 'minecraft:glass_bottle', 'create_dragons_plus:black_dye'],
     () => {
       e.recipes.create.sequenced_assembly('supplementaries:antique_ink', 'minecraft:glass_bottle', [
-        e.recipes.create.filling(iner_1, [iner_1, Fluid.of('create_dragons_plus:black_dye', 1000)]),
-        e.recipes.create.deploying(iner_1, [iner_1, '#minecraft:planks']),
+        cd_step_filling(iner_1, iner_1, 'create_dragons_plus:black_dye', 1000),
+        cd_step_deploying(iner_1, iner_1, '#minecraft:planks'),
       ]);
     }
   );
@@ -71,8 +71,8 @@ ServerEvents.recipes((event) => {
   });
   run(['supplementaries:bomb_blue', 'supplementaries:lumisene', 'minecraft:string'], () => {
     e.recipes.create.sequenced_assembly('supplementaries:bomb_blue', iner_2, [
-      e.recipes.create.filling(iner_2, [iner_2, Fluid.of('supplementaries:lumisene', 100)]),
-      e.recipes.create.deploying(iner_2, [iner_2, 'minecraft:string']),
+      cd_step_filling(iner_2, iner_2, 'supplementaries:lumisene', 100),
+      cd_step_deploying(iner_2, iner_2, 'minecraft:string'),
     ]);
   });
   run(

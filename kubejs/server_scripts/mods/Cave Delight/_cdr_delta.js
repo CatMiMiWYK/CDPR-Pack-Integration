@@ -12,13 +12,13 @@ ServerEvents.recipes((event) => {
   };
   run(
     [
-      'cavedelight:nutrient_bar',
+      'cavesdelight:nutrient_bar',
       'bakeries:flour',
       'createdelightcore:soya_milk',
       'alexscavesup:sulfur_dust',
     ],
     () => {
-      e.recipes.create.compacting('cavedelight:nutrient_bar', [
+      e.recipes.create.compacting('cavesdelight:nutrient_bar', [
         'bakeries:flour',
         Fluid.of('createdelightcore:soya_milk', 50),
         'alexscavesup:sulfur_dust',
@@ -37,10 +37,10 @@ ServerEvents.recipes((event) => {
     }
   );
   run(
-    ['cavedelight:fiddlehead_tea', 'createdelightcore:fiddlehead_tea', 'minecraft:glass_bottle'],
+    ['cavesdelight:fiddlehead_tea', 'createdelightcore:fiddlehead_tea', 'minecraft:glass_bottle'],
     () => {
       e.recipes.create
-        .filling('cavedelight:fiddlehead_tea', [
+        .filling('cavesdelight:fiddlehead_tea', [
           Fluid.of('createdelightcore:fiddlehead_tea', 250),
           'minecraft:glass_bottle',
         ])
@@ -48,12 +48,12 @@ ServerEvents.recipes((event) => {
     }
   );
   run(
-    ['createdelightcore:fiddlehead_tea', 'minecraft:glass_bottle', 'cavedelight:fiddlehead_tea'],
+    ['createdelightcore:fiddlehead_tea', 'minecraft:glass_bottle', 'cavesdelight:fiddlehead_tea'],
     () => {
       e.recipes.create
         .emptying(
           [Fluid.of('createdelightcore:fiddlehead_tea', 250), 'minecraft:glass_bottle'],
-          'cavedelight:fiddlehead_tea'
+          'cavesdelight:fiddlehead_tea'
         )
         .id('createdelightcore:emptying/fiddlehead_tea');
     }
@@ -76,13 +76,13 @@ ServerEvents.recipes((event) => {
   });
   run(
     [
-      'cavedelight:bottle_of_green_soylent',
+      'cavesdelight:bottle_of_green_soylent',
       'createdelightcore:green_soylent',
       'minecraft:glass_bottle',
     ],
     () => {
       e.recipes.create
-        .filling('cavedelight:bottle_of_green_soylent', [
+        .filling('cavesdelight:bottle_of_green_soylent', [
           Fluid.of('createdelightcore:green_soylent', 250),
           'minecraft:glass_bottle',
         ])
@@ -101,9 +101,9 @@ ServerEvents.recipes((event) => {
         .id('createdelightcore:mixing/radpop_fluid');
     }
   );
-  run(['cavedelight:radpop', 'createdelightcore:radpop_fluid', 'minecraft:glass_bottle'], () => {
+  run(['cavesdelight:radpop', 'createdelightcore:radpop_fluid', 'minecraft:glass_bottle'], () => {
     e.recipes.create
-      .filling('cavedelight:radpop', [
+      .filling('cavesdelight:radpop', [
         Fluid.of('createdelightcore:radpop_fluid', 250),
         'minecraft:glass_bottle',
       ])

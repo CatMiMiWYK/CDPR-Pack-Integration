@@ -21,8 +21,8 @@ ServerEvents.recipes((event) => {
   });
   run(['butchercraft:pork_roast', 'minecraft:bone'], () => {
     // e.recipes.create.sequenced_assembly("2x farmersdelight:ham", "butchercraft:pork_roast", [
-    //     e.recipes.create.deploying("butchercraft:pork_roast", ["butchercraft:pork_roast", "minecraft:bone"]),
-    //     e.recipes.create.deploying("butchercraft:pork_roast", ["butchercraft:pork_roast", "minecraft:bone"]),
+    //     cd_deploy("butchercraft:pork_roast", ["butchercraft:pork_roast", "minecraft:bone"]),
+    //     cd_deploy("butchercraft:pork_roast", ["butchercraft:pork_roast", "minecraft:bone"]),
     //     e.recipes.create.cutting("butchercraft:pork_roast", "butchercraft:pork_roast")
     // ]
     // );
@@ -49,7 +49,7 @@ ServerEvents.recipes((event) => {
     [
       'createdelightcore:braised_intestines_in_brown_sauce',
       'butchercraft:cooked_tripe',
-      'festival_delicacies:greenonion',
+      'dumplings_delight:greenonion',
       'butchercraft:lard',
       'createdelightcore:vinegar',
       'minecraft:bowl',
@@ -59,11 +59,11 @@ ServerEvents.recipes((event) => {
         'createdelightcore:braised_intestines_in_brown_sauce',
         'butchercraft:cooked_tripe',
         [
-          e.recipes.create.cutting(iner, iner),
-          e.recipes.create.deploying(iner, [iner, 'festival_delicacies:greenonion']),
-          e.recipes.create.deploying(iner, [iner, 'butchercraft:lard']),
-          e.recipes.create.filling(iner, [iner, Fluid.of('createdelightcore:vinegar', 250)]),
-          e.recipes.create.deploying(iner, [iner, 'minecraft:bowl']),
+          cd_step_cutting(iner, iner),
+          cd_step_deploying(iner, iner, 'dumplings_delight:greenonion'),
+          cd_step_deploying(iner, iner, 'butchercraft:lard'),
+          cd_step_filling(iner, iner, 'createdelightcore:vinegar', 250),
+          cd_step_deploying(iner, iner, 'minecraft:bowl'),
         ]
       );
     }
@@ -71,17 +71,16 @@ ServerEvents.recipes((event) => {
   run(
     [
       'butchercraft:cooked_tripe',
-      'festival_delicacies:greenonion',
+      'dumplings_delight:greenonion',
       'butchercraft:lard',
       'vintagedelight:vinegar_bottle',
       'createdelightcore:braised_intestines_in_brown_sauce',
     ],
     () => {
       e.recipes.farmersdelight
-        .cooking(
-          [
+        .cooking('meals', [
             'butchercraft:cooked_tripe',
-            'festival_delicacies:greenonion',
+            'dumplings_delight:greenonion',
             'butchercraft:lard',
             'vintagedelight:vinegar_bottle',
           ],
@@ -96,14 +95,14 @@ ServerEvents.recipes((event) => {
   run(
     [
       'createdelightcore:boiling_water_cabbage',
-      'festival_delicacies:chinese_cabbage',
+      'dumplings_delight:chinese_cabbage',
       'minecraft:bowl',
       'vintagedelight:salt_dust',
       'minecraft:water',
     ],
     () => {
       e.recipes.create.mixing('createdelightcore:boiling_water_cabbage', [
-        'festival_delicacies:chinese_cabbage',
+        'dumplings_delight:chinese_cabbage',
         'minecraft:bowl',
         'vintagedelight:salt_dust',
         Fluid.of('minecraft:water', 500),
@@ -112,16 +111,15 @@ ServerEvents.recipes((event) => {
   );
   run(
     [
-      'festival_delicacies:chinese_cabbage',
+      'dumplings_delight:chinese_cabbage',
       'vintagedelight:salt_dust',
       'minecraft:water_bucket',
       'createdelightcore:boiling_water_cabbage',
     ],
     () => {
       e.recipes.farmersdelight
-        .cooking(
-          [
-            'festival_delicacies:chinese_cabbage',
+        .cooking('meals', [
+            'dumplings_delight:chinese_cabbage',
             'vintagedelight:salt_dust',
             'minecraft:water_bucket',
           ],
@@ -136,7 +134,7 @@ ServerEvents.recipes((event) => {
   run(['minecraft:slime_ball'], () => {
     e.recipes.create
       .splashing(
-        ['minecraft:slime_ball', Item.of('minecraft:slime_ball').withChance(0.1)],
+        ['minecraft:slime_ball', CreateItem.of('minecraft:slime_ball', 0.1)],
         Ingredient.of('#c:gelatin').subtract('minecraft:slime_ball')
       )
       .id('createdelightcore:splashing/gelatin');
@@ -249,7 +247,7 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.create.crushing(
-        ['4x minecraft:bone_meal', Item.of('minecraft:bone_meal', 4).withChance(0.25)],
+        ['4x minecraft:bone_meal', CreateItem.of('4x minecraft:bone_meal', 0.25)],
         [
           [
             'butchercraft:cow_skull_head_item',
@@ -269,7 +267,7 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.create.crushing(
-        ['3x minecraft:bone_meal', Item.of('minecraft:bone_meal', 2).withChance(0.25)],
+        ['3x minecraft:bone_meal', CreateItem.of('2x minecraft:bone_meal', 0.25)],
         [['butchercraft:chicken_skull_head_item', 'butchercraft:rabbit_skull_head_item']]
       );
     }

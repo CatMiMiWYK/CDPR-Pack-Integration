@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('vintagedelight:vintage_tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'vintagedelight:meat_pizza',
     'vintagedelight:meat_pizza_slice',
     'vintagedelight:apple_sauce_bottle',

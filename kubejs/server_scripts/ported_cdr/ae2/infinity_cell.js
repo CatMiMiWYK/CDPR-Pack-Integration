@@ -5,8 +5,8 @@ const transitionalItem = 'createdelightcore:incomplete_infinity_cell';
 const Inf_Fluid = [
   'minecraft:water',
   'minecraft:lava',
-  'alexscaves:acid',
-  'alexscaves:purple_soda',
+  'alexscavesup:acid',
+  'alexscavesup:purple_soda',
   'vintageimprovements:sulfuric_acid',
   'ratatouille:cocoa_liquor',
   'createdelightcore:egg_yolk',
@@ -40,10 +40,12 @@ const Inf_Fluid = [
 ];
 ServerEvents.recipes((event) => {
   const { create } = event.recipes;
+  // 当前 ExtendedAE 版本没有 extendedae:infinity_cell，整套配方跳过
+  if (!global.itemExists('extendedae:infinity_cell')) return;
   Inf_Fluid.forEach((f) => {
     create
       .sequenced_assembly(
-        Item.of('expatternprovider:infinity_cell', `{record:{"#c":"ae2:f",id:"${f}"}}`),
+        Item.of('extendedae:infinity_cell', 1, `{record:{"#c":"ae2:f",id:"${f}"}}`),
         'ae2:cell_component_256k',
         create.filling(transitionalItem, [transitionalItem, Fluid.of(f, 1000)])
       )

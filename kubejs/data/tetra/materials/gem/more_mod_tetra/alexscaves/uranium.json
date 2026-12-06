@@ -1,4 +1,4 @@
-﻿{
+{
     "key":  "alex_uranium",
     "category":  "gem",
     "primary":  5.5,
@@ -29,7 +29,7 @@
                       },
     "conditions":  [
                        {
-                           "type":  "c:mod_loaded",
+                           "type": "neoforge:mod_loaded",
                            "modid":  "alexscavesup"
                        }
                    ],

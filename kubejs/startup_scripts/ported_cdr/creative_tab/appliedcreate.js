@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('appliedcreate:main', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'appliedcreate:me_gearbox',
     'appliedcreate:kinetic_energy_acceptor',
     'appliedcreate:creative_stress_cell',

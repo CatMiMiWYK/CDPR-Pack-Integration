@@ -1,3 +1,6 @@
-{
-  "replace": true
+﻿{
+  "replace": true,
+  "slots": [
+    "sword/blade"
+  ]
 }

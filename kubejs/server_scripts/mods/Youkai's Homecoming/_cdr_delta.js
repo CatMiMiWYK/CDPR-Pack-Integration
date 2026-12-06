@@ -95,14 +95,14 @@ ServerEvents.recipes((event) => {
           'minecraft:water_bucket',
           '2x farmersdelight:salmon_slice',
           'minecraft:bone_meal',
-          Item.of('oceanic_delight:salmon_eggs').withChance(0.5),
+          CreateItem.of('oceanic_delight:salmon_eggs', 0.5),
         ])
         .id('youkaishomecoming:roe');
     }
   );
   run(['farmersrespite:yellow_tea_leaves', 'youkaishomecoming:white_tea_leaves'], () => {
     e.recipes.minecraft.smoking(
-      'farmersrespite:yellow_tea_leaves',
+      Item.of('farmersrespite:yellow_tea_leaves'),
       'youkaishomecoming:white_tea_leaves'
     );
   });
@@ -157,5 +157,5 @@ ServerEvents.tags('item', (e) => {
     'alexscavesup:lanternfish',
   ]);
   add('c:pufferfish', ['minecraft:pufferfish', 'crabbersdelight:pufferfish_slice']);
-  add('createdelightcore:raw_radgill', ['cavedelight:radgill_slice', 'alexscavesup:radgill']);
+  add('createdelightcore:raw_radgill', ['cavesdelight:radgill_slice', 'alexscavesup:radgill']);
 });

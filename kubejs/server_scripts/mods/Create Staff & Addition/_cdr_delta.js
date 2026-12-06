@@ -26,7 +26,7 @@ ServerEvents.recipes((event) => {
             iner_1,
             Fluid.of('createmetallurgy:molten_copper', 450),
           ]),
-          e.recipes.create.deploying(iner_1, [iner_1, 'create:fluid_pipe']),
+          cd_step_deploying(iner_1, iner_1, 'create:fluid_pipe'),
           e.recipes.create.filling(iner_1, [iner_1, Fluid.water(250)]),
         ]
       );
@@ -45,9 +45,9 @@ ServerEvents.recipes((event) => {
         let iner_1 = 'create_sa:incomplete_hydraulic_engine';
         e.recipes.create
           .sequenced_assembly('create_sa:hydraulic_engine', 'create:copper_sheet', [
-            e.recipes.create.deploying(iner_1, [iner_1, 'create:cogwheel']),
-            e.recipes.create.deploying(iner_1, [iner_1, 'create:large_cogwheel']),
-            e.recipes.create.deploying(iner_1, [iner_1, '#c:spring/below_500']),
+            cd_step_deploying(iner_1, iner_1, 'create:cogwheel'),
+            cd_step_deploying(iner_1, iner_1, 'create:large_cogwheel'),
+            cd_step_deploying(iner_1, iner_1, '#c:spring/below_500'),
             e.recipes.create.filling(iner_1, [iner_1, Fluid.water(100)]),
           ])
           .loops(3)
@@ -64,8 +64,8 @@ ServerEvents.recipes((event) => {
           iner_2,
           Fluid.of('createdelightcore:molten_andesite', 450),
         ]),
-        e.recipes.create.deploying(iner_2, [iner_2, '#c:spring/between_500_2_1000']),
-        e.recipes.create.deploying(iner_2, [iner_2, '#c:nuggets/tungsten']),
+        cd_step_deploying(iner_2, iner_2, '#c:spring/between_500_2_1000'),
+        cd_step_deploying(iner_2, iner_2, '#c:nuggets/tungsten'),
       ]);
     }
   );
@@ -79,9 +79,9 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.create.sequenced_assembly('create_sa:steam_engine', 'create_sa:heat_engine', [
-        e.recipes.create.filling(iner_3, [iner_3, Fluid.of('createmetallurgy:molten_brass', 450)]),
-        e.recipes.create.deploying(iner_3, [iner_3, 'create:electron_tube']),
-        e.recipes.create.deploying(iner_3, [iner_3, 'create:propeller']),
+        cd_step_filling(iner_3, iner_3, 'createmetallurgy:molten_brass', 450),
+        cd_step_deploying(iner_3, iner_3, 'create:electron_tube'),
+        cd_step_deploying(iner_3, iner_3, 'create:propeller'),
       ]);
     }
   );

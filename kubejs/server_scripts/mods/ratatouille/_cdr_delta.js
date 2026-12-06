@@ -61,7 +61,7 @@ ServerEvents.recipes((event) => {
           'ratatouille:cake_base',
           Fluid.of('createdelightcore:espresso_fluid', 1000),
         ]),
-        e.recipes.create.deploying('ratatouille:cake_base', [
+        cd_deploy('ratatouille:cake_base', [
           'ratatouille:cake_base',
           'createcafe:roasted_coffee_beans',
         ]),
@@ -83,12 +83,12 @@ ServerEvents.recipes((event) => {
         'ratatouille:cake_base',
         [
           e.recipes.create.filling(iner, [iner, Fluid.lava(250)]),
-          e.recipes.create.deploying(iner, [iner, 'minecraft:gunpowder']),
-          e.recipes.create.deploying(
+          cd_step_deploying(iner, iner, 'minecraft:gunpowder'),
+          cd_deploy(
             [iner, 'minecraft:bucket'],
             [iner, 'mynethersdelight:hot_cream']
           ),
-          e.recipes.create.deploying(iner, [iner, 'minecraft:magma_cream']),
+          cd_step_deploying(iner, iner, 'minecraft:magma_cream'),
         ]
       );
     }
@@ -207,17 +207,16 @@ ServerEvents.recipes((event) => {
   });
   run(['createdelightcore:oat_bread', 'vintagedelight:oat_dough'], () => {
     e.recipes.minecraft
-      .smoking('createdelightcore:oat_bread', 'vintagedelight:oat_dough')
+      .smoking(Item.of('createdelightcore:oat_bread'), 'vintagedelight:oat_dough')
       .id('createdelightcore:bread_from_smoking');
   });
   run(['createdelightcore:oat_bread', 'vintagedelight:oat_dough'], () => {
     e.recipes.minecraft
-      .smelting('createdelightcore:oat_bread', 'vintagedelight:oat_dough')
+      .smelting(Item.of('createdelightcore:oat_bread'), 'vintagedelight:oat_dough')
       .id('createdelightcore:bread_from_smelting');
   });
   run(['farmersdelight:rice', 'minecraft:sugar', 'fruitsdelight:mangosteen_cake'], () => {
-    e.recipes.farmersdelight.cooking(
-      [
+    e.recipes.farmersdelight.cooking('meals', [
         'farmersdelight:rice',
         'minecraft:sugar',
         'minecraft:sugar',

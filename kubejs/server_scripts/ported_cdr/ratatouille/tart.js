@@ -3,11 +3,11 @@ ServerEvents.recipes((e) => {
 
   remove_recipes_id(e, ['bakeries:raw_egg_tart', 'bakeries:dough_crafting_table/egg_tart_shell']);
   e.recipes.bakeries
-    .dough_crafting_table('bakeries:egg_tart_shell', 'createdelightcore:puff_pastry', 3)
+    .dough_crafting_table('3x bakeries:egg_tart_shell', 'createdelightcore:puff_pastry')
     .id('createdelightcore:dough_crafting_table/egg_tart_shell');
   create
     .mixing(Fluid.of('createdelightcore:egg_tart_fluid', 1000), [
-      FluidIngredients('neoforge:egg_yolk', 750),
+      FluidIngredients('c:egg_yolk', 750),
       Fluid.of('cosmopolitan:cream', 250),
       '2x minecraft:sugar',
     ])
@@ -24,10 +24,8 @@ ServerEvents.recipes((e) => {
     .mode(1)
     .id('createdelightcore:curving/egg_tart_shell');
   baking(e, 'bakeries:raw_egg_tart', 'bakeries:egg_tart', 1, 'food', 100);
-  create
-    .deploying('fruitsdelight:lemon_tart', ['bakeries:egg_tart', 'fruitsdelight:lemon_slice'])
+  cd_deploy('fruitsdelight:lemon_tart', ['bakeries:egg_tart', 'fruitsdelight:lemon_slice'])
     .id('createdelightcore:deploying/lemon_tart');
-  create
-    .deploying('fruitsdelight:fig_tart', ['bakeries:egg_tart', 'fruitsdelight:fig'])
+  cd_deploy('fruitsdelight:fig_tart', ['bakeries:egg_tart', 'fruitsdelight:fig'])
     .id('createdelightcore:deploying/fig_tart');
 });

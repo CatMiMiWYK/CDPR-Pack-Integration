@@ -22,8 +22,8 @@ ServerEvents.recipes((e) => {
     let iner = 'createdelightcore:steel_casing';
     create
       .sequenced_assembly('createdelightcore:copper_coil', iner, [
-        create.deploying(iner, [iner, 'createaddition:copper_wire']),
-        create.deploying(iner, [iner, 'create:copper_sheet']),
+        cd_deploy(iner, [iner, 'createaddition:copper_wire']),
+        cd_deploy(iner, [iner, 'create:copper_sheet']),
       ])
       .loops(2)
       .transitionalItem(iner)
@@ -35,8 +35,8 @@ ServerEvents.recipes((e) => {
     .crushing(
       [
         'create:crushed_raw_tin',
-        Item.of('create:crushed_raw_tin').withChance(0.75),
-        Item.of('create:experience_nugget').withChance(0.75),
+        CreateItem.of('create:crushed_raw_tin', 0.75),
+        CreateItem.of('create:experience_nugget', 0.75),
       ],
       'createdelightcore:deepslate_tin_ore'
     )
@@ -71,7 +71,7 @@ ServerEvents.recipes((e) => {
   );
   kubejs
     .shaped('createdelightcore:quality_absorber', ['ABA', 'ACA', 'AAA'], {
-      A: '#forge:plates/bronze',
+      A: Ingredient.of('#c:plates/bronze'),
       B: 'lightmanscurrency:trading_core',
       C: 'create:rose_quartz',
     })
@@ -81,7 +81,7 @@ ServerEvents.recipes((e) => {
     .shaped('createdelightcore:quality_harvest_calibrator_tier_1', ['ABA', 'CDC', 'AEA'], {
       A: 'create:brass_sheet',
       B: 'eclipticseasons:growth_detector',
-      C: '#createdelightcore:life_matter',
+      C: Ingredient.of('#createdelightcore:life_matter'),
       D: 'createdelightcore:quality_absorber',
       E: 'create:precision_mechanism',
     })
@@ -91,10 +91,10 @@ ServerEvents.recipes((e) => {
     let iner = 'createdelightcore:quality_harvest_calibrator_tier_1';
     create
       .sequenced_assembly('createdelightcore:quality_harvest_calibrator_tier_2', iner, [
-        create.deploying(iner, [iner, 'create:precision_mechanism']),
-        create.deploying(iner, [iner, 'createdelightcore:normal_genetic_seed']),
+        cd_deploy(iner, [iner, 'create:precision_mechanism']),
+        cd_deploy(iner, [iner, 'createdelightcore:normal_genetic_seed']),
         create.filling(iner, [iner, Fluid.of('netherexp:ectoplasm', 250)]),
-        create.deploying(iner, [iner, '#createdelightcore:life_matter']),
+        cd_deploy(iner, [iner, Ingredient.of('#createdelightcore:life_matter')]),
         create.pressing(iner, iner),
       ])
       .transitionalItem(iner)
@@ -108,7 +108,7 @@ ServerEvents.recipes((e) => {
       [' A A ', 'BCDCB', ' EFE ', 'BCGCB', ' A A '],
       {
         A: 'create_new_age:overcharged_diamond',
-        B: '#createdelightcore:life_matter',
+        B: Ingredient.of('#createdelightcore:life_matter'),
         C: 'createdelightcore:pure_genetic_seed',
         D: 'create:experience_block',
         E: 'create:precision_mechanism',
@@ -122,7 +122,7 @@ ServerEvents.recipes((e) => {
     .shaped('createdelightcore:quality_harvest_controller', ['ABA', 'CDC', 'AEA'], {
       A: 'create:brass_sheet',
       B: 'create:mechanical_harvester',
-      C: '#createdelightcore:life_matter',
+      C: Ingredient.of('#createdelightcore:life_matter'),
       D: 'create:precision_mechanism',
       E: 'create:brass_casing',
     })
@@ -150,14 +150,6 @@ ServerEvents.recipes((e) => {
     .secondaryFluidInput(0)
     .id('createdelightcore:pressurizing/cryo_fuel');
 
-  createmetallurgy
-    .alloying(Fluid.of('createdelightcore:molten_forged_steel', 360), [
-      Fluid.of('createmetallurgy:molten_netherite', 30),
-      Fluid.of('createdelightcore:spent_liquor', 250),
-      '4x tetra:metal_scrap',
-    ])
-    .heatRequirement('superheated')
-    .id('createdelightcore:alloying/forged_steel');
 
   metal_production_line_3(
     e,
@@ -171,54 +163,32 @@ ServerEvents.recipes((e) => {
     80
   );
 
-  kubejs
-    .shaped('createdelightcore:forged_steel_block', ['AAA', 'AAA', 'AAA'], {
-      A: 'createdelightcore:forged_steel_ingot',
-    })
-    .id('createdelightcore:crafting/forged_steel_ingot_2_forged_steel_block');
 
-  kubejs
-    .shapeless('9x createdelightcore:forged_steel_ingot', 'createdelightcore:forged_steel_block')
-    .id('createdelightcore:crafting/forged_steel_block_2_forged_steel_ingot');
 
-  create
-    .pressing('createdelightcore:forged_steel_sheet', 'createdelightcore:forged_steel_ingot')
-    .id('createdelightcore:pressing/forged_steel_sheet');
 
-  // 配置模块充能配方（原为 kubejs/data/createdelightcore/recipes/ 下的数据包配方）
-  e.recipes.createdelightcore
-    .configuration_module_refill(
-      'createdelightcore:control_configuration_module',
-      ['createdelightcore:brass_control_component'],
-      4
-    )
-    .id('createdelightcore:control_configuration_module_refill');
-  e.recipes.createdelightcore
-    .configuration_module_refill(
-      'createdelightcore:fluid_configuration_module',
-      ['createdelightcore:copper_fluid_component', 'createdelightcore:sealed_joint_component'],
-      8
-    )
-    .id('createdelightcore:fluid_configuration_module_refill');
-  e.recipes.createdelightcore
-    .configuration_module_refill(
-      'createdelightcore:kinetic_configuration_module',
-      ['createdelightcore:kinetic_transmission_component'],
-      4
-    )
-    .id('createdelightcore:kinetic_configuration_module_refill');
-  e.recipes.createdelightcore
-    .configuration_module_refill(
-      'createdelightcore:logistics_configuration_module',
-      ['createdelightcore:logic_component'],
-      4
-    )
-    .id('createdelightcore:logistics_configuration_module_refill');
-  e.recipes.createdelightcore
-    .configuration_module_refill(
-      'createdelightcore:structural_configuration_module',
-      ['createdelightcore:andesite_structure_component'],
-      4
-    )
-    .id('createdelightcore:structural_configuration_module_refill');
+  // 配置模块充能配方（1.21 构造器为 category/module/requirements/charge，改走 e.custom）
+  const refillModule = (module, requirements, charge, id) => {
+    e.custom({
+      type: 'createdelightcore:configuration_module_refill',
+      category: 'misc',
+      module: { item: module },
+      ingredients: requirements.map(([item, count]) => ({ ingredient: { item: item }, count: count })),
+      charge: charge
+    }).id(id);
+  };
+  refillModule('createdelightcore:control_configuration_module',
+    [['createdelightcore:brass_control_component', 1]], 4,
+    'createdelightcore:control_configuration_module_refill');
+  refillModule('createdelightcore:fluid_configuration_module',
+    [['createdelightcore:copper_fluid_component', 1], ['createdelightcore:sealed_joint_component', 1]], 8,
+    'createdelightcore:fluid_configuration_module_refill');
+  refillModule('createdelightcore:kinetic_configuration_module',
+    [['createdelightcore:kinetic_transmission_component', 1]], 4,
+    'createdelightcore:kinetic_configuration_module_refill');
+  refillModule('createdelightcore:logistics_configuration_module',
+    [['createdelightcore:logic_component', 1]], 4,
+    'createdelightcore:logistics_configuration_module_refill');
+  refillModule('createdelightcore:structural_configuration_module',
+    [['createdelightcore:andesite_structure_component', 1]], 4,
+    'createdelightcore:structural_configuration_module_refill');
 });

@@ -2,7 +2,7 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('iceandfire:items', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     add([
       'dreadsteel:dreadsteel_ingot',
       'dreadsteel:kit_default',
@@ -10,7 +10,7 @@ try {
       'dreadsteel:kit_black',
       'dreadsteel:kit_bronze',
     ]);
-    e.remove([
+    global.cdTabRemove(e, [
       'iceandfire:dragonsteel_fire_sword',
       'iceandfire:dragonsteel_fire_pickaxe',
       'iceandfire:dragonsteel_fire_axe',

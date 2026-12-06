@@ -88,20 +88,8 @@ ServerEvents.recipes((e) => {
     .mixing('create_bic_bit:raw_churros', ['bakeries:flour', 'minecraft:sugar', Fluid.water(100)])
     .id('createdelightcore:mixing/raw_churros');
   create
-    .filling('create_bic_bit:ketchup_bottle', [
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-      'minecraft:glass_bottle',
-    ])
-    .id('createdelightcore:filling/ketchup_bottle');
-  create
-    .emptying(
-      [Fluid.of('create_central_kitchen:tomato_sauce', 250), 'minecraft:glass_bottle'],
-      'create_bic_bit:ketchup_bottle'
-    )
-    .id('createdelightcore:emptying/ketchup');
-  create
     .mixing(Fluid.of('create_bic_bit:mayonnaise', 250), [
-      FluidIngredients('neoforge:egg_yolk', 100),
+      FluidIngredients('c:egg_yolk', 100),
       Fluid.of('createdieselgenerators:plant_oil', 250),
     ])
     .id('createdelightcore:mixing/mayonnaise_recipe');
@@ -118,7 +106,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:compacting/cheese_curds');
   threshing(e, 'minecraft:sunflower', [
     '2x create_bic_bit:sunflower_seeds',
-    Item.of('2x create_bic_bit:sunflower_seeds').withChance(0.5),
+    CreateItem.of('2x create_bic_bit:sunflower_seeds', 0.5),
     'createaddition:biomass',
   ]);
   create
@@ -130,15 +118,15 @@ ServerEvents.recipes((e) => {
   create
     .mixing(Fluid.of('create_bic_bit:stamppot', 250), [
       '4x minecraft:baked_potato',
-      '2x some_assembly_required:chopped_carrot',
-      'some_assembly_required:sliced_onion',
+      '2x someassemblyrequired:chopped_carrot',
+      'someassemblyrequired:sliced_onion',
     ])
     .id('createdelightcore:compat/farmersdelight/stamppot_recipe2');
   create
     .mixing('create_bic_bit:raw_cheese_souffle', [
-      '#forge:cheese',
+      '#c:cheese',
       'bakeries:flour',
-      FluidIngredients('neoforge:egg_yolk', 100),
+      FluidIngredients('c:egg_yolk', 100),
     ])
     .id('createdelightcore:mixing/raw_cheese_souffle');
   create
@@ -149,25 +137,25 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:compat/farmersdelight/sweet_dough_recipe2');
   create
     .mixing('create_bic_bit:raw_frikandel', [
-      '#forge:meat/processed/raw',
+      '#c:meat/processed/raw',
       'bakeries:flour',
-      FluidIngredients('neoforge:egg_yolk', 100),
+      FluidIngredients('c:egg_yolk', 100),
     ])
     .id('createdelightcore:mixing/frikandel_recipe');
   create
     .mixing('create_bic_bit:raw_kroket', [
-      '#forge:meat/processed/raw',
+      '#c:meat/processed/raw',
       '2x bakeries:flour',
       'createdelightcore:butter',
-      FluidIngredients('neoforge:egg_yolk', 100),
+      FluidIngredients('c:egg_yolk', 100),
     ])
     .id('createdelightcore:mixing/kroket_recipe');
   create
     .mixing('2x create_bic_bit:raw_bitterballen', [
-      '#forge:meat/processed/raw',
+      '#c:meat/processed/raw',
       'bakeries:flour',
       'createdelightcore:butter',
-      FluidIngredients('neoforge:egg_yolk', 100),
+      FluidIngredients('c:egg_yolk', 100),
     ])
     .id('createdelightcore:mixing/bitterballen_recipe');
   create
@@ -182,7 +170,7 @@ ServerEvents.recipes((e) => {
   create
     .mixing('create_deepfried:raw_tempura', [
       'bakeries:flour',
-      '#forge:seafood',
+      '#c:seafood',
       Fluid.of('minecraft:water', 50),
     ])
     .id('createdelightcore:compat/farmersdelight/mixing/raw_tempura');
@@ -196,23 +184,17 @@ ServerEvents.recipes((e) => {
   create
     .mixing('create_deepfried:raw_tempura', [
       'bakeries:flour',
-      '3x #forge:vegetables',
+      '3x #c:vegetables',
       Fluid.of('minecraft:water', 50),
     ])
     .id('createdelightcore:mixing/raw_tempura');
   create
     .mixing('create_deepfried:raw_onion_rings', [
-      'some_assembly_required:sliced_onion',
+      'someassemblyrequired:sliced_onion',
       'bakeries:flour',
       Fluid.of('minecraft:water', 50),
     ])
     .id('createdelightcore:compat/farmersdelight/mixing/raw_onion_rings2');
-  create
-    .filling('createdelightcore:ketchup_corn_dog', [
-      'create_deepfried:corn_dog',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/ketchup_corn_dog');
   create
     .filling('createdelightcore:mayo_corn_dog', [
       'create_deepfried:corn_dog',
@@ -225,64 +207,19 @@ ServerEvents.recipes((e) => {
       Fluid.of('create_bic_bit:mayonnaise', 250),
     ])
     .id('createdelightcore:filling/classic_corn_dog_from_ketchup_corn_dog');
-  create
-    .filling('corn_delight:classic_corn_dog', [
-      'createdelightcore:mayo_corn_dog',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/classic_corn_dog_from_mayo_corn_dog');
-  create
-    .filling('create_bic_bit:ketchup_topped_kroket_sandwich', [
-      'create_bic_bit:kroket_sandwich',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/ketchup_kroket_sandwich');
-  create
-    .filling('create_bic_bit:mayonnaise_ketchup_topped_kroket_sandwich', [
-      'create_bic_bit:mayonnaise_topped_kroket_sandwich',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/mayonnaise_ketchup_kroket_sandwich');
-  create
-    .filling('create_bic_bit:ketchup_topped_frikandel_sandwich', [
-      'create_bic_bit:frikandel_sandwich',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/ketchup_frikandel_sandwich');
-  create
-    .filling('create_bic_bit:mayonnaise_ketchup_topped_frikandel_sandwich', [
-      'create_bic_bit:mayonnaise_topped_frikandel_sandwich',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/mayonnaise_ketchup_frikandel_sandwich');
-  create
-    .filling('create_bic_bit:wrapped_ketchup_topped_fries', [
-      'create_bic_bit:wrapped_fries',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/wrapped_ketchup_fries');
-  create
-    .filling('create_bic_bit:wrapped_mayonnaise_ketchup_topped_fries', [
-      'create_bic_bit:wrapped_mayonnaise_topped_fries',
-      Fluid.of('create_central_kitchen:tomato_sauce', 250),
-    ])
-    .id('createdelightcore:filling/wrapped_mayonnaise_ketchup_fries');
 
   kubejs
-    .shaped('create_bic_bit:wrapped_coated_churros', [
-      ['minecraft:air', 'create_bic_bit:coated_churros'],
-      ['minecraft:air', 'minecraft:paper'],
-    ])
+      .shapeless('create_bic_bit:wrapped_coated_churros', [
+        'create_bic_bit:coated_churros',
+        'minecraft:paper',
+      ])
     .id('createdelightcore:crafting/wrapped_coated_churros');
-  create
-    .deploying('create_bic_bit:wrapped_coated_churros', [
+  cd_deploy('create_bic_bit:wrapped_coated_churros', [
       'create_bic_bit:coated_churros',
       'minecraft:paper',
     ])
     .id('createdelightcore:deploying/wrapped_coated_churros');
-  create
-    .deploying('create_deepfried:raw_donut', ['farmersdelight:wheat_dough', 'minecraft:stick'])
-    .keepHeldItem()
+  cd_deploy('create_deepfried:raw_donut', ['farmersdelight:wheat_dough', 'minecraft:stick'])
     .id('createdelightcore:deploying/raw_donut');
 });
 
@@ -294,7 +231,7 @@ ServerEvents.tags('minecraft:item', (e) => {
     'create_deepfried:yuca',
     'create_deepfried:apple_slices',
   ]);
-  e.add('neoforge:seafood', [
+  e.add('c:seafood', [
     '#minecraft:fishes',
     '#crabbersdelight:lobster',
     '#crabbersdelight:crab',
@@ -302,11 +239,11 @@ ServerEvents.tags('minecraft:item', (e) => {
   ]);
 });
 LootJS.modifiers((e) => {
-  e.addBlockLootModifier('minecraft:dead_bush').removeLoot('create_deepfried:yuca');
-  e.addBlockLootModifier('minecraft:sunflower').removeLoot('create_bic_bit:sunflower_seeds');
+  e.addBlockModifier('minecraft:dead_bush').removeLoot('create_deepfried:yuca');
+  e.addBlockModifier('minecraft:sunflower').removeLoot('create_bic_bit:sunflower_seeds');
 });
 ServerEvents.tags('minecraft:item', (e) => {
-  e.add('neoforge:mayonnaise', ['create_bic_bit:mayonnaise_bottle']);
+  e.add('c:mayonnaise', ['create_bic_bit:mayonnaise_bottle']);
   e.removeAllTagsFrom([
     'create_bic_bit:unripe_cheese',
     'create_bic_bit:waxed_unripe_cheese',

@@ -30,14 +30,14 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:casting_in_basin/golden_carrot_crate');
 
   vintageimprovements
-    .pressurizing(['minecraft:deepslate'], [Fluid.lava(50), '#forge:cobblestone'])
+    .pressurizing(['minecraft:deepslate'], [Fluid.lava(50), '#c:cobblestone'])
     .heated()
     .id('createdelightcore:pressurizing/deepslate');
   create
     .sequenced_assembly(
       [
-        Item.of('minecraft:budding_amethyst').withChance(0.1),
-        Item.of('minecraft:amethyst_block').withChance(0.9),
+        CreateItem.of('minecraft:budding_amethyst', 0.1),
+        CreateItem.of('minecraft:amethyst_block', 0.9),
       ],
       'minecraft:amethyst_block',
       [
@@ -68,8 +68,8 @@ ServerEvents.recipes((e) => {
   create
     .sequenced_assembly('minecraft:enchanted_golden_apple', 'minecraft:apple', [
       create.filling(iner_1, [iner_1, Fluid.of('create_enchantment_industry:experience', 120)]),
-      create.deploying(iner_1, [iner_1, 'minecraft:gold_block']),
-      create.deploying(iner_1, [iner_1, 'minecraft:gold_block']),
+      cd_deploy(iner_1, [iner_1, 'minecraft:gold_block']),
+      cd_deploy(iner_1, [iner_1, 'minecraft:gold_block']),
       create_new_age.energising(iner_1, iner_1, 2000000),
     ])
     .loops(4)
@@ -84,7 +84,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:compacting/molasses_from_beetroot');
   create
     .compacting(Fluid.of('cosmopolitan:molasses', 500), [
-      '3x alexscaves:licoroot_vine',
+      '3x alexscavesup:licoroot_vine',
       Fluid.water(250),
     ])
     .id('createdelightcore:compacting/molasses_from_licoroot_vine');
@@ -107,7 +107,7 @@ ServerEvents.recipes((e) => {
     ])
     .id('createdelightcore:vacuumizing/blaze_rod');
 
-  e.replaceInput({ id: 'minecraft:sticky_piston' }, 'minecraft:slime_ball', '#forge:slimeballs');
+  e.replaceInput({ id: 'minecraft:sticky_piston' }, 'minecraft:slime_ball', '#c:slimeballs');
 });
 
 ServerEvents.tags('minecraft:item', (e) => {

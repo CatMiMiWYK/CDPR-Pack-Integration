@@ -1,3 +1,3 @@
 StartupEvents.modifyCreativeTab('createutilities:base', (e) => {
-  e.remove(['createutilities:void_chest', 'createutilities:gearcube']);
+  global.cdTabRemove(e, ['createutilities:void_chest', 'createutilities:gearcube']);
 });

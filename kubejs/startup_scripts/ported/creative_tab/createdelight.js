@@ -3,7 +3,7 @@
 try {
   // 物品栏分类
   StartupEvents.modifyCreativeTab('createdelightcore:food', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     //食物
     add([
       // 原材料
@@ -87,7 +87,7 @@ try {
     ]);
   });
   StartupEvents.modifyCreativeTab('createdelightcore:misc', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     add([
       // 矿物
       'createdelightcore:enriched_sky_stone_block',
@@ -153,7 +153,7 @@ try {
     ]);
   });
   StartupEvents.modifyCreativeTab('createdelightcore:fluid', (e) => {
-    const add = (arr) => e.add(arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
     add([
       // 熔融液体
       'createdelightcore:fire_dragon_blood_bucket',
@@ -207,28 +207,28 @@ try {
         'createdelightcore:order_deliverer_item',
         'createdelightcore:order_reputation_certificate',
         'createdelightcore:quality_absorber',
-        'createdelightcore:life_matter_extractor',
+        'createdelightcore:life_matter_injector',
         'createdelightcore:order',
         'createdelightcore:unopened_order',
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'human' }),
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'elven' }),
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'dwarven' }),
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'monster' }),
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'drink' }),
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'dessert' }),
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'staple' }),
-        Item.of('createdelightcore:order_seal', { OrderSeal: 'feast' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'newcomer' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'small_trial' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'lenient_acceptance' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'specialty_supply' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'banquet_assortment' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'small_premium' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'bulk_purchase' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'quality_inspection' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'reputation_priority' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'cash_settlement' }),
-        Item.of('createdelightcore:order_clause', { OrderClause: 'urgent_delivery' }),
+        'createdelightcore:order_seal',
+        'createdelightcore:order_seal',
+        'createdelightcore:order_seal',
+        'createdelightcore:order_seal',
+        'createdelightcore:order_seal',
+        'createdelightcore:order_seal',
+        'createdelightcore:order_seal',
+        'createdelightcore:order_seal',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
+        'createdelightcore:order_clause',
       ]);
   });
 } catch (err) {

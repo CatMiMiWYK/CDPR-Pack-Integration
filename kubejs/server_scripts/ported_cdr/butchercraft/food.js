@@ -6,21 +6,20 @@ ServerEvents.recipes((e) => {
       'createdelightcore:braised_intestines_in_brown_sauce',
       'butchercraft:cooked_tripe',
       [
-        e.recipes.create.cutting(iner, iner),
-        e.recipes.create.deploying(iner, [iner, 'festival_delicacies:greenonion']),
-        e.recipes.create.deploying(iner, [iner, 'butchercraft:lard']),
-        e.recipes.create.filling(iner, [iner, Fluid.of('createdelightcore:vinegar', 250)]),
-        e.recipes.create.deploying(iner, [iner, 'minecraft:bowl']),
+        cd_step_cutting(iner, iner),
+        cd_step_deploying(iner, iner, 'dumplings_delight:greenonion'),
+        cd_step_deploying(iner, iner, 'butchercraft:lard'),
+        cd_step_filling(iner, iner, 'createdelightcore:vinegar', 250),
+        cd_step_deploying(iner, iner, 'minecraft:bowl'),
       ]
     )
     .transitionalItem(iner)
     .loops(1)
     .id('createdelightcore:braised_intestines_in_brown_sauce');
   e.recipes.farmersdelight
-    .cooking(
-      [
+    .cooking('meals', [
         'butchercraft:cooked_tripe',
-        'festival_delicacies:greenonion',
+        'dumplings_delight:greenonion',
         'butchercraft:lard',
         'vintagedelight:vinegar_bottle',
       ],
@@ -33,7 +32,7 @@ ServerEvents.recipes((e) => {
   //开水白菜
   e.recipes.create
     .mixing('createdelightcore:boiling_water_cabbage', [
-      'festival_delicacies:chinese_cabbage',
+      'dumplings_delight:chinese_cabbage',
       'minecraft:bowl',
       'vintagedelight:salt_dust',
       Fluid.of('minecraft:water', 500),
@@ -41,8 +40,7 @@ ServerEvents.recipes((e) => {
     .heated()
     .id('createdelightcore:boiling_water_cabbage');
   e.recipes.farmersdelight
-    .cooking(
-      ['festival_delicacies:chinese_cabbage', 'vintagedelight:salt_dust', 'minecraft:water_bucket'],
+    .cooking('meals', ['dumplings_delight:chinese_cabbage', 'vintagedelight:salt_dust', 'minecraft:water_bucket'],
       'createdelightcore:boiling_water_cabbage',
       1.0,
       200,

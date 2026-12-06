@@ -104,8 +104,8 @@ ServerEvents.recipes((e) => {
     create
       .sequenced_assembly('createdelightcore:enchanted_golden_lantern_fruit', iner, [
         create.filling(iner, [iner, Fluid.of('create_enchantment_industry:experience', 120)]),
-        create.deploying(iner, [iner, 'minecraft:gold_block']),
-        create.deploying(iner, [iner, 'minecraft:gold_block']),
+        cd_deploy(iner, [iner, 'minecraft:gold_block']),
+        cd_deploy(iner, [iner, 'minecraft:gold_block']),
         create_new_age.energising(iner, iner, 2000000),
       ])
       .loops(4)

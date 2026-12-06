@@ -13,7 +13,7 @@ ServerEvents.recipes((event) => {
   run(['create:polished_rose_quartz', 'create:rose_quartz'], () => {
     e.recipes.createmetallurgy
       .grinding(
-        ['2x create:polished_rose_quartz', Item.of('create:polished_rose_quartz').withChance(0.5)],
+        ['2x create:polished_rose_quartz', CreateItem.of('create:polished_rose_quartz', 0.5)],
         'create:rose_quartz'
       )
       .id('createdelightcore:grinder_polishing/rose_quartz');
@@ -22,7 +22,7 @@ ServerEvents.recipes((event) => {
     // e.recipes.vintageimprovements.polishing(
     //     [
     //         '2x createutilities:polished_amethyst',
-    //         Item.of('createutilities:polished_amethyst').withChance(0.5)
+    //         CreateItem.of('createutilities:polished_amethyst', 0.5)
     //     ],
     //     'minecraft:amethyst_shard',
     //     100, 1, true
@@ -33,7 +33,7 @@ ServerEvents.recipes((event) => {
       .grinding(
         [
           '2x createutilities:polished_amethyst',
-          Item.of('createutilities:polished_amethyst').withChance(0.5),
+          CreateItem.of('createutilities:polished_amethyst', 0.5),
         ],
         'minecraft:amethyst_shard'
       )

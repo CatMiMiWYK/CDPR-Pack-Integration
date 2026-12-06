@@ -54,7 +54,7 @@ function getHerbalCookieEffectId(stack) {
   } catch (err) {}
 
   let match = String(stack.nbt).match(/"c:effect_id"\s*:\s*"([^"]+)"/);
-  if (!match) match = String(stack.nbt).match(/forge:effect_id\s*:\s*"([^"]+)"/);
+  if (!match) match = String(stack.nbt).match(/c:effect_id\s*:\s*"([^"]+)"/);
   if (match) return match[1];
 
   match = String(stack.nbt).match(/EffectId\s*:\s*(\d+)/);

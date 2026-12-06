@@ -14,7 +14,7 @@ ServerEvents.recipes((event) => {
     [
       'immersive_aircraft:quadrocopter',
       'immersive_aircraft:propeller',
-      'quark:bamboo_planks',
+      'minecraft:bamboo_planks',
       'minecraft:scaffolding',
       'immersive_aircraft:engine',
     ],
@@ -24,7 +24,7 @@ ServerEvents.recipes((event) => {
         ['ABA', 'BCB', 'ADA'],
         {
           A: 'immersive_aircraft:propeller',
-          B: 'quark:bamboo_planks',
+          B: 'minecraft:bamboo_planks',
           C: 'minecraft:scaffolding',
           D: 'immersive_aircraft:engine',
         }

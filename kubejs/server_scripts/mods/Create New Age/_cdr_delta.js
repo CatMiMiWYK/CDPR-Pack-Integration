@@ -61,9 +61,9 @@ ServerEvents.recipes((event) => {
         'create_new_age:reinforced_energiser',
         'create_new_age:advanced_energiser',
         [
-          e.recipes.create.deploying(iner, [iner, 'create_new_age:overcharged_diamond']),
-          e.recipes.create.deploying(iner, [iner, 'createdelightcore:bleak_electron_tube']),
-          e.recipes.create.deploying(iner, [iner, 'alexscavesup:tesla_bulb']),
+          cd_step_deploying(iner, iner, 'create_new_age:overcharged_diamond'),
+          cd_step_deploying(iner, iner, 'createdelightcore:bleak_electron_tube'),
+          cd_step_deploying(iner, iner, 'alexscavesup:tesla_bulb'),
         ]
       );
     }
@@ -98,8 +98,8 @@ ServerEvents.recipes((event) => {
         'create_new_age:layered_magnet',
         'create_new_age:redstone_magnet',
         [
-          e.recipes.create.deploying(iner_3, [iner_3, 'create_new_age:overcharged_golden_sheet']),
-          e.recipes.create.deploying(iner_3, [iner_3, 'create_new_age:overcharged_iron_sheet']),
+          cd_step_deploying(iner_3, iner_3, 'create_new_age:overcharged_golden_sheet'),
+          cd_step_deploying(iner_3, iner_3, 'create_new_age:overcharged_iron_sheet'),
         ]
       );
     }
@@ -169,8 +169,8 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.create.sequenced_assembly('create_new_age:carbon_brushes', 'create:shaft', [
-        e.recipes.create.deploying(iner_4, [iner_4, 'createaddition:copper_spool']),
-        e.recipes.create.deploying(iner_4, [iner_4, 'createdelightcore:carbon_plate']),
+        cd_step_deploying(iner_4, iner_4, 'createaddition:copper_spool'),
+        cd_step_deploying(iner_4, iner_4, 'createdelightcore:carbon_plate'),
         e.recipes.create.filling(iner_4, [
           iner_4,
           Fluid.of('createdelightcore:molten_andesite', 810),
@@ -213,8 +213,8 @@ ServerEvents.recipes((event) => {
         '2x create_new_age:basic_motor',
         'createaddition:electric_motor',
         [
-          e.recipes.create.deploying(iner, [iner, 'createaddition:copper_spool']),
-          e.recipes.create.deploying(iner, [iner, 'create_sa:heat_engine']),
+          cd_step_deploying(iner, iner, 'createaddition:copper_spool'),
+          cd_step_deploying(iner, iner, 'create_sa:heat_engine'),
           e.recipes.create.filling(iner, [
             iner,
             Fluid.of('createdelightcore:molten_andesite', 360),
@@ -230,8 +230,8 @@ ServerEvents.recipes((event) => {
         '2x create_new_age:advanced_motor',
         'create_new_age:basic_motor',
         [
-          e.recipes.create.deploying(iner_1, [iner_1, '#createaddition:high_current_spools']),
-          e.recipes.create.deploying(iner_1, [iner_1, 'create_sa:steam_engine']),
+          cd_step_deploying(iner_1, iner_1, '#createaddition:high_current_spools'),
+          cd_step_deploying(iner_1, iner_1, 'create_sa:steam_engine'),
           e.recipes.create.filling(iner_1, [
             iner_1,
             Fluid.of('createmetallurgy:molten_obdurium', 360),
@@ -252,8 +252,8 @@ ServerEvents.recipes((event) => {
         '2x create_new_age:reinforced_motor',
         'create_new_age:advanced_motor',
         [
-          e.recipes.create.deploying(iner_2, [iner_2, 'createaddition:superconducting_spool']),
-          e.recipes.create.deploying(iner_2, [iner_2, 'createdelightcore:magnetic_mechanism']),
+          cd_step_deploying(iner_2, iner_2, 'createaddition:superconducting_spool'),
+          cd_step_deploying(iner_2, iner_2, 'createdelightcore:magnetic_mechanism'),
           e.recipes.create.filling(iner_2, [iner_2, FluidIngredients('c:molten_neodymium', 360)]),
         ]
       );
@@ -271,18 +271,19 @@ ServerEvents.recipes((event) => {
         'create_new_age:reactor_casing',
         'northstar:titanium_sheetmetal',
         [
-          e.recipes.create.deploying(iner_1, [iner_1, 'createmetallurgy:graphite']),
-          e.recipes.create.deploying(iner_1, [iner_1, 'alexscavesup:polymer_plate']),
-          e.recipes.create.pressing(iner_1, iner_1),
+          cd_step_deploying(iner_1, iner_1, 'createmetallurgy:graphite'),
+          cd_step_deploying(iner_1, iner_1, 'alexscavesup:polymer_plate'),
+          cd_step_pressing(iner_1, iner_1),
         ]
       );
     }
   );
   run(['create_new_age:reactor_glass', 'create_new_age:reactor_casing'], () => {
-    e.recipes.create.item_application('create_new_age:reactor_glass', [
-      'create_new_age:reactor_casing',
-      '#c:glass',
-    ]);
+    e.custom({
+      type: 'create:item_application',
+      ingredients: [cd_item_in('create_new_age:reactor_casing'), cd_item_in('#c:glass')],
+      results: [cd_item_out('create_new_age:reactor_glass')],
+    }).id('createdelightcore:item_application/reactor_glass');
   });
   run(['minecraft:stone', 'minecraft:clay', 'create_new_age:thorium'], () => {
     e.recipes.create.mixing('2x create_new_age:thorium', [

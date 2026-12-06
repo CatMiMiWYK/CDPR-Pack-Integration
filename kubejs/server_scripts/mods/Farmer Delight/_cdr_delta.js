@@ -22,7 +22,7 @@ ServerEvents.recipes((event) => {
         let iner = 'createdelightcore:potato_stew_beef';
         e.recipes.create
           .sequenced_assembly('farmersdelight:stuffed_potato', 'minecraft:potato', [
-            e.recipes.create.deploying(iner, [iner, '#c:beef/cooked']),
+            cd_step_deploying(iner, iner, '#c:beef/cooked'),
             e.recipes.create.filling(iner, [iner, FluidIngredients('c:milk', 50)]),
           ])
           .loops(1)
@@ -63,10 +63,10 @@ ServerEvents.recipes((event) => {
         let iner = 'farmersdelight:pie_crust';
         e.recipes.create
           .sequenced_assembly('createdelightcore:unbake_tarte_lune', iner, [
-            e.recipes.create.deploying(iner, [iner, 'minecraft:allium']),
-            e.recipes.create.deploying(iner, [iner, 'minecraft:cornflower']),
-            e.recipes.create.deploying(iner, [iner, 'farmersdelight:rice']),
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice']),
+            cd_step_deploying(iner, iner, 'minecraft:allium'),
+            cd_step_deploying(iner, iner, 'minecraft:cornflower'),
+            cd_step_deploying(iner, iner, 'farmersdelight:rice'),
+            cd_step_deploying(iner, iner, 'trailandtales_delight:cheese_slice'),
           ])
           .loops(1)
           .transitionalItem(iner)
@@ -106,8 +106,8 @@ ServerEvents.recipes((event) => {
         let iner = 'farmersdelight:pie_crust';
         e.recipes.create
           .sequenced_assembly('createdelightcore:unbake_cherry_cheese_pie', iner, [
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cherry_petal']),
-            e.recipes.create.deploying(iner, [iner, 'trailandtales_delight:cheese_slice']),
+            cd_step_deploying(iner, iner, 'trailandtales_delight:cherry_petal'),
+            cd_step_deploying(iner, iner, 'trailandtales_delight:cheese_slice'),
           ])
           .loops(1)
           .transitionalItem(iner)
@@ -122,8 +122,7 @@ ServerEvents.recipes((event) => {
             'trailandtales_delight:cheese_slice',
           ])
           .id('createdelightcore:shapeless/unbake_cherry_cheese_pie_1_manual_only');
-        e.recipes.create
-          .deploying('createdelightcore:unbake_cherry_cheese_pie', [
+        cd_deploy('createdelightcore:unbake_cherry_cheese_pie', [
             'farmersdelight:pie_crust',
             'trailandtales_delight:cherry_cheese_slice',
           ])
@@ -166,16 +165,16 @@ ServerEvents.recipes((event) => {
         let iner = 'farmersdelight:pie_crust';
         e.recipes.create
           .sequenced_assembly('createdelightcore:unbake_chocolate_pie', iner, [
-            e.recipes.create.filling(iner, [iner, Fluid.of('create:chocolate', 250)]),
-            e.recipes.create.filling(iner, [iner, Fluid.of('cosmopolitan:cream', 250)]),
+            cd_step_filling(iner, iner, 'create:chocolate', 250),
+            cd_step_filling(iner, iner, 'cosmopolitan:cream', 250),
           ])
           .loops(1)
           .transitionalItem(iner)
           .id('createdelightcore:sequenced_assembly/unbake_chocolate_pie_1');
         e.recipes.create
           .sequenced_assembly('createdelightcore:unbake_chocolate_pie', iner, [
-            e.recipes.create.deploying(iner, [iner, 'create:bar_of_chocolate']),
-            e.recipes.create.deploying(iner, [iner, '#c:cream']),
+            cd_step_deploying(iner, iner, 'create:bar_of_chocolate'),
+            cd_step_deploying(iner, iner, '#c:cream'),
           ])
           .loops(1)
           .transitionalItem(iner)
@@ -211,8 +210,8 @@ ServerEvents.recipes((event) => {
         let iner = 'farmersdelight:pie_crust';
         e.recipes.create
           .sequenced_assembly('createdelightcore:unbake_water_pie', iner, [
-            e.recipes.create.deploying(iner, [iner, '#c:flour']),
-            e.recipes.create.deploying(iner, [iner, 'minecraft:sugar']),
+            cd_step_deploying(iner, iner, '#c:flour'),
+            cd_step_deploying(iner, iner, 'minecraft:sugar'),
             e.recipes.create.filling(iner, [iner, Fluid.water(250)]),
           ])
           .loops(1)
@@ -241,8 +240,7 @@ ServerEvents.recipes((event) => {
       .id('createdelightcore:filling/cream_pumpkin_pie');
   });
   run(['bakeries:cream_pumpkin_pie', 'minecraft:pumpkin_pie'], () => {
-    e.recipes.create
-      .deploying('bakeries:cream_pumpkin_pie', ['minecraft:pumpkin_pie', '#c:cream'])
+    cd_deploy('bakeries:cream_pumpkin_pie', ['minecraft:pumpkin_pie', '#c:cream'])
       .id('createdelightcore:deploying/cream_pumpkin_pie');
   });
 });
@@ -262,19 +260,19 @@ ServerEvents.tags('item', (e) => {
   add('c:popcorn', ['corn_delight:caramel_popcorn']);
   add('neapolitan:vanilla', ['neapolitan:dried_vanilla_pods']);
   add('c:salad_ingredients/cabbage', [
-    'festival_delicacies:chinese_cabbage',
-    'festival_delicacies:chinese_cabbage_leaf',
+    'dumplings_delight:chinese_cabbage',
+    'dumplings_delight:chinese_cabbage_leaf',
   ]);
   add('c:vegetables/cabbage', [
-    'festival_delicacies:chinese_cabbage',
-    'festival_delicacies:chinese_cabbage_leaf',
+    'dumplings_delight:chinese_cabbage',
+    'dumplings_delight:chinese_cabbage_leaf',
   ]);
   add('c:crops/cabbage', [
-    'festival_delicacies:chinese_cabbage',
-    'festival_delicacies:chinese_cabbage_leaf',
+    'dumplings_delight:chinese_cabbage',
+    'dumplings_delight:chinese_cabbage_leaf',
   ]);
   add('createdelightcore:cabbage_leaves', [
-    'festival_delicacies:chinese_cabbage_leaf',
+    'dumplings_delight:chinese_cabbage_leaf',
     'farmersdelight:cabbage_leaf',
   ]);
   add('culturaldelights:all_eggplants', ['festival_delicacies:eggplant']);

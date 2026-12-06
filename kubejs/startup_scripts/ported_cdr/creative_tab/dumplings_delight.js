@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('dumplings_delight:dumplings_delight', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'dumplings_delight:chinese_cabbage',
     'dumplings_delight:chinese_cabbage_leaf',
     'dumplings_delight:chinese_cabbage_seeds',

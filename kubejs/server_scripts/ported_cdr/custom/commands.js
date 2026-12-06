@@ -227,7 +227,7 @@ function cdOrderCommandGenerate(source, player, grade) {
     return 0;
   }
 
-  player.give(Item.of('createdelightcore:order', 1, { createdelightOrderInfo: order }));
+  player.give(Item.of('createdelightcore:order', 1, { 'minecraft:custom_data': { createdelightOrderInfo: order } }));
   cdOrderCommandSend(
     source,
     Text.translate(

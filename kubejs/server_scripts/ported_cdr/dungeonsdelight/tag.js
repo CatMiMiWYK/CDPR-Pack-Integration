@@ -3,6 +3,6 @@ ServerEvents.tags('minecraft:item', (e) => {
   e.add(
     'createdelightcore:silverfish_meat',
     'dungeonsdelight:silverfish_abdomen',
-    'miners_delight:silverfish_eggs'
+    'minersdelight:silverfish_eggs'
   );
 });

@@ -18,8 +18,8 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:trading_core');
   e.recipes.kubejs
     .shaped('lightmanscurrency:atm', ['ABA', 'ACA', 'AAA'], {
-      A: '#forge:ingots/iron',
-      B: '#forge:glass_panes',
+      A: '#c:ingots/iron',
+      B: '#c:glass_panes',
       C: 'lightmanscurrency:trading_core',
     })
     .id('createdelightcore:atm');
@@ -47,7 +47,7 @@ ServerEvents.recipes((e) => {
 });
 
 MoreJS.villagerTrades((e) => {
-  e.removeModdedTrades(['lightmanscurrency:banker'], 1);
+  e.removeModdedTypedTrades(['lightmanscurrency:banker'], 1);
   const trades = [
     ['5x createdelightcore:iron_coin', 'lightmanscurrency:cash_register'],
     ['createdelightcore:copper_coin', 'lightmanscurrency:terminal'],

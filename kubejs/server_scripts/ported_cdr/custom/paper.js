@@ -1,5 +1,5 @@
 ServerEvents.tags('item', (e) => {
-  e.add('neoforge:papers_raw_material', [
+  e.add('c:papers_raw_material', [
     'farmersdelight:tree_bark',
     'farmersdelight:straw',
     'createdieselgenerators:wood_chip',
@@ -18,7 +18,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:mixing/unfermented_paper_pulp');
   e.recipes.create
     .mixing(Fluid.of('createdelightcore:unfermented_paper_pulp', 500), [
-      '#forge:papers_raw_material',
+      '#c:papers_raw_material',
       Fluid.of('minecraft:water', 500),
     ])
     .id('createdelightcore:mixing/unfermented_paper_pulp/papers_raw_material');

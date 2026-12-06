@@ -1,5 +1,5 @@
 MoreJS.villagerTrades((e) => {
-  e.removeModdedTrades('iceandfire:scribe', 2);
+  e.removeModdedTypedTrades('iceandfire:scribe', 2);
   TradeUtil.replaceVillageTradeIndex(
     e,
     'iceandfire:scribe',

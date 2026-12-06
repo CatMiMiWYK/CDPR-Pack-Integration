@@ -24,7 +24,7 @@ ServerEvents.recipes((e) => {
   e.recipes.create
     .mechanical_crafting('immersive_aircraft:quadrocopter', ['ABA', 'BCB', 'ADA'], {
       A: 'immersive_aircraft:propeller',
-      B: 'quark:bamboo_planks',
+      B: 'minecraft:bamboo_planks',
       C: 'minecraft:scaffolding',
       D: 'immersive_aircraft:engine',
     })
@@ -88,7 +88,7 @@ ServerEvents.recipes((e) => {
   e.shaped('immersive_aircraft:industrial_gears', [' AA', 'BCA', 'BB '], {
     A: 'create:large_cogwheel',
     B: 'create:cogwheel',
-    C: '63x create:shaft',
+    C: 'create:shaft',
   }).id('createdelightcore:industrial_gears_shaped');
   // 新增配方：改良起落架
   e.shaped('immersive_aircraft:improved_landing_gear', [' AB', 'CCA', 'CC '], {

@@ -5,7 +5,7 @@ ServerEvents.recipes((event) => {
   ['helmet', 'chestplate', 'leggings', 'boots'].forEach((a) => {
     vintageimprovements
       .pressurizing(
-        [Item.of(`createdelightcore:air_${a}`, 1, { Damage: 0, Unbreakable: 1 })],
+        [Item.of(`createdelightcore:air_${a}`, 1, { 'minecraft:damage': 0, 'minecraft:unbreakable': {} })],
         [
           `minecraft:leather_${a}`,
           'ae2:quantum_entangled_singularity',

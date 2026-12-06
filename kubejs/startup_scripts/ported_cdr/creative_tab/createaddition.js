@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('createaddition:main', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'createaddition:chocolate_cake',
     'createaddition:biomass_pellet_block',
     'createaddition:biomass_pellet',

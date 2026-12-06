@@ -12,10 +12,12 @@
   ],
   "results": [
     {
-      "nbt": {
-        "berrySyrupFlavor": "spicy"
-      },
-      "id": "cosmopolitan:berry_syrup_bottle"
+      "id": "cosmopolitan:berry_syrup_bottle",
+      "components": {
+        "minecraft:custom_data": {
+          "berrySyrupFlavor": "spicy"
+        }
+      }
     }
   ],
   "neoforge:conditions": [

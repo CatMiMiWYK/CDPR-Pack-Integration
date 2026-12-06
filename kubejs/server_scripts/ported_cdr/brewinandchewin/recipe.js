@@ -68,7 +68,7 @@ ServerEvents.recipes((e) => {
   frementing_3(
     e,
     'minecraft:milk',
-    ['#forge:eggs', '#forge:crops/cabbage', 'minecraft:sugar'],
+    ['#c:eggs', '#c:crops/cabbage', 'minecraft:sugar'],
     'brewinandchewin:egg_grog',
     'brewinandchewin:egg_grog',
     3,
@@ -97,7 +97,7 @@ ServerEvents.recipes((e) => {
   frementing_3(
     e,
     'farmersrespite:green_tea',
-    ['#forge:crops/carrot', 'minecraft:sweet_berries', 'farmersrespite:black_tea_leaves'],
+    ['#c:crops/carrot', 'minecraft:sweet_berries', 'farmersrespite:black_tea_leaves'],
     'brewinandchewin:kombucha',
     'brewinandchewin:kombucha',
     3,
@@ -176,19 +176,13 @@ ServerEvents.recipes((e) => {
     'drinks',
     2.0
   );
-  vintagedelight
-    .fermenting(
-      '2x brewinandchewin:pickled_pickles',
-      ['#forge:sea_pickles', '#forge:sea_pickles', 'minecraft:honey_bottle'],
-      2500
-    )
-    .id('createdelightcore:fermenting/pickled_pickles');
+  
   vintagedelight
     .fermenting('2x brewinandchewin:kippers', [
-      '#forge:raw_fishes',
-      '#forge:raw_fishes',
+      '#c:raw_fishes',
+      '#c:raw_fishes',
       'minecraft:dried_kelp',
-      '#forge:salt',
+      '#c:salt',
     ])
     .id('createdelightcore:fermenting/kippers');
   frementing_3(
@@ -203,7 +197,7 @@ ServerEvents.recipes((e) => {
   frementing_3(
     e,
     'minecraft:water',
-    ['#forge:crops/potato', 'ratatouille:wheat_kernels', 'culturaldelights:corn_kernels'],
+    ['#c:crops/potato', 'ratatouille:wheat_kernels', 'culturaldelights:corn_kernels'],
     'brewinandchewin:vodka',
     'brewinandchewin:vodka',
     3,
@@ -221,7 +215,7 @@ ServerEvents.recipes((e) => {
   frementing_3(
     e,
     'minecraft:water',
-    ['#forge:crops/rice', 'createdelightcore:dry_yeast'],
+    ['#c:crops/rice', 'createdelightcore:dry_yeast'],
     'brewinandchewin:rice_wine',
     'brewinandchewin:rice_wine',
     3,
@@ -231,8 +225,8 @@ ServerEvents.recipes((e) => {
     e,
     'brewinandchewin:beer',
     [
-      '#forge:vegetables/beetroot',
-      '#forge:vegetables/potato',
+      'minecraft:beetroot',
+      'minecraft:potato',
       'minecraft:brown_mushroom',
       'brewinandchewin:jerky',
     ],
@@ -273,65 +267,53 @@ ServerEvents.recipes((e) => {
     3,
     9600
   );
+  // 原配方依赖 festival_delicacies:onion，该模组未接入；改成 c:crops/onion 并过滤空标签，
+  // 否则 farmersdelight:cooking 会因为空 ingredient 整条失败。
+  var soupTags = ['#c:cream', '#c:crops/onion', '#c:vegetables', '#c:bread'];
+  var soupIngs = [];
+  for (var si = 0; si < soupTags.length; si++) {
+    if (cd_tag_ok(soupTags[si])) soupIngs.push(soupTags[si]);
+  }
+  if (soupIngs.length >= 2) {
+    farmersdelight
+      .cooking('meals', soupIngs, 'brewinandchewin:creamy_onion_soup', 1, 200, 'minecraft:bowl')
+      .id('createdelightcore:cooking/creamy_onion_soup');
+  }
+  // festival_delicacies 未接入，wonton() 助手已随该模组停用；直接写等价 cooking
   farmersdelight
     .cooking(
-      ['#forge:cream', '#festival_delicacies:onion', '#forge:vegetables', '#forge:bread'],
-      'brewinandchewin:creamy_onion_soup',
-      1,
-      200,
-      'minecraft:bowl'
+      'meals',
+      ['create:dough', 'brewinandchewin:scarlet_cheese_wedge', 'minecraft:nether_wart', '#c:shrimps'],
+      'brewinandchewin:scarlet_pierogi',
+      1.0,
+      200
     )
-    .id('createdelightcore:cooking/creamy_onion_soup');
-  wonton(
-    e,
-    [
-      'create:dough',
-      'brewinandchewin:scarlet_cheese_wedge',
-      'minecraft:nether_wart',
-      '#forge:shrimps',
-    ],
-    'brewinandchewin:scarlet_pierogi',
-    1.0,
-    200
-  );
-  ratatouille
-    .baking('brewinandchewin:jerky', '#forge:meat/cooked')
-    .processingTime(200)
-    .id('createdelightcore:baking/jerky');
+    .id('createdelightcore:cooking/scarlet_pierogi');
+  e.custom({ type: 'ratatouille:baking', results: [{ id: 'brewinandchewin:jerky' }], ingredients: [{ item: 'minecraft:cooked_beef' }], processing_time: 200 }).id('createdelightcore:baking/jerky');
 
-  // 酒桶灌注（原为 kubejs/data/brewinandchewin/recipes/pouring/ 下的数据包配方）
+  // 酒桶灌注：1.21 的 KegPouringRecipe 构造器是 6 参 Java 类型，KubeJS 构建器匹配不到，
+  // 按 jar 内 data/brewinandchewin/recipe/pouring 的 JSON 形态写。
   // keg_pouring(fluid, output, amount, filling, container, strict)
-  e.recipes.brewinandchewin
-    .keg_pouring(
-      'create:honey',
-      'minecraft:honey_bottle',
-      250,
-      true,
-      'minecraft:glass_bottle',
-      false
-    )
-    .id('brewinandchewin:pouring/honey_bottle');
-  e.recipes.brewinandchewin
-    .keg_pouring('create:honey', 'create:honey_bucket', 1000, true, 'minecraft:bucket', false)
-    .id('brewinandchewin:pouring/honey_bucket');
-  e.recipes.brewinandchewin
-    .keg_pouring(
-      'create_bic_bit:curdled_milk',
-      'brewinandchewin:unripe_flaxen_cheese_wheel',
-      1000,
-      false,
-      'minecraft:honeycomb',
-      false
-    )
-    .id('brewinandchewin:pouring/unripe_flaxen_cheese_wheel');
-  e.recipes.brewinandchewin
-    .keg_pouring(
-      'create_bic_bit:curdled_milk',
-      'create_bic_bit:curdled_milk_bucket',
-      1000,
-      true,
-      'minecraft:bucket',
-      false
-    )
-    .id('brewinandchewin:pouring/curdled_milk_bucket');
+  function kegPouring(fluid, output, amount, filling, container, strict) {
+    e.custom({
+      type: 'brewinandchewin:keg_pouring',
+      fluid: { amount: amount | 0, id: String(fluid) },
+      output: { id: String(output).replace(/^\d+x\s+/, ''), count: 1 },
+      unit: 'millibuckets',
+      filling: !!filling,
+      container: container ? { id: String(container), count: 1 } : undefined,
+      strict: !!strict,
+    }).id('brewinandchewin:pouring/' + String(output).replace(/^\d+x\s+/, '').split(':')[1]);
+  }
+  kegPouring('create:honey', 'minecraft:honey_bottle', 250, true, 'minecraft:glass_bottle', false);
+  kegPouring('create:honey', 'create:honey_bucket', 1000, true, 'minecraft:bucket', false);
+  kegPouring(
+    'create_bic_bit:curdled_milk',
+    'brewinandchewin:unripe_flaxen_cheese_wheel',
+    1000,
+    false,
+    'minecraft:honeycomb',
+    false
+  );
+  kegPouring('create_bic_bit:curdled_milk', 'create_bic_bit:curdled_milk_bucket', 1000, true, 'minecraft:bucket', false);
 });

@@ -1,1 +1,1 @@
-global.difficultyCache = 0;
+global.difficultyCache = { value: 0 };

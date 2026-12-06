@@ -36,13 +36,13 @@ ServerEvents.recipes((e) => {
   remove_recipes_type(e, ['cosmopolitan:tub_injecting']);
 
   const { kubejs, create, create_new_age, farmersdelight } = e.recipes;
-  e.replaceInput({ mod: 'cosmopolitan' }, '#forge:crops/wheat', '#forge:flour');
+  e.replaceInput({ mod: 'cosmopolitan' }, Ingredient.of('#c:crops/wheat'), Ingredient.of('#c:flour'));
   e.replaceInput({ id: 'minecraft:paper' }, 'cosmopolitan:bagasse', 'minecraft:bamboo');
-  // 糖蜜瓶与甜菜汤厨锅配方都是 3x #forge:crops/beetroot，容器不同仍会互相抢配方
+  // 糖蜜瓶与甜菜汤厨锅配方都是 3x #c:crops/beetroot，容器不同仍会互相抢配方
   e.replaceInput(
     { id: 'cosmopolitan:farmersdelight/cooking/molasses_bottle_from_beetroot' },
-    '#forge:crops/beetroot',
-    'some_assembly_required:chopped_beetroot'
+    Ingredient.of('#c:crops/beetroot'),
+    'someassemblyrequired:chopped_beetroot'
   );
   (e.replaceOutput(
     { mod: 'cosmopolitan' },
@@ -57,8 +57,9 @@ ServerEvents.recipes((e) => {
         'neapolitan:neapolitan_ice_cream',
       ],
     }));
-  e.remove({
-    output: [
+  // 列表里有 1.21 已不存在的物品（lucuma_ice_cream_cone 等），KubeJS 解析时会抛
+  // DataComponentWrapper NPE 并中断整个回调，这里兜住，后面的配方还能继续注册。
+  remove_recipes_output(e, [
       'cosmopolitan:bagel',
       'createdelightcore:lucuma_ice_cream_cone',
       'createdelightcore:pink_dragon_fruit_ice_cream_cone',
@@ -73,8 +74,7 @@ ServerEvents.recipes((e) => {
       'cosmopolitan:pink_dragon_fruit_ice_cream_cone',
       'cosmopolitan:sunny_ice_cream_sandwich',
       'cosmopolitan:neapolitan_ice_cream_bagel',
-    ],
-  });
+    ]);
   /**
    *
    * @param {Internal.RecipesEventJS} e
@@ -88,9 +88,9 @@ ServerEvents.recipes((e) => {
     let iner = 'minecraft:bowl';
     e.recipes.create
       .sequenced_assembly(ice_cream_bowl, iner, [
-        e.recipes.create.deploying(iner, [iner, scoop_1]),
-        e.recipes.create.deploying(iner, [iner, scoop_2]),
-        e.recipes.create.deploying(iner, [iner, scoop_3]),
+        cd_step_deploying(iner, iner, scoop_1),
+        cd_step_deploying(iner, iner, scoop_2),
+        cd_step_deploying(iner, iner, scoop_3),
       ])
       .loops(1)
       .transitionalItem(iner)
@@ -101,11 +101,11 @@ ServerEvents.recipes((e) => {
     let iner_1 = 'cosmopolitan:wafer';
     e.recipes.create
       .sequenced_assembly(`2x ${ice_cream_sandwich}`, iner_1, [
-        e.recipes.create.deploying(iner_1, [iner_1, scoop_1]),
-        e.recipes.create.deploying(iner_1, [iner_1, scoop_2]),
-        e.recipes.create.deploying(iner_1, [iner_1, scoop_3]),
-        e.recipes.create.deploying(iner_1, [iner_1, iner_1]),
-        e.recipes.create.cutting(iner_1, iner_1),
+        cd_step_deploying(iner_1, iner_1, scoop_1),
+        cd_step_deploying(iner_1, iner_1, scoop_2),
+        cd_step_deploying(iner_1, iner_1, scoop_3),
+        cd_step_deploying(iner_1, iner_1, iner_1),
+        cd_step_cutting(iner_1, iner_1),
       ])
       .loops(1)
       .transitionalItem(iner_1)
@@ -136,7 +136,7 @@ ServerEvents.recipes((e) => {
     e,
     'cosmopolitan:seasonal_ice_cream',
     'cosmopolitan:seasonal_ice_cream_sandwich',
-    'alexscaves:sweetberry_ice_cream_scoop',
+    'alexscavesup:sweetberry_ice_cream_scoop',
     'createdelightcore:pumpkin_ice_cream_scoop',
     'createdelightcore:beetroot_ice_cream_scoop'
   );
@@ -144,17 +144,17 @@ ServerEvents.recipes((e) => {
     e,
     'neapolitan:neapolitan_ice_cream',
     'cosmopolitan:neapolitan_ice_cream_sandwich',
-    'alexscaves:vanilla_ice_cream_scoop',
+    'alexscavesup:vanilla_ice_cream_scoop',
     'createdelightcore:strawberry_ice_cream_scoop',
-    'alexscaves:chocolate_ice_cream_scoop'
+    'alexscavesup:chocolate_ice_cream_scoop'
   );
   make_mixed_ice_cream(
     e,
     'collectorsreap:sunny_ice_cream',
     'cosmopolitan:sunny_ice_cream_sandwich',
     'createdelightcore:strawberry_ice_cream_scoop',
-    'alexscaves:vanilla_ice_cream_scoop',
-    'createdelightcore:lucuma_ice_cream_scoop'
+    'alexscavesup:vanilla_ice_cream_scoop',
+    'collectorsreap:lucuma_ice_cream'
   );
   make_mixed_ice_cream(
     e,
@@ -162,7 +162,7 @@ ServerEvents.recipes((e) => {
     'cosmopolitan:collective_ice_cream_sandwich',
     'createdelightcore:lime_ice_cream_scoop',
     'createdelightcore:pomegranate_ice_cream_scoop',
-    'createdelightcore:pink_dragon_fruit_ice_cream_scoop'
+    'collectorsreap:pink_dragon_fruit_ice_cream'
   );
   make_mixed_ice_cream(
     e,
@@ -176,7 +176,7 @@ ServerEvents.recipes((e) => {
     e,
     'cosmopolitan:exquisite_ice_cream',
     'cosmopolitan:exquisite_ice_cream_sandwich',
-    '#forge:chorus_fruits',
+    Ingredient.of('#c:chorus_fruits'),
     'cosmopolitan:aurora_kohakutou',
     'cosmopolitan:slabfish_jelly_popsicle'
   );
@@ -195,7 +195,7 @@ ServerEvents.recipes((e) => {
       let iner = 'bakeries:cut_cake_base';
       create
         .sequenced_assembly(
-          Item.of('cosmopolitan:jelly_roll', { berrySyrupFlavor: flavor }),
+          Item.of('cosmopolitan:jelly_roll', { 'minecraft:custom_data': { berrySyrupFlavor: flavor } }),
           iner,
           [create.filling(iner, [iner, Fluid.of(syrup, 250)]), create.pressing(iner, iner)]
         )
@@ -207,11 +207,11 @@ ServerEvents.recipes((e) => {
       let iner = 'minecraft:apple';
       create
         .sequenced_assembly(
-          Item.of('cosmopolitan:toffee_apple', { berrySyrupFlavor: flavor }),
+          Item.of('cosmopolitan:toffee_apple', { 'minecraft:custom_data': { berrySyrupFlavor: flavor } }),
           iner,
           [
             create.filling(iner, [iner, Fluid.of(syrup, 250)]),
-            create.deploying(iner, [iner, 'minecraft:stick']),
+            cd_deploy(iner, [iner, 'minecraft:stick']),
           ]
         )
         .loops(1)
@@ -222,11 +222,11 @@ ServerEvents.recipes((e) => {
       let iner = 'minecraft:golden_apple';
       create
         .sequenced_assembly(
-          Item.of('cosmopolitan:toffee_golden_apple', { berrySyrupFlavor: flavor }),
+          Item.of('cosmopolitan:toffee_golden_apple', { 'minecraft:custom_data': { berrySyrupFlavor: flavor } }),
           iner,
           [
             create.filling(iner, [iner, Fluid.of(syrup, 250)]),
-            create.deploying(iner, [iner, 'minecraft:stick']),
+            cd_deploy(iner, [iner, 'minecraft:stick']),
           ]
         )
         .loops(1)
@@ -234,14 +234,16 @@ ServerEvents.recipes((e) => {
         .id(`createdelightcore:sequenced_assembly/toffee_golden_apple_${flavor}`);
     }
     {
-      let iner = '#forge:cookies';
+      // #c:cookies 在 1.21 为空标签，输入和过渡件都固定用原版曲奇。
+      let inerTag = Ingredient.of('minecraft:cookie');
+      let iner = Item.of('minecraft:cookie');
       create
         .sequenced_assembly(
-          Item.of('2x cosmopolitan:berry_cheesecake_bar', { berrySyrupFlavor: flavor }),
-          iner,
+          Item.of('2x cosmopolitan:berry_cheesecake_bar', { 'minecraft:custom_data': { berrySyrupFlavor: flavor } }),
+          inerTag,
           [
-            create.filling(iner, [iner, Fluid.of(syrup, 250)]),
-            create.deploying(iner, [iner, 'bakeries:foamed_cream']),
+            cd_step_filling(iner, iner, syrup, 250),
+            cd_deploy(iner, [iner, 'bakeries:foamed_cream']),
             create.cutting(iner, iner),
           ]
         )
@@ -253,16 +255,16 @@ ServerEvents.recipes((e) => {
 
   create
     .sequenced_assembly('cosmopolitan:neapolitan_ice_cream_bagel', 'bakeries:bagel', [
-      create.deploying('bakeries:bagel', ['bakeries:bagel', 'alexscaves:vanilla_ice_cream_scoop']),
-      create.deploying('bakeries:bagel', [
+      cd_deploy('bakeries:bagel', ['bakeries:bagel', 'alexscavesup:vanilla_ice_cream_scoop']),
+      cd_deploy('bakeries:bagel', [
         'bakeries:bagel',
         'createdelightcore:strawberry_ice_cream_scoop',
       ]),
-      create.deploying('bakeries:bagel', [
+      cd_deploy('bakeries:bagel', [
         'bakeries:bagel',
-        'alexscaves:chocolate_ice_cream_scoop',
+        'alexscavesup:chocolate_ice_cream_scoop',
       ]),
-      create.deploying('bakeries:bagel', ['bakeries:bagel', 'bakeries:bagel']),
+      cd_deploy('bakeries:bagel', ['bakeries:bagel', 'bakeries:bagel']),
     ])
     .loops(1)
     .transitionalItem('bakeries:bagel')
@@ -271,17 +273,14 @@ ServerEvents.recipes((e) => {
     .shapeless('cosmopolitan:neapolitan_ice_cream_bagel', [
       'bakeries:bagel',
       'bakeries:bagel',
-      'alexscaves:vanilla_ice_cream_scoop',
+      'alexscavesup:vanilla_ice_cream_scoop',
       'createdelightcore:strawberry_ice_cream_scoop',
-      'alexscaves:chocolate_ice_cream_scoop',
+      'alexscavesup:chocolate_ice_cream_scoop',
     ])
     .id('createdelightcore:shapeless/neapolitan_ice_cream_bagel');
 
-  create
-    .filling('cosmopolitan:cream_bun', ['#forge:bread', Fluid.of('cosmopolitan:cream', 250)])
-    .id('createdelightcore:filling/cream_bun');
-  create
-    .deploying('cosmopolitan:cream_bun', ['#forge:bread', '#forge:cream'])
+  e.custom({ type: 'create:filling', ingredients: [{ item: 'minecraft:bread' }, { type: 'neoforge:single', fluid: 'cosmopolitan:cream', amount: 250 }], results: [{ id: 'cosmopolitan:cream_bun' }] }).id('createdelightcore:filling/cream_bun');
+  cd_deploy('cosmopolitan:cream_bun', ['#c:bread', 'cosmopolitan:cream'])
     .id('createdelightcore:deploying/cream_bun');
   create
     .mixing('cosmopolitan:gulime', [
@@ -293,7 +292,7 @@ ServerEvents.recipes((e) => {
     .shapeless('cosmopolitan:gulime', ['minecraft:carved_pumpkin', 'minecraft:slime_block'])
     .id('createdelightcore:general/gulime');
   create
-    .filling('cosmopolitan:cream', ['minecraft:bowl', Fluid.of('cosmopolitan:cream', 250)])
+    .filling(Item.of('cosmopolitan:cream'), ['minecraft:bowl', Fluid.of('cosmopolitan:cream', 250)])
     .id('createdelightcore:filling/cream');
   create
     .filling('cosmopolitan:cream_bucket', [
@@ -306,49 +305,36 @@ ServerEvents.recipes((e) => {
       [
         Fluid.of('cosmopolitan:birch_sap', 10),
         '4x createdieselgenerators:wood_chip',
-        Item.of('farmersdelight:tree_bark').withChance(0.5),
+        CreateItem.of('farmersdelight:tree_bark', 0.5),
       ],
       'minecraft:birch_log'
     )
     .heated()
     .id('createdelightcore:compacting/birch_sap');
   create
-    .compacting(
-      'cosmopolitan:spicy_berry_syrup_block',
-      Fluid.of('cosmopolitan:berry_syrup_spicy', 1000)
-    )
+    .compacting('cosmopolitan:spicy_berry_syrup_block', [Fluid.of('cosmopolitan:berry_syrup_spicy', 1000)])
     .id('createdelightcore:compacting/spicy_berry_syrup_block');
   create
-    .compacting(
-      'cosmopolitan:sour_berry_syrup_block',
-      Fluid.of('cosmopolitan:berry_syrup_sour', 1000)
-    )
+    .compacting('cosmopolitan:sour_berry_syrup_block', [Fluid.of('cosmopolitan:berry_syrup_sour', 1000)])
     .id('createdelightcore:compacting/sour_berry_syrup_block');
   create
-    .compacting(
-      'cosmopolitan:bitter_berry_syrup_block',
-      Fluid.of('cosmopolitan:berry_syrup_bitter', 1000)
-    )
+    .compacting('cosmopolitan:bitter_berry_syrup_block', [Fluid.of('cosmopolitan:berry_syrup_bitter', 1000)])
     .id('createdelightcore:compacting/bitter_berry_syrup_block');
   create
-    .compacting(
-      'cosmopolitan:strange_berry_syrup_block',
-      Fluid.of('cosmopolitan:berry_syrup_strange', 1000)
-    )
+    .compacting('cosmopolitan:strange_berry_syrup_block', [Fluid.of('cosmopolitan:berry_syrup_strange', 1000)])
     .id('createdelightcore:compacting/strange_berry_syrup_block');
   create
-    .compacting('cosmopolitan:berry_syrup_block', Fluid.of('cosmopolitan:berry_syrup', 1000))
+    .compacting('cosmopolitan:berry_syrup_block', [Fluid.of('cosmopolitan:berry_syrup', 1000)])
     .id('createdelightcore:compacting/berry_syrup_block');
   create
     .mixing(Fluid.of('createdelightcore:lush_confiture_jello', 125), [
-      '#forge:gelatin',
+      Ingredient.of('#c:gelatin'),
       Fluid.of('createdelightcore:lush_confiture_jelly', 125),
     ])
     .heated()
     .id('createdelightcore:mixing/lush_confiture_jello');
   farmersdelight
-    .cooking(
-      ['2x minecraft:glow_berries', '2x cosmopolitan:arbutus_berries', 'minecraft:sugar'],
+    .cooking('meals', ['minecraft:glow_berries', 'cosmopolitan:arbutus_berries', 'minecraft:sugar'],
       'createdelightcore:lush_confiture_jelly_bottle',
       0.5,
       600,
@@ -356,17 +342,8 @@ ServerEvents.recipes((e) => {
     )
     .id('createdelightcore:farmersdelight/cooking/lush_confiture_bottle');
   create
-    .compacting(
-      'createdelightcore:lush_confiture_jelly',
-      Fluid.of('createdelightcore:lush_confiture_jelly', 1000)
-    )
+    .compacting('createdelightcore:lush_confiture_jelly', [Fluid.of('createdelightcore:lush_confiture_jelly', 1000)])
     .id('createdelightcore:compacting/lush_confiture_jelly');
-  create
-    .compacting(
-      'createdelightcore:lush_confiture_jello_block',
-      Fluid.of('createdelightcore:lush_confiture_jello', 1000)
-    )
-    .id('createdelightcore:compacting/lush_confiture_jello');
   create
     .mixing(Fluid.of('createdelightcore:spring_soda', 250), [
       Fluid.of('cosmopolitan:birch_sap', 250),
@@ -410,7 +387,7 @@ ServerEvents.recipes((e) => {
   create
     .mixing(Fluid.of('createdelightcore:autumn_tea', 250), [
       Fluid.of('create:honey', 250),
-      '2x #forge:flour',
+      '2x #c:flour',
       'minecraft:cornflower',
     ])
     .heated()
@@ -455,8 +432,8 @@ ServerEvents.recipes((e) => {
         'cosmopolitan:arbutus_berries',
         [
           create.filling(iner, [iner, Fluid.of('create_enchantment_industry:experience', 120)]),
-          create.deploying(iner, [iner, 'minecraft:gold_block']),
-          create.deploying(iner, [iner, 'minecraft:gold_block']),
+          cd_deploy(iner, [iner, 'minecraft:gold_block']),
+          cd_deploy(iner, [iner, 'minecraft:gold_block']),
           create_new_age.energising(iner, iner, 2000000),
         ]
       )
@@ -472,18 +449,18 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:filling/golden_arbutus_berries');
   cutting(e, 'minecraft:fern', [
     'minecraft:wheat_seeds',
-    Item.of('alexscaves:fiddlehead').withChance(0.75),
-    Item.of('alexscaves:fiddlehead').withChance(0.25),
+    CreateItem.of('alexscavesup:fiddlehead', 0.75),
+    CreateItem.of('alexscavesup:fiddlehead', 0.25),
   ]);
   cutting(e, 'minecraft:large_fern', [
     'minecraft:wheat_seeds',
-    'alexscaves:fiddlehead',
-    Item.of('alexscaves:fiddlehead').withChance(0.25),
+    'alexscavesup:fiddlehead',
+    CreateItem.of('alexscavesup:fiddlehead', 0.25),
   ]);
-  cutting(e, 'alexscaves:curly_fern', [
+  cutting(e, 'alexscavesup:curly_fern', [
     'minecraft:wheat_seeds',
-    'alexscaves:fiddlehead',
-    Item.of('alexscaves:fiddlehead').withChance(0.25),
+    'alexscavesup:fiddlehead',
+    CreateItem.of('alexscavesup:fiddlehead', 0.25),
   ]);
 
   e.recipes.minecraft
@@ -521,7 +498,7 @@ ServerEvents.recipes((e) => {
     create
       .sequenced_assembly('cosmopolitan:ink_roll', iner, [
         create.filling(iner, [iner, Fluid.of('create_dragons_plus:black_dye', 250)]),
-        create.deploying(iner, [iner, 'minecraft:glow_ink_sac']),
+        cd_deploy(iner, [iner, 'minecraft:glow_ink_sac']),
         create.pressing(iner, iner),
       ])
       .loops(1)
@@ -548,7 +525,7 @@ ServerEvents.recipes((e) => {
     ])
     .id('createdelightcore:filling/tuber_puree_cone_with_confiture');
   kubejs
-    .shaped('alexscaves:wafer_cookie_block', ['AA', 'AA'], {
+    .shaped('alexscavesup:wafer_cookie_block', ['AA', 'AA'], {
       A: 'cosmopolitan:wafer',
     })
     .id('createdelightcore:wafer_cookie_block');
@@ -563,8 +540,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:general/wafer');
   baking(e, 'createdelightcore:wafer_dough', 'cosmopolitan:wafer', 1.0, 'food', 100);
   farmersdelight
-    .cooking(
-      ['#fruitsdelight:jello', 'minecraft:sugar', '#forge:salad_ingredients'],
+    .cooking('meals', [Ingredient.of('#fruitsdelight:jello'), 'minecraft:sugar', Ingredient.of('#c:salad_ingredients')],
       'cosmopolitan:jello_salad',
       1.0,
       200,
@@ -578,10 +554,9 @@ ServerEvents.recipes((e) => {
       'minecraft:glass_bottle',
     ])
     .id('createdelightcore:shapeless/ice_cream_float');
-  create
-    .deploying('cosmopolitan:ice_cream_float', [
+  cd_deploy('cosmopolitan:ice_cream_float', [
       'cosmopolitan:spring_soda',
-      'alexscaves:vanilla_ice_cream_scoop',
+      'alexscavesup:vanilla_ice_cream_scoop',
     ])
     .id('createdelightcore:filling/ice_cream_float');
   kubejs
@@ -589,18 +564,18 @@ ServerEvents.recipes((e) => {
       'cosmopolitan:wafer_cone',
       'minecraft:snowball',
       'minecraft:honey_bottle',
-      '#forge:dyes',
-      '#forge:dyes',
+      Ingredient.of('#c:dyes'),
+      Ingredient.of('#c:dyes'),
     ])
     .id('createdelightcore:shapeless/snow_cone');
   {
     let iner = 'cosmopolitan:wafer_cone';
     create
       .sequenced_assembly('cosmopolitan:snow_cone', iner, [
-        create.deploying(iner, [iner, 'minecraft:snowball']),
+        cd_deploy(iner, [iner, 'minecraft:snowball']),
         create.filling(iner, [iner, Fluid.of('create:honey', 250)]),
-        create.deploying(iner, [iner, '#forge:dyes']),
-        create.deploying(iner, [iner, '#forge:dyes']),
+        cd_deploy(iner, [iner, Ingredient.of('#c:dyes')]),
+        cd_deploy(iner, [iner, Ingredient.of('#c:dyes')]),
       ])
       .loops(1)
       .transitionalItem(iner)

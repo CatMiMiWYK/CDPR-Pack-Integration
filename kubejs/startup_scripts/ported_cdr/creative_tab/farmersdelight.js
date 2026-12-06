@@ -1,3 +1,3 @@
 StartupEvents.modifyCreativeTab('farmersdelight:farmersdelight', (e) => {
-  e.remove([]);
+  global.cdTabRemove(e, []);
 });

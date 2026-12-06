@@ -7,7 +7,7 @@ ServerEvents.recipes((e) => {
     'vintagedelight:cheese_pizza_from_slices',
     'vintagedelight:cutting/cheese_pizza_from_cutting',
     'vintagedelight:cutting/cheese_wheel_from_cutting',
-    'casualness_delight:cutting_cheese_wheel',
+    'casualnessdelight:cutting_cheese_wheel',
     'refurbished_furniture:cutting/cooked_meatlovers_pizza',
     'refurbished_furniture:cutting/cooked_vegetable_pizza',
     'create_bic_bit:deploying/waxed_unripe_cheese',
@@ -18,21 +18,20 @@ ServerEvents.recipes((e) => {
   remove_recipes_output(e, ['vintagedelight:meat_pizza', 'vintagedelight:meat_pizza_slice']);
   // 幻翼泡芙
   e.recipes.farmersdelight
-    .cooking(
-      ['phantom_membrane', '#forge:cheese', '#forge:milk'],
-      '2x casualness_delight:phantom_puff',
+    .cooking('meals', ['phantom_membrane', '#c:cheese', '#c:drinks/milk'],
+      '2x casualnessdelight:phantom_puff',
       1.0,
       200
     )
     .id('createdelightcore:cooking/phantom_puff');
   // 奶酪相关
-  e.replaceInput({ id: 'culturaldelights:cooking/elote' }, '#forge:milk', '#forge:cheese');
-  e.replaceInput({ id: 'corn_delight:cooking/nachos_block' }, '#forge:milk', '#forge:cheese');
+  e.replaceInput({ id: 'culturaldelights:cooking/elote' }, '#c:drinks/milk', '#c:cheese');
+  e.replaceInput({ id: 'corn_delight:cooking/nachos_block' }, '#c:drinks/milk', '#c:cheese');
 });
 
 BlockEvents.rightClicked((e) => {
   const { player, block } = e;
-  if (player.mainHandItem.hasTag('neoforge:tools/knives')) {
+  if (player.mainHandItem.hasTag('c:tools/knives')) {
     if (block.id === 'vintagedelight:cheese_wheel') {
       let prop = block.properties;
       let bites = parseInt(prop.get('bites'));

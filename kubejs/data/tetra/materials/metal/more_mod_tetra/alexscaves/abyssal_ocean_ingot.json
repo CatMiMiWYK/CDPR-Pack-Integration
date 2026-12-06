@@ -1,4 +1,4 @@
-﻿{
+{
     "key":  "abyssal_ocean_ingot",
     "category":  "metal",
     "primary":  6.3,
@@ -30,7 +30,7 @@
                       },
     "conditions":  [
                        {
-                           "type":  "c:mod_loaded",
+                           "type": "neoforge:mod_loaded",
                            "modid":  "alexscavesup"
                        }
                    ],

@@ -157,8 +157,10 @@ function getOrderClauseReward(orderInfo, qualityScore, marketModifier) {
   let timeRoll = Utils.random.nextFloat();
   if (timeRoll < urgentChance && !usedClauses.urgent_delivery)
     return Item.of('createdelightcore:order_clause', 1, {
-      OrderClause: 'urgent_delivery',
-      ClauseReturnReason: 'timeliness',
+      'minecraft:custom_data': {
+        OrderClause: 'urgent_delivery',
+        ClauseReturnReason: 'timeliness',
+      },
     });
 
   let modifiersUsed = Object.keys(usedClauses).length;
@@ -173,8 +175,10 @@ function getOrderClauseReward(orderInfo, qualityScore, marketModifier) {
   return clauseKey == null
     ? null
     : Item.of('createdelightcore:order_clause', 1, {
-        OrderClause: clauseKey,
-        ClauseReturnReason: getOrderClauseReturnReason(orderInfo, qualityScore, clauseKey),
+        'minecraft:custom_data': {
+          OrderClause: clauseKey,
+          ClauseReturnReason: getOrderClauseReturnReason(orderInfo, qualityScore, clauseKey),
+        },
       });
 }
 
@@ -535,7 +539,7 @@ BlockEvents.rightClicked('create:white_table_cloth', (e) => {
   }
 });
 LootJS.modifiers((e) => {
-  e.addBlockLootModifier('createdelightcore:order_deliverer')
+  e.addBlockModifier('createdelightcore:order_deliverer')
     .addLoot('create:white_table_cloth')
     .addLoot('createdelightcore:order_deliverer_item');
 });

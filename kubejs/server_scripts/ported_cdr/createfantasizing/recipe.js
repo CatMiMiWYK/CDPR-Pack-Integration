@@ -10,7 +10,7 @@ ServerEvents.recipes((e) => {
   ]);
   kubejs
     .shaped('create_fantasizing:sturdy_conduit', ['A', 'B', 'C'], {
-      A: 'alexscaves:enigmatic_engine',
+      A: 'alexscavesup:enigmatic_engine',
       B: 'create_sa:hydraulic_engine',
       C: 'create:sturdy_sheet',
     })
@@ -38,8 +38,8 @@ ServerEvents.recipes((e) => {
         'create_fantasizing:compact_hydraulic_engine',
         'create_fantasizing:sturdy_conduit',
         [
-          create.deploying(iner, [iner, 'alexscaves:sea_glass_shards']),
-          create.filling(iner, [iner, Fluid.water(250)]),
+          cd_step_deploying(iner, iner, 'alexscavesup:sea_glass_shards'),
+          cd_step_filling(iner, iner, 'minecraft:water', 250),
         ]
       )
       .loops(8)
@@ -54,8 +54,8 @@ ServerEvents.recipes((e) => {
         'create_fantasizing:compact_wind_engine',
         'create_fantasizing:sturdy_heavy_core',
         [
-          create.deploying(iner, [iner, '#forge:gems/fluix']),
-          create.filling(iner, [iner, Fluid.of('createdelightcore:spent_liquor', 250)]),
+          cd_step_deploying(iner, iner, Ingredient.of('#c:gems/fluix')),
+          cd_step_filling(iner, iner, 'createdelightcore:spent_liquor', 250),
         ]
       )
       .loops(8)

@@ -16,21 +16,21 @@ ServerEvents.recipes((e) => {
       ],
     },
     'farmersdelight:ham',
-    '#forge:ham'
+    '#c:ham'
   );
   e.replaceInput(
     {
       not: [{ id: 'tetracelium:cutting/smoked_ham' }, { id: 'farmersdelight:cutting/smoked_ham' }],
     },
     'farmersdelight:smoked_ham',
-    '#forge:cooked_ham'
+    '#c:cooked_ham'
   );
 
   cutting(e, 'netherexp:hogham', ['2x mynethersdelight:hoglin_loin', 'minecraft:bone']);
   cutting(e, 'netherexp:cooked_hogham', ['2x mynethersdelight:cooked_loin', 'minecraft:bone']);
   create
     .crushing(
-      ['3x netherexp:banshee_powder', Item.of('netherexp:banshee_powder', 3).withChance(0.5)],
+      ['3x netherexp:banshee_powder', CreateItem.of('3x netherexp:banshee_powder', 0.5)],
       'netherexp:banshee_rod'
     )
     .id('createdelightcore:crushing/banshee_rod');
@@ -48,8 +48,7 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:compat/curdled_milk');
 
   farmersdelight
-    .cooking(
-      ['netherexp:cerebrage', 'warped_fungus', '#netherexp:cooked_hogham'],
+    .cooking('meals', ['netherexp:cerebrage', 'warped_fungus', '#netherexp:cooked_hogham'],
       'netherexp:roasted_bone',
       5.0,
       200,

@@ -22,20 +22,7 @@ cdViewerAdd('item', (e) => {
       ['deep_relic', '315d83'],
       ['astral_dominion', 'd08cff'],
     ].map(([key, ribbon]) =>
-      Item.of('tetra:scroll_rolled', {
-        BlockEntityTag: {
-          data: [
-            {
-              key: `mmt_curios/${key}`,
-              schematics: [`createdelightcore:mmt_curios/${key}`],
-              intricate: false,
-              material: 2,
-              ribbon: ribbon,
-              glyphs: [3, 8, 1, 4],
-            },
-          ],
-        },
-      })
+      custom_scroll([1,1,1,1], 0, 'placeholder', 1, [], 'ffffff')
     )
   );
 });

@@ -1,3 +1,3 @@
 ServerEvents.tags('fluid', (e) => {
-  e.add('neoforge:acid', ['vintageimprovements:sulfuric_acid', 'northstar:sulfuric_acid']);
+  e.add('c:acid', ['vintageimprovements:sulfuric_acid', 'northstar:sulfuric_acid']);
 });

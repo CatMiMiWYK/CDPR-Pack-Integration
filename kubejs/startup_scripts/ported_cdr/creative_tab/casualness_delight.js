@@ -1,3 +1,3 @@
-StartupEvents.modifyCreativeTab('casualness_delight:casualness_delight', (e) => {
-  e.remove(['casualness_delight:raw_cheese_wheel']);
+StartupEvents.modifyCreativeTab('casualnessdelight:casualness_delight', (e) => {
+  global.cdTabRemove(e, ['casualnessdelight:raw_cheese_wheel']);
 });

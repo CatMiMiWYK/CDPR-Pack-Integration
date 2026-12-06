@@ -16,10 +16,7 @@ ServerEvents.recipes((event) => {
       e.recipes.createmetallurgy
         .alloying(
           Fluid.of('createmetallurgy:molten_void_steel', 90),
-          ['ae2:ender_dust', Fluid.of('createmetallurgy:molten_steel', 90)],
-          180,
-          'superheated'
-        )
+          ['ae2:ender_dust', Fluid.of('createmetallurgy:molten_steel', 90)]).processingTime(180).heatRequirement('superheated')
         .id('createdelightcore:alloying/molten_void_steel');
     }
   );
@@ -50,10 +47,10 @@ ServerEvents.recipes((event) => {
         '4x createutilities:graviton_tube',
         'createutilities:void_steel_sheet',
         [
-          e.recipes.create.deploying(iner, [iner, 'ae2:ender_dust']),
-          e.recipes.create.filling(iner, [iner, Fluid.of('createmetallurgy:molten_tin', 10)]),
-          e.recipes.create.deploying(iner, [iner, 'createutilities:polished_amethyst']),
-          e.recipes.create.cutting(iner, iner),
+          cd_step_deploying(iner, iner, 'ae2:ender_dust'),
+          cd_step_filling(iner, iner, 'createmetallurgy:molten_tin', 10),
+          cd_step_deploying(iner, iner, 'createutilities:polished_amethyst'),
+          cd_step_cutting(iner, iner),
         ]
       );
     }
@@ -84,8 +81,7 @@ ServerEvents.recipes((event) => {
   run(
     ['createutilities:void_motor', 'createutilities:void_casing', 'createutilities:graviton_tube'],
     () => {
-      e.recipes.create
-        .deploying('createutilities:void_motor', [
+      cd_deploy('createutilities:void_motor', [
           'createutilities:void_casing',
           'createutilities:graviton_tube',
         ])

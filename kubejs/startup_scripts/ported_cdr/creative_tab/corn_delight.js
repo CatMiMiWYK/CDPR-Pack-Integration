@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('corn_delight:corn_delight', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'corn_delight:cob_pipe',
     'corn_delight:corn',
     'corn_delight:corn_dog',

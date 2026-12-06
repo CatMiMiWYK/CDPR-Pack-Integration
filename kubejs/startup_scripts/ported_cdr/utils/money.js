@@ -142,17 +142,23 @@ MoneyUtil.calculateFoodValue = function (itemStack) {
 
   // 2. 如果没有预设价值，则尝试根据食物属性计算基于营养的价值
   if (baseValue <= 0) {
-    let prop = itemStack.getFoodProperties(null);
+    // 1.21：食物属性改由 minecraft:food 组件承载，getFoodProperties 已移除
+    let prop = null;
+    try {
+      prop = itemStack.get('minecraft:food');
+    } catch (err) {
+      prop = null;
+    }
     // 不是食物且没有预设价值，直接返回不可出售标识 (-1)
     if (prop == null) return -1;
 
-    let { nutrition, saturationModifier, effects } = prop;
+    let nutrition = prop.nutrition();
+    let saturationModifier = prop.saturation();
 
-    // 计算效果加成
+    // 计算效果加成（1.21 的 PossibleEffect 只有概率，没有等级，统一按 +2 计）
     let effectScore = 1;
-    effects.forEach((eff) => {
-      let effect = eff.first.get();
-      effectScore += 2 + effect.amplifier;
+    prop.effects().forEach(() => {
+      effectScore += 2;
     });
     let effMultipler = Math.sqrt(effectScore);
 

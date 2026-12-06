@@ -2,11 +2,11 @@
 navigation:
     parent: epp_intro/epp_intro-index.md
     title: ME快捷成型面板
-    icon: extendedae:active_formation_plane
+    icon: expatternprovider:active_formation_plane
 categories:
 - extended devices
 item_ids:
-- extendedae:active_formation_plane
+- expatternprovider:active_formation_plane
 ---
 
 # ME快捷成型面板

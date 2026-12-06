@@ -45,11 +45,12 @@ ServerEvents.recipes((e) => {
   };
 
   const componentAssembly = (result, start, component, addition, name) => {
-    let iner = Item.of(start, `{createdelight_test_machine:"${name}"}`);
+    // 1.21 的 Item.of 没有 (id, nbt) / (id, count, nbt) 这类重载，测试配方不再带 NBT
+    let iner = Item.of(start);
     create
       .sequenced_assembly(result, start, [
-        create.deploying(iner, [iner, addition]),
-        create.deploying(iner, [iner, component]),
+        cd_deploy(iner, [iner, addition]),
+        cd_deploy(iner, [iner, component]),
         create.pressing(iner, iner),
       ])
       .transitionalItem(iner)
@@ -68,26 +69,24 @@ ServerEvents.recipes((e) => {
     .shapeless(`2x ${C.andesite}`, [
       'create:andesite_alloy',
       'create:shaft',
-      '#forge:spring/between_500_2_1000',
       '#minecraft:planks',
     ])
     .id('createdelightcore:test/component/andesite_structure');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.copper}`, [
-      '#forge:ingots/copper',
-      '#forge:spring/below_500',
+      '#c:ingots/copper',
       'minecraft:dried_kelp',
-      '#forge:ingots/iron',
+      '#c:ingots/iron',
     ])
     .id('createdelightcore:test/component/copper_fluid');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.brass}`, [
-      '#forge:ingots/brass',
-      '#forge:ingots/brass',
+      '#c:ingots/brass',
+      '#c:ingots/brass',
       'create:electron_tube',
-      '#forge:nuggets/gold',
+      '#c:nuggets/gold',
     ])
     .id('createdelightcore:test/component/brass_control');
 
@@ -96,14 +95,14 @@ ServerEvents.recipes((e) => {
       'create:shaft',
       'create:cogwheel',
       'create:andesite_alloy',
-      '#forge:ingots/iron',
+      '#c:ingots/iron',
     ])
     .id('createdelightcore:test/component/kinetic_transmission');
 
   e.recipes.kubejs
     .shapeless(`2x ${C.sealed}`, [
-      '#forge:ingots/copper',
-      '#forge:ingots/copper',
+      '#c:ingots/copper',
+      '#c:ingots/copper',
       'minecraft:dried_kelp',
       'minecraft:slime_ball',
     ])
@@ -111,7 +110,7 @@ ServerEvents.recipes((e) => {
 
   e.recipes.kubejs
     .shapeless(`2x ${C.logic}`, [
-      '#forge:ingots/iron',
+      '#c:ingots/iron',
       'minecraft:redstone',
       'minecraft:paper',
       'create:transmitter',
@@ -122,22 +121,22 @@ ServerEvents.recipes((e) => {
   // Engine disassembly stays within the engine's own component family.
 
   minecraft
-    .stonecutting(`8x ${C.andesite}`, 'create_sa:heat_engine')
+    .stonecutting(Item.of(`8x ${C.andesite}`), 'create_sa:heat_engine')
     .id('createdelightcore:test/component/andesite_structure_from_heat_engine');
   minecraft
-    .stonecutting(`8x ${C.copper}`, 'create_sa:hydraulic_engine')
+    .stonecutting(Item.of(`8x ${C.copper}`), 'create_sa:hydraulic_engine')
     .id('createdelightcore:test/component/copper_fluid_from_hydraulic_engine');
   minecraft
-    .stonecutting(`8x ${C.sealed}`, 'create_sa:hydraulic_engine')
+    .stonecutting(Item.of(`8x ${C.sealed}`), 'create_sa:hydraulic_engine')
     .id('createdelightcore:test/component/sealed_joint_from_hydraulic_engine');
   minecraft
-    .stonecutting(`8x ${C.brass}`, 'create_sa:steam_engine')
+    .stonecutting(Item.of(`8x ${C.brass}`), 'create_sa:steam_engine')
     .id('createdelightcore:test/component/brass_control_from_steam_engine');
   minecraft
-    .stonecutting(`4x ${C.transmission}`, 'create_sa:heat_engine')
+    .stonecutting(Item.of(`4x ${C.transmission}`), 'create_sa:heat_engine')
     .id('createdelightcore:test/component/kinetic_transmission_from_heat_engine');
   minecraft
-    .stonecutting(`8x ${C.transmission}`, 'create_sa:steam_engine')
+    .stonecutting(Item.of(`8x ${C.transmission}`), 'create_sa:steam_engine')
     .id('createdelightcore:test/component/kinetic_transmission_from_steam_engine');
 
   // Smithing table route: two components plus the machine-defining part.
@@ -251,7 +250,7 @@ ServerEvents.recipes((e) => {
     'create:stock_ticker',
     C.logic,
     'create:stock_link',
-    '#forge:glass',
+    'minecraft:glass',
     'stock_ticker'
   );
   componentSmithing(
@@ -455,7 +454,7 @@ ServerEvents.recipes((e) => {
     '2x create:stock_ticker',
     C.logic,
     'create:stock_link',
-    '#forge:glass',
+    'minecraft:glass',
     'stock_ticker'
   );
   componentAssembly(

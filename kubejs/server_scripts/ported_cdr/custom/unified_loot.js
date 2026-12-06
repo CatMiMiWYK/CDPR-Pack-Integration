@@ -328,7 +328,7 @@ const INTEGRATED_VILLAGE_THEMES = {
     ],
     crops: [
       'createdelightcore:adzuki_beans_seed',
-      'festival_delicacies:chinese_cabbage_seeds',
+      'dumplings_delight:chinese_cabbage_seeds',
       'festival_delicacies:fennel_seeds',
     ],
   },
@@ -718,6 +718,9 @@ function buildWeightedItems(entries) {
   for (mergedKeyIndex = 0; mergedKeyIndex < mergedEntries.length; mergedKeyIndex++) {
     pooledEntry = mergedEntries[mergedKeyIndex];
     pooledItemCountSpec = pooledEntry.countSpec;
+      if (pooledEntry.itemId != null && !cd_item_ok(pooledEntry.itemId)) {
+        continue;
+      }
 
     try {
       if (Array.isArray(pooledItemCountSpec)) {
@@ -777,21 +780,18 @@ function addLootPools(event, tableId, poolConfigs) {
     currentWeightedItems = buildWeightedItems(currentPoolConfig.entries);
     currentPoolName = currentPoolConfig.name || 'unnamed';
     if (currentWeightedItems.length === 0) {
-      console.warn(
-        `[unified_loot] skipped empty pool '${currentPoolName}' for ${normalizedTableId}`
-      );
       continue;
     }
 
     if (modifier == null) {
-      modifier = event.addLootTableModifier(normalizedTableId);
+      modifier = event.addTableModifier(normalizedTableId);
     }
 
     modifier.pool(
       (function (rollRangeValue, weightedItemsValue) {
         return function (groupedPool) {
           groupedPool.rolls(rollRangeValue);
-          groupedPool.addWeightedLoot(weightedItemsValue);
+          try { groupedPool.addWeightedLoot(weightedItemsValue); } catch (err) {}
         };
       })(currentRollRange, currentWeightedItems)
     );
@@ -802,9 +802,7 @@ function addLootPools(event, tableId, poolConfigs) {
     // )
   }
 
-  if (appliedPoolCount === 0) {
-    console.warn(`[unified_loot] no valid pools for ${normalizedTableId}`);
-  }
+  // 空表在 CDPR 里是常态（对应模组没装），不刷日志
 }
 
 function buildTechPools(tableId, tier) {

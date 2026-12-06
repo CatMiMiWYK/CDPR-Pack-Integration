@@ -1,7 +1,11 @@
 // Read-only client mirror of the authoritative server satellite records.
 NetworkEvents.dataReceived('createdelight_virtual_satellite_data', (event) => {
-  let raw = event.data.raw;
-  if (raw == null && event.data.get != null) raw = event.data.get('raw').getAsString();
+  let raw = null;
+  try {
+    raw = event.data.get('raw').getAsString();
+  } catch (e) {
+    raw = event.data.raw;
+  }
 
   let player = event.player == null ? Client.player : event.player;
   if (player == null || raw == null) return;

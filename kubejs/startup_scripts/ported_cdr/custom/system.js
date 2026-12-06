@@ -1675,7 +1675,7 @@ Order.reputation.createCertificateNbt = function (player) {
 };
 
 Order.reputation.createCertificate = function (player) {
-  return Item.of(this.certificateItem, 1, this.createCertificateNbt(player));
+  return Item.of(this.certificateItem, 1, { 'minecraft:custom_data': this.createCertificateNbt(player) });
 };
 
 Order.reputation.isOwnedCertificate = function (player, stack) {
@@ -1728,7 +1728,12 @@ Order.reputation.ensureCertificate = function (player) {
 Order.reputation.getPermitIngredient = function (key) {
   let permits = {};
   permits[key] = 1;
-  return Item.of(this.certificateItem, 1, { OrderMachinePermits: permits }).weakNBT();
+  return {
+    type: 'neoforge:components',
+    items: this.certificateItem,
+    components: { 'minecraft:custom_data': { OrderMachinePermits: permits } },
+    strict: false,
+  };
 };
 
 Order.reputation.notifyMachineUnlocks = function (player, beforeLevel, afterLevel) {

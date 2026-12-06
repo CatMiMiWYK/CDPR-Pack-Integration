@@ -64,8 +64,7 @@ ServerEvents.recipes((event) => {
     }
   );
   run(['alexscavesup:purple_soda_bottle_rocket', 'alexscavesup:purple_soda_bottle'], () => {
-    e.recipes.create
-      .deploying('alexscavesup:purple_soda_bottle_rocket', [
+    cd_deploy('alexscavesup:purple_soda_bottle_rocket', [
         'alexscavesup:purple_soda_bottle',
         '#createdelightcore:mint_candy',
       ])
@@ -114,8 +113,7 @@ ServerEvents.recipes((event) => {
       'alexscavesup:block_of_frosting',
     ],
     () => {
-      e.recipes.create
-        .deploying('alexscavesup:block_of_frosted_chocolate', [
+      cd_deploy('alexscavesup:block_of_frosted_chocolate', [
           'alexscavesup:block_of_chocolate',
           'alexscavesup:block_of_frosting',
         ])
@@ -235,14 +233,14 @@ ServerEvents.recipes((event) => {
     e.recipes.create.crushing(
       [
         Item.of('3x alexscavesup:peppermint_powder'),
-        Item.of('2x alexscavesup:peppermint_powder').withChance(0.5),
+        CreateItem.of('2x alexscavesup:peppermint_powder', 0.5),
       ],
       [['alexscavesup:sharpened_candy_cane', '#createdelightcore:candy_cane']]
     );
   });
   run(['create_confectionery:gingerbread_block'], () => {
     e.recipes.minecraft.stonecutting(
-      '6x alexscavesup:gingerbread_block',
+      Item.of('6x alexscavesup:gingerbread_block'),
       'create_confectionery:gingerbread_block'
     );
   });
@@ -255,7 +253,7 @@ ServerEvents.recipes((event) => {
     e.recipes.create.crushing(
       [
         Item.of('alexscavesup:licoroot_vine'),
-        Item.of('alexscavesup:licoroot_vine').withChance(0.25),
+        CreateItem.of('alexscavesup:licoroot_vine', 0.25),
       ],
       'alexscavesup:licoroot'
     );
@@ -275,8 +273,8 @@ ServerEvents.recipes((event) => {
       e.recipes.create
         .crushing(
           [
-            Item.of('minecraft:iron_nugget').withChance(0.15),
-            Item.of('vintageimprovements:vanadium_nugget').withChance(0.1),
+            CreateItem.of('minecraft:iron_nugget', 0.15),
+            CreateItem.of('vintageimprovements:vanadium_nugget', 0.1),
           ],
           'alexscavesup:galena'
         )
@@ -333,9 +331,9 @@ ServerEvents.recipes((event) => {
       e.recipes.create
         .crushing(
           [
-            Item.of('minecraft:iron_nugget').withChance(0.2),
-            Item.of('vintageimprovements:vanadium_nugget').withChance(0.2),
-            Item.of('alexscavesup:raw_scarlet_neodymium').withChance(0.15),
+            CreateItem.of('minecraft:iron_nugget', 0.2),
+            CreateItem.of('vintageimprovements:vanadium_nugget', 0.2),
+            CreateItem.of('alexscavesup:raw_scarlet_neodymium', 0.15),
           ],
           'alexscavesup:energized_galena_scarlet'
         )
@@ -353,9 +351,9 @@ ServerEvents.recipes((event) => {
       e.recipes.create
         .crushing(
           [
-            Item.of('minecraft:iron_nugget').withChance(0.2),
-            Item.of('vintageimprovements:vanadium_nugget').withChance(0.2),
-            Item.of('alexscavesup:raw_azure_neodymium').withChance(0.15),
+            CreateItem.of('minecraft:iron_nugget', 0.2),
+            CreateItem.of('vintageimprovements:vanadium_nugget', 0.2),
+            CreateItem.of('alexscavesup:raw_azure_neodymium', 0.15),
           ],
           'alexscavesup:energized_galena_azure'
         )
@@ -374,10 +372,10 @@ ServerEvents.recipes((event) => {
       e.recipes.create
         .crushing(
           [
-            Item.of('minecraft:iron_nugget').withChance(0.15),
-            Item.of('vintageimprovements:vanadium_nugget').withChance(0.3),
-            Item.of('alexscavesup:raw_scarlet_neodymium').withChance(0.05),
-            Item.of('alexscavesup:raw_azure_neodymium').withChance(0.05),
+            CreateItem.of('minecraft:iron_nugget', 0.15),
+            CreateItem.of('vintageimprovements:vanadium_nugget', 0.3),
+            CreateItem.of('alexscavesup:raw_scarlet_neodymium', 0.05),
+            CreateItem.of('alexscavesup:raw_azure_neodymium', 0.05),
           ],
           'alexscavesup:energized_galena_neutral'
         )
@@ -421,7 +419,7 @@ ServerEvents.recipes((event) => {
   run(['alexscavesup:heavyweight', 'createmetallurgy:steel_ingot'], () => {
     e.recipes.create.sequenced_assembly('alexscavesup:heavyweight', iner_3, [
       e.recipes.vintageimprovements.curving(iner_3, iner_3),
-      e.recipes.create.deploying(iner_3, [iner_3, 'createmetallurgy:steel_ingot']),
+      cd_step_deploying(iner_3, iner_3, 'createmetallurgy:steel_ingot'),
     ]);
   });
   run(['alexscavesup:heart_of_iron', 'minecraft:iron_block'], () => {
@@ -459,8 +457,8 @@ ServerEvents.recipes((event) => {
         'alexscavesup:notor_gizmo',
         'createdelightcore:steel_sheet',
         [
-          e.recipes.create.deploying(iner_5, [iner_5, 'alexscavesup:raw_azure_neodymium']),
-          e.recipes.create.deploying(iner_5, [iner_5, 'alexscavesup:raw_scarlet_neodymium']),
+          cd_step_deploying(iner_5, iner_5, 'alexscavesup:raw_azure_neodymium'),
+          cd_step_deploying(iner_5, iner_5, 'alexscavesup:raw_scarlet_neodymium'),
         ]
       );
     }
@@ -544,10 +542,10 @@ ServerEvents.recipes((event) => {
         'createdelightcore:magnetic_mechanism',
         'vintageimprovements:vanadium_sheet',
         [
-          e.recipes.create.filling(iner_6, [iner_6, Fluid.of('createdelightcore:ferrouslime', 90)]),
-          e.recipes.create.deploying(iner_6, [iner_6, 'alexscavesup:scarlet_neodymium_ingot']),
-          e.recipes.create.deploying(iner_6, [iner_6, 'alexscavesup:azure_neodymium_ingot']),
-          e.recipes.create.deploying(iner_6, [iner_6, 'alexscavesup:tesla_bulb']),
+          cd_step_filling(iner_6, iner_6, 'createdelightcore:ferrouslime', 90),
+          cd_step_deploying(iner_6, iner_6, 'alexscavesup:scarlet_neodymium_ingot'),
+          cd_step_deploying(iner_6, iner_6, 'alexscavesup:azure_neodymium_ingot'),
+          cd_step_deploying(iner_6, iner_6, 'alexscavesup:tesla_bulb'),
         ]
       );
     }
@@ -556,7 +554,7 @@ ServerEvents.recipes((event) => {
     e.recipes.create.crushing(
       [
         '3x alexscavesup:sea_glass_shards',
-        Item.of('alexscavesup:sea_glass_shards', 3).withChance(0.5),
+        CreateItem.of('3x alexscavesup:sea_glass_shards', 0.5),
       ],
       'alexscavesup:pearl'
     );
@@ -566,7 +564,7 @@ ServerEvents.recipes((event) => {
       .crushing(
         [
           'createdelightcore:uranium_dust',
-          Item.of('createdelightcore:uranium_dust').withChance(0.25),
+          CreateItem.of('createdelightcore:uranium_dust', 0.25),
         ],
         'alexscavesup:uranium'
       )
@@ -705,9 +703,9 @@ ServerEvents.recipes((event) => {
         e.recipes.create
           .sequenced_assembly('create_new_age:nuclear_fuel', 'createdelightcore:steel_sheet', [
             e.recipes.vintageimprovements.curving(iner, iner),
-            e.recipes.create.deploying(iner, [iner, 'createdelightcore:carbon_plate']),
-            e.recipes.create.deploying(iner, [iner, '#createdelightcore:fisson_fuel']),
-            e.recipes.create.pressing(iner, iner),
+            cd_step_deploying(iner, iner, 'createdelightcore:carbon_plate'),
+            cd_step_deploying(iner, iner, '#createdelightcore:fisson_fuel'),
+            cd_step_pressing(iner, iner),
           ])
           .loops(1)
           .transitionalItem(iner)
@@ -749,9 +747,9 @@ ServerEvents.recipes((event) => {
         let iner = 'bakeries:cut_cake_base';
         e.recipes.create
           .sequenced_assembly('alexscavesup:spelunkie', iner, [
-            e.recipes.create.deploying(iner, [iner, 'alexscavesup:sulfur_dust']),
-            e.recipes.create.filling(iner, [iner, Fluid.of('cosmopolitan:cream', 250)]),
-            e.recipes.create.pressing(iner, iner),
+            cd_step_deploying(iner, iner, 'alexscavesup:sulfur_dust'),
+            cd_step_filling(iner, iner, 'cosmopolitan:cream', 250),
+            cd_step_pressing(iner, iner),
           ])
           .loops(1)
           .transitionalItem(iner)
@@ -781,9 +779,9 @@ ServerEvents.recipes((event) => {
   run(['create:iron_sheet'], () => {
     e.recipes.create.sequenced_assembly('3x alexscavesup:uranium_rod', iner_1, [
       e.recipes.createaddition.rolling(iner_1, iner_1),
-      e.recipes.create.deploying(iner_1, [iner_1, 'create:iron_sheet']),
-      e.recipes.create.deploying(iner_1, [iner_1, 'create:iron_sheet']),
-      e.recipes.create.cutting(iner_1, iner_1),
+      cd_step_deploying(iner_1, iner_1, 'create:iron_sheet'),
+      cd_step_deploying(iner_1, iner_1, 'create:iron_sheet'),
+      cd_step_cutting(iner_1, iner_1),
     ]);
   });
   run(
@@ -865,7 +863,7 @@ ServerEvents.recipes((event) => {
   });
   run(['alexscavesup:uranium_shard', 'alexscavesup:acid'], () => {
     e.recipes.vintageimprovements.pressurizing(
-      Item.of('alexscavesup:uranium_shard', 1).withChance(0.1),
+      CreateItem.of('1x alexscavesup:uranium_shard', 0.1),
       Fluid.of('alexscavesup:acid', 500),
       160
     );

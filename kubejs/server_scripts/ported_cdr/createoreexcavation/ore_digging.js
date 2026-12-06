@@ -40,5 +40,5 @@ BlockEvents.broken((e) => {
 });
 
 ServerEvents.tags('minecraft:block', (e) => [
-  e.add('createdelightcore:cluster_mineable', '#forge:stone', 'minecraft:netherrack'),
+  e.add('createdelightcore:cluster_mineable', '#c:stone', 'minecraft:netherrack'),
 ]);

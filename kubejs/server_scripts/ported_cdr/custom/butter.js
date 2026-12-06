@@ -1,13 +1,13 @@
 ServerEvents.tags('item', (e) => {
-  e.add('neoforge:whipped_cream', ['cosmopolitan:cream_bucket', 'cosmopolitan:cream']);
-  e.add('neoforge:animal_oil', ['butchercraft:lard', 'createdelightcore:butter']);
+  e.add('c:whipped_cream', ['cosmopolitan:cream_bucket', 'cosmopolitan:cream']);
+  e.add('c:animal_oil', ['butchercraft:lard', 'createdelightcore:butter']);
 });
 
 ServerEvents.recipes((e) => {
   e.replaceInput(
     { id: 'mynethersdelight:cooking/crimson_stroganoff' },
-    '#forge:milk',
-    '#forge:cream'
+    Ingredient.of('#c:drinks/milk'),
+    Ingredient.of('#c:cream')
   );
   e.recipes.create
     .mixing(Fluid.of('cosmopolitan:cream', 500), Fluid.of('cosmopolitan:condensed_milk', 250))
@@ -41,16 +41,16 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:crafting/butter');
   // 开酥
   e.recipes.kubejs
-    .shapeless('createdelightcore:oil_dough', ['#forge:animal_oil', 'create:dough'])
+    .shapeless('createdelightcore:oil_dough', [Ingredient.of('#c:animal_oil'), 'create:dough'])
     .id('createdelightcore:crafting/oil_dough');
   let iner = 'createdelightcore:oil_dough_with_butter';
   e.recipes.create
     .sequenced_assembly('4x createdelightcore:puff_pastry', 'createdelightcore:oil_dough', [
-      e.recipes.create.deploying(iner, [iner, '#forge:animal_oil']),
-      e.recipes.create.pressing(iner, iner),
-      e.recipes.create.deploying(iner, [iner, '#forge:animal_oil']),
-      e.recipes.create.pressing(iner, iner),
-      e.recipes.create.cutting(iner, iner),
+      cd_step_deploying(iner, iner, Ingredient.of('#c:animal_oil')),
+      cd_step_pressing(iner, iner),
+      cd_step_deploying(iner, iner, Ingredient.of('#c:animal_oil')),
+      cd_step_pressing(iner, iner),
+      cd_step_cutting(iner, iner),
     ])
     .transitionalItem(iner)
     .loops(1)

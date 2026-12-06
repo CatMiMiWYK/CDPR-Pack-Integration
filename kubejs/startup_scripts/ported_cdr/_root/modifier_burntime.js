@@ -6,7 +6,7 @@ ItemEvents.modification((e) => {
    * @param {Internal.Item_} remainItem
    */
   function modify(id, burnTime, remainItem) {
-    // 1.21 的 neoforge:furnace_fuels data map 要求燃烧值必须为正数；
+    // 1.21 的 c:furnace_fuels data map 要求燃烧值必须为正数；
     // 写入 0 会让世界加载时 DataResult 编码失败直接崩档，因此 0 值只设剩余物、跳过燃料值。
     if (burnTime == null || burnTime <= 0) {
       if (remainItem != null) {

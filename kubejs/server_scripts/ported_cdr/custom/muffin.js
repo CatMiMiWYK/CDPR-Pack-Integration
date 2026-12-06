@@ -21,8 +21,8 @@ muffin_list.forEach((muffin) => {
   });
 });
 ServerEvents.tags('item', (e) => {
-  e.add('neoforge:unbaked_muffin', ['bakeries:paper_cup_cake_paste']);
-  e.add('neoforge:muffin', [
+  e.add('c:unbaked_muffin', ['bakeries:paper_cup_cake_paste']);
+  e.add('c:muffin', [
     'seasonals:red_velvet_cupcake',
     'seasonals:mixed_berry_muffin',
     'seasonals:chocolate_pumpkin_muffin',
@@ -41,14 +41,12 @@ ServerEvents.recipes((e) => {
     'seasonals:crafting/mixed_berry_muffin',
     'dungeonsdelight:monster_cooking/misc/monster_muffin',
   ]);
-  e.recipes.create
-    .deploying('createdelightcore:unbaked_cranberry_muffin', [
+  cd_deploy('createdelightcore:unbaked_cranberry_muffin', [
       'bakeries:paper_cup_cake_paste',
       'fruitsdelight:cranberry',
     ])
     .id('createdelightcore:unbaked_cranberry_muffin');
-  e.recipes.create
-    .deploying('createdelightcore:unbaked_blueberry_muffin', [
+  cd_deploy('createdelightcore:unbaked_blueberry_muffin', [
       'bakeries:paper_cup_cake_paste',
       'fruitsdelight:blueberry',
     ])
@@ -66,8 +64,8 @@ ServerEvents.recipes((e) => {
         'createdelightcore:unbaked_chocolate_pumpkin_muffin',
         'bakeries:paper_cup_cake_paste',
         [
-          e.recipes.create.deploying(iner, [iner, '#seasonals:pumpkin_puree']),
-          e.recipes.create.deploying(iner, [iner, '#forge:bars/chocolate']),
+          cd_step_deploying(iner, iner, Ingredient.of('#seasonals:pumpkin_puree')),
+          cd_step_deploying(iner, iner, Ingredient.of('#c:bars/chocolate')),
         ]
       )
       .loops(1)
@@ -81,8 +79,8 @@ ServerEvents.recipes((e) => {
         'createdelightcore:unbaked_mixed_berry_muffin',
         'bakeries:paper_cup_cake_paste',
         [
-          e.recipes.create.deploying(iner, [iner, '#alexscaves:sweet_berries']),
-          e.recipes.create.deploying(iner, [iner, 'minecraft:glow_berries']),
+          cd_step_deploying(iner, iner, Ingredient.of('#alexscavesup:sweet_berries')),
+          cd_step_deploying(iner, iner, 'minecraft:glow_berries'),
         ]
       )
       .loops(1)
@@ -96,8 +94,8 @@ ServerEvents.recipes((e) => {
         'createdelightcore:unbaked_monster_muffin',
         'bakeries:paper_cup_cake_paste',
         [
-          e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:spider_extract']),
-          e.recipes.create.deploying(iner, [iner, 'dungeonsdelight:rotbulb']),
+          cd_step_deploying(iner, iner, 'dungeonsdelight:spider_extract'),
+          cd_step_deploying(iner, iner, 'dungeonsdelight:rotbulb'),
         ]
       )
       .loops(1)

@@ -106,8 +106,7 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.farmersdelight
-        .cooking(
-          [
+        .cooking('meals', [
             'the_bumblezone:bee_bread',
             'minecraft:beetroot',
             'minecraft:potatoes',

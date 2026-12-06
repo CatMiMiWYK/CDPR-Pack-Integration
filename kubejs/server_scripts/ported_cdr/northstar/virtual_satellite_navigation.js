@@ -19,7 +19,7 @@ let SATELLITE_NAVIGATION_UI_CREATOR = null;
 try {
   SATELLITE_NAVIGATION_UI_CREATOR = UIProject.loadUIFromFile(SATELLITE_UI_FILE);
 } catch (error) {
-  console.warn(`[Create Delight] Satellite navigation UI skipped: ${error}`);
+  // UIProject 仅客户端存在，服务端跳过且不刷告警
 }
 
 const SATELLITE_GROUPS = {

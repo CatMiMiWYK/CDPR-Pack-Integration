@@ -5,8 +5,13 @@ let Difficulty = {};
  * @param {Internal.LocalPlayer} player
  * @returns {number}
  */
+NetworkEvents.dataReceived('createdelight_difficulty_sync', (e) => {
+  // client 脚本不能给 global 绑定赋值，只改 startup 里预置容器的属性
+  global.difficultyCache.value = e.data.getDouble('value');
+});
+
 Difficulty.getPlayerRawValue = function () {
-  let value = global.difficultyCache;
+  let value = global.difficultyCache == null ? null : global.difficultyCache.value;
   if (value == null) return 0;
   if (typeof value == 'number') return value;
   if (value.getAsInt != null) return value.getAsInt();

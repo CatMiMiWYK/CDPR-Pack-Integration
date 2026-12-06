@@ -1,31 +1,25 @@
 ServerEvents.recipes((e) => {
-  e.recipes.kubejs
-    .shapeless('alexsmobs:mosquito_repellent_stew', [
-      'minecraft:bowl',
-      'festival_delicacies:mugwort',
-      '2x neapolitan:roasted_adzuki_beans',
-    ])
-    .id('createdelightcore:mosquito_repellent_stew_from_artemisia_argyi');
+  
   e.recipes.kubejs
     .shapeless('createdelightcore:fragment_of_border', [
-      'alexsmobs:shattered_dimensional_carver',
+      'alexsmobsup:shattered_dimensional_carver',
       'ae2:singularity',
     ])
-    .keepIngredient('alexsmobs:shattered_dimensional_carver')
+    .keepIngredient('alexsmobsup:shattered_dimensional_carver')
     .id('createdelightcore:fragment_of_border_from_shattered_dimensional_carver');
   e.recipes.kubejs
-    .shapeless('alexsmobs:kangaroo_burger', [
-      'some_assembly_required:burger_bun',
+    .shapeless('alexsmobsup:kangaroo_burger', [
+      'someassemblyrequired:burger_bun',
       '2x #alexsdelight:cooked_kangaroo',
-      '#forge:salad_ingredients/cabbage',
+      '#c:salad_ingredients/cabbage',
       'minecraft:carrot',
     ])
     .id('createdelightcore:kangaroo_burger');
   remove_recipes_id(e, [
-    'alexsmobs:banana_crate',
-    'alexsmobs:bananas',
-    'alexsmobs:mosquito_repellent_stew',
-    'alexsmobs:kangaroo_burger',
+    'alexsmobsup:banana_crate',
+    'alexsmobsup:bananas',
+    'alexsmobsup:mosquito_repellent_stew',
+    'alexsmobsup:kangaroo_burger',
   ]);
 
   if (Platform.isLoaded('alexsdelight') && Platform.isLoaded('amfd')) {

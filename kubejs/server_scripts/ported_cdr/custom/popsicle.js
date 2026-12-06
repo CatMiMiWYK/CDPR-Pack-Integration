@@ -1,6 +1,6 @@
 ServerEvents.tags('item', (e) => {
-  e.add('neoforge:popsicle_mold_filled', ['ratatouille:melon_popsicle_mold_filled']);
-  e.add('neoforge:popsicle_mold_solid', ['ratatouille:melon_popsicle_mold_solid']);
+  e.add('c:popsicle_mold_filled', ['ratatouille:melon_popsicle_mold_filled']);
+  e.add('c:popsicle_mold_solid', ['ratatouille:melon_popsicle_mold_solid']);
 });
 
 const solidPopsicleMoldDemolding = {
@@ -12,7 +12,7 @@ const solidPopsicleMoldDemolding = {
   'createdelightcore:hamimelon_popsicle_mold_solid': 'fruitsdelight:hamimelon_popsicle',
   'createdelightcore:lime_popsicle_mold_solid': 'collectorsreap:lime_popsicle',
   'createdelightcore:kiwi_popsicle_mold_solid': 'fruitsdelight:kiwi_popsicle',
-  'createdelightcore:green_tongue_mold_solid': 'casualness_delight:green_tongue',
+  'createdelightcore:green_tongue_mold_solid': 'casualnessdelight:green_tongue',
   'createdelightcore:tear_popsicle_mold_solid': 'mynethersdelight:tear_popsicle',
   'createdelightcore:big_popsicle_mold_solid': 'youkaishomecoming:big_popsicle',
   'createdelightcore:corn_popsicle_mold_solid': 'corn_delight:corn_popsicle',
@@ -52,7 +52,7 @@ ServerEvents.recipes((e) => {
     'youkaishomecoming:milk_popsicle',
     'fruitsdelight:hamimelon_popsicle',
     'fruitsdelight:kiwi_popsicle',
-    'casualness_delight:crafting_shaped/green_tongue',
+    'casualnessdelight:crafting_shaped/green_tongue',
     'abnormals_delight:neapolitan/melon_popsicle',
     'youkaishomecoming:big_popsicle',
     'corn_delight:corn_popsicle',
@@ -63,19 +63,17 @@ ServerEvents.recipes((e) => {
     ['createdelightcore:empty_popsicle', Fluid.of('the_bumblezone:sugar_water_still', 100)],
     ['ends_delight:chorus_fruit_popsicle', Fluid.of('createdelightcore:chorusslime', 100)],
     ['cosmopolitan:berry_popsicle', Fluid.of('cosmopolitan:berry_syrup', 100)],
-    ['youkaishomecoming:milk_popsicle', FluidIngredients('neoforge:milk', 100)],
+    ['youkaishomecoming:milk_popsicle', FluidIngredients('c:milk', 100)],
     ['fruitsdelight:hamimelon_popsicle', Fluid.of('fruitsdelight:hamimelon_juice', 100)],
-    ['collectorsreap:lime_popsicle', Fluid.of('create_central_kitchen:limeade', 100)],
     ['fruitsdelight:kiwi_popsicle', Fluid.of('fruitsdelight:kiwi_juice', 100)],
-    ['casualness_delight:green_tongue', Fluid.of('createdelightcore:slime', 100)],
-    ['corn_delight:corn_popsicle', Fluid.of('create_central_kitchen:creamy_corn_drink', 100)],
+    ['casualnessdelight:green_tongue', Fluid.of('createdelightcore:slime', 100)],
   ];
   popsicle_recipe_list.forEach((popsicle) => {
     let iner = 'ratatouille:popsicle_mold';
     e.recipes.create
       .sequenced_assembly(`createdelightcore:${popsicle[0].split(':')[1]}_mold_filled`, iner, [
         e.recipes.create.filling(iner, [iner, popsicle[1]]),
-        e.recipes.create.deploying(iner, [iner, 'minecraft:stick']),
+        cd_step_deploying(iner, iner, 'minecraft:stick'),
       ])
       .loops(1)
       .transitionalItem(iner)
@@ -101,8 +99,8 @@ ServerEvents.recipes((e) => {
     let iner = 'ratatouille:popsicle_mold';
     e.recipes.create
       .sequenced_assembly(`createdelightcore:${popsicle[0].split(':')[1]}_mold_filled`, iner, [
-        e.recipes.create.deploying(iner, [iner, popsicle[1]]),
-        e.recipes.create.deploying(iner, [iner, 'minecraft:stick']),
+        cd_deploy(iner, [iner, popsicle[1]]),
+        cd_step_deploying(iner, iner, 'minecraft:stick'),
       ])
       .loops(1)
       .transitionalItem(iner)
@@ -120,12 +118,12 @@ ServerEvents.recipes((e) => {
       )
       .id(`createdelightcore:demolding/${popsicle[0].split(':')[1]}`);
   });
-  {
+  if (cd_fluid_ok('create_central_kitchen:melon_juice')) {
     let iner = 'ratatouille:popsicle_mold';
     e.recipes.create
-      .sequenced_assembly('ratatouille:melon_popsicle_mold_filled', iner, [
-        e.recipes.create.filling(iner, [iner, Fluid.of('create_central_kitchen:melon_juice')]),
-        e.recipes.create.deploying(iner, [iner, 'minecraft:stick']),
+        .sequenced_assembly('ratatouille:melon_popsicle_mold_filled', iner, [
+        e.recipes.create.filling(iner, [iner, Fluid.of('create_central_kitchen:melon_juice', 250)]),
+        cd_step_deploying(iner, iner, 'minecraft:stick'),
       ])
       .loops(1)
       .transitionalItem(iner)
@@ -148,7 +146,7 @@ let popsicle_list = [
   'fruitsdelight:hamimelon_popsicle',
   'collectorsreap:lime_popsicle',
   'fruitsdelight:kiwi_popsicle',
-  'casualness_delight:green_tongue',
+  'casualnessdelight:green_tongue',
   'youkaishomecoming:big_popsicle',
   'corn_delight:corn_popsicle',
 ];
@@ -163,7 +161,7 @@ let no_stick_popsicle_list = [
   'farmersdelight:melon_popsicle',
   'mynethersdelight:tear_popsicle',
   'collectorsreap:lime_popsicle',
-  'casualness_delight:green_tongue',
+  'casualnessdelight:green_tongue',
   'cosmopolitan:berry_popsicle',
 ];
 no_stick_popsicle_list.forEach((popsicle) => {
@@ -202,15 +200,15 @@ doublepopsicle_list.forEach((popsicle) => {
 //     "CA "
 // ],
 //     {
-//         A: "#forge:ice_cubes",
+//         A: "#c:ice_cubes",
 //         B: "minecraft:sugar",
 //         C: "minecraft:stick"
 //     })
 //     .id("createdelightcore:shaped/empty_popsicle")
 // let iner_1 = "minecraft:stick"
 // e.recipes.create.sequenced_assembly("createdelightcore:empty_popsicle", iner_1, [
-//     e.recipes.create.deploying(iner_1, [iner_1, "#forge:ice_cubes"]),
-//     e.recipes.create.deploying(iner_1, [iner_1, "minecraft:sugar"])
+//     cd_step_deploying(iner_1, iner_1, "#c:ice_cubes"),
+//     cd_step_deploying(iner_1, iner_1, "minecraft:sugar")
 // ])
 //     .transitionalItem(iner_1)
 //     .loops(1)
@@ -247,11 +245,11 @@ doublepopsicle_list.forEach((popsicle) => {
 // make_popsicle("farmersdelight:melon_popsicle", "minecraft:melon_slice", Fluid.of("create_central_kitchen:melon_juice", 250))
 // make_popsicle("fruitsdelight:hamimelon_popsicle", "fruitsdelight:hamimelon_slice", Fluid.of("fruitsdelight:hamimelon_juice", 250))
 // make_popsicle("fruitsdelight:kiwi_popsicle", "fruitsdelight:kiwi", Fluid.of("fruitsdelight:kiwi_juice", 250))
-// make_popsicle("casualness_delight:green_tongue", "minecraft:slime_ball", Fluid.of("createdelightcore:slime", 90))
-// make_popsicle("collectorsreap:lime_popsicle", "#forge:fruits/lime", Fluid.of("createdelightcore:limeade", 250))
-// // make_popsicle("youkaishomecoming:milk_popsicle", "#forge:milk/milk_bottle", Fluid.of("minecraft:milk", 250))
-// e.recipes.create.deploying("youkaishomecoming:big_popsicle", ["createdelightcore:empty_popsicle", "#forge:ice_cubes"])
-// e.recipes.create.deploying('mynethersdelight:tear_popsicle', ['createdelightcore:empty_popsicle', "minecraft:ghast_tear"])
+// make_popsicle("casualnessdelight:green_tongue", "minecraft:slime_ball", Fluid.of("createdelightcore:slime", 90))
+// make_popsicle("collectorsreap:lime_popsicle", "#c:fruits/lime", Fluid.of("createdelightcore:limeade", 250))
+// // make_popsicle("youkaishomecoming:milk_popsicle", "#c:milk/milk_bottle", Fluid.of("minecraft:milk", 250))
+// cd_deploy("youkaishomecoming:big_popsicle", ["createdelightcore:empty_popsicle", "#c:ice_cubes"])
+// cd_deploy('mynethersdelight:tear_popsicle', ['createdelightcore:empty_popsicle', "minecraft:ghast_tear"])
 // .id("createdelightcore:deploying/big_popsicle")
 // //西瓜冰棍配方替换
 // e.recipes.kubejs.shaped(
@@ -262,7 +260,7 @@ doublepopsicle_list.forEach((popsicle) => {
 //         "CB "
 //     ], {
 //         A: "minecraft:melon_slice",
-//         B: "#forge:ice_cubes",
+//         B: "#c:ice_cubes",
 //         C: "minecraft:stick"
 //     }
 // ).id("abnormals_delight:neapolitan/melon_popsicle")
@@ -274,7 +272,7 @@ doublepopsicle_list.forEach((popsicle) => {
 //         " A ",
 //         "B  "
 //     ], {
-//         A: "#forge:milk/milk_bottle",
+//         A: "#c:milk/milk_bottle",
 //         B: "createdelightcore:empty_popsicle"
 //     }
 // ).id("createdelightcore:shaped/milk_popsicle")
@@ -282,6 +280,6 @@ doublepopsicle_list.forEach((popsicle) => {
 //     "youkaishomecoming:milk_popsicle",
 //     [
 //         "createdelightcore:empty_popsicle",
-//         FluidIngredients("neoforge:milk", 250)
+//         FluidIngredients("c:milk", 250)
 //     ]
 // ).id("createdelightcore:filling/milk_popsicle")

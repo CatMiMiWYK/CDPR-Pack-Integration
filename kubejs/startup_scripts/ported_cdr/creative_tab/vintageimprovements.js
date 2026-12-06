@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('vintageimprovements:vintage_improvement_tab', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'vintageimprovements:belt_grinder',
     'vintageimprovements:grinder_belt',
     'vintageimprovements:sulfur',

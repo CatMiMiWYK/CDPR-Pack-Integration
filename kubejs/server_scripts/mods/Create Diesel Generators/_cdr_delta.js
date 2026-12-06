@@ -33,10 +33,10 @@ ServerEvents.recipes((event) => {
         'createdieselgenerators:diesel_engine',
         'minecraft:polished_blackstone_slab',
         [
-          e.recipes.create.deploying(iner, [iner, '#c:storage_blocks/bronze']),
-          e.recipes.create.deploying(iner, [iner, 'createdieselgenerators:engine_piston']),
-          e.recipes.create.deploying(iner, [iner, 'createdieselgenerators:engine_piston']),
-          e.recipes.create.deploying(iner, [iner, 'create:shaft']),
+          cd_step_deploying(iner, iner, '#c:storage_blocks/bronze'),
+          cd_step_deploying(iner, iner, 'createdieselgenerators:engine_piston'),
+          cd_step_deploying(iner, iner, 'createdieselgenerators:engine_piston'),
+          cd_step_deploying(iner, iner, 'create:shaft'),
         ]
       );
     }
@@ -48,8 +48,8 @@ ServerEvents.recipes((event) => {
         'createdieselgenerators:large_diesel_engine',
         'createdieselgenerators:diesel_engine',
         [
-          e.recipes.create.deploying(iner2, [iner2, '#c:plates/bronze']),
-          e.recipes.create.pressing(iner2, iner2),
+          cd_step_deploying(iner2, iner2, '#c:plates/bronze'),
+          cd_step_pressing(iner2, iner2),
         ]
       );
     }
@@ -60,11 +60,11 @@ ServerEvents.recipes((event) => {
       '#c:storage_blocks/bronze',
       [
         e.recipes.vintageimprovements.turning(iner3, iner3),
-        e.recipes.create.deploying(iner3, [iner3, 'create:steam_engine']),
-        e.recipes.create.deploying(iner3, [iner3, '#c:plates/steel']),
-        e.recipes.create.deploying(iner3, [iner3, 'create:steam_engine']),
-        e.recipes.create.deploying(iner3, [iner3, '#c:plates/steel']),
-        e.recipes.create.pressing(iner3, iner3),
+        cd_step_deploying(iner3, iner3, 'create:steam_engine'),
+        cd_step_deploying(iner3, iner3, '#c:plates/steel'),
+        cd_step_deploying(iner3, iner3, 'create:steam_engine'),
+        cd_step_deploying(iner3, iner3, '#c:plates/steel'),
+        cd_step_pressing(iner3, iner3),
       ]
     );
   });

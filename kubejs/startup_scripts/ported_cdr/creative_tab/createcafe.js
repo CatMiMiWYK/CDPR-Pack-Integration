@@ -1,5 +1,5 @@
 StartupEvents.modifyCreativeTab('createcafe:create_cafe_fluids', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'createcafe:aloe_tea_bucket',
     'createcafe:apricot_tea_bucket',
     'createcafe:barberry_tea_bucket',
@@ -36,7 +36,7 @@ StartupEvents.modifyCreativeTab('createcafe:create_cafe_fluids', (e) => {
   ]);
 });
 StartupEvents.modifyCreativeTab('createcafe:create_cafe_items', (e) => {
-  e.remove([
+  global.cdTabRemove(e, [
     'createcafe:aloe_milk_tea',
     'createcafe:apricot_milk_tea',
     'createcafe:barberry_milk_tea',

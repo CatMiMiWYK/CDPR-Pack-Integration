@@ -1,12 +1,12 @@
 ServerEvents.tags('minecraft:item', (e) => {
   e.add('minecraft:logs', ['vintagedelight:magic_vine', 'vintagedelight:magic_vine_block']);
-  e.add('neoforge:stripped_logs', [
+  e.add('c:stripped_logs', [
     'vintagedelight:stripped_magic_vine',
     'vintagedelight:stripped_magic_vine_block',
   ]);
   e.add('minecraft:planks', ['vintagedelight:vine_tile']);
   e.add(
-    'neoforge:seeds',
+    'c:seeds',
     'vintagedelight:oat_seeds',
     'vintagedelight:peanut',
     'vintagedelight:cucumber_seeds',
