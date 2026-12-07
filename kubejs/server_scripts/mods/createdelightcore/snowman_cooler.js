@@ -46,7 +46,7 @@ ServerEvents.recipes((e) => {
     create
       .sequenced_assembly(`2x ${essence}`, essence, [
         cd_deploy(essence, [essence, 'create:blaze_burner']),
-        cd_deploy(essence, [essence, 'createdelightcore:snowman_cooler']),
+        cd_deploy(essence, [essence, 'cmr:snowman_cooler']),
         create.filling(essence, [essence, Fluid.of('create_enchantment_industry:experience', 250)]),
       ])
       .loops(1)

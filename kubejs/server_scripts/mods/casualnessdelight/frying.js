@@ -166,4 +166,43 @@ ServerEvents.recipes((e) => {
       Fluid.of('minecraft:water', 50),
     ])
     .id('createdelightcore:mixing/raw_corn_dog');
+
+  // 以下 3 条原在 _cdr_delta_migrated.js，合并于此（其余条目与本文件重复，已删）
+  if (global.cdrHasItem('casualnessdelight:raw_gluten')) {
+    e.recipes.create
+      .mixing('casualnessdelight:raw_gluten', ['#c:doughs', Fluid.of('minecraft:water', 500)])
+      .id('createdelightcore:mixing/raw_gluten');
+  }
+  if (global.cdrHasItem('casualnessdelight:raw_spring_roll')) {
+    e.recipes.kubejs
+      .shapeless('casualnessdelight:raw_spring_roll', [
+        '#c:meat/processed/raw',
+        '#c:doughs',
+        'farmersdelight:cabbage',
+      ])
+      .id('createdelightcore:crafting_shaped/raw_spring_roll');
+  }
+  if (
+    global.cdrHasItem('casualnessdelight:raw_cabbage_bobo_chicken') &&
+    global.cdrHasItem('casualnessdelight:raw_potato_bobo_chicken') &&
+    global.cdrHasItem('casualnessdelight:raw_chicken_bobo_chicken')
+  ) {
+    e.recipes.farmersdelight
+      .cooking(
+        'meals',
+        [
+          'casualnessdelight:raw_cabbage_bobo_chicken',
+          'casualnessdelight:raw_cabbage_bobo_chicken',
+          'casualnessdelight:raw_potato_bobo_chicken',
+          'casualnessdelight:raw_potato_bobo_chicken',
+          'casualnessdelight:raw_chicken_bobo_chicken',
+          'casualnessdelight:raw_chicken_bobo_chicken',
+        ],
+        'casualnessdelight:bobo_chicken',
+        0.0,
+        200,
+        'farmersdelight:tomato_sauce'
+      )
+      .id('casualnessdelight:cooking/bobo_chicken');
+  }
 });
