@@ -57,4 +57,13 @@ if (global.hasMod('tetra')) {
       cdTetraScroll('mmt_curios/astral_dominion', [3, 8, 1, 4], false, 2, ['createdelightcore:mmt_curios/astral_dominion'], 'd08cff'),
     ])
   })
+
+  // 部件页（原 ported/creative_tab/tetra.js 独有，合并至此）
+  try {
+    StartupEvents.modifyCreativeTab('createdelightcore:tetra_modul', (event) => {
+      event.add(['createdelightcore:pale_steel_needle'])
+    })
+  } catch (err) {
+    console.warn('[创造标签跳过] createdelightcore:tetra_modul -> ' + err)
+  }
 }
