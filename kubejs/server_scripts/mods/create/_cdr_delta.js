@@ -22,23 +22,9 @@ ServerEvents.recipes((event) => {
       'andesite',
     ]);
   });
-  run(['createdelightcore:carbon_dust', 'createmetallurgy:graphite'], () => {
-    e.recipes.create
-      .milling(['createdelightcore:carbon_dust'], 'createmetallurgy:graphite')
-      .id('createdelightcore:milling/carbon_dust');
-  });
-  run(['createdelightcore:carbon_plate', 'createdelightcore:carbon_dust'], () => {
-    e.recipes.vintageimprovements.pressurizing(
-      'createdelightcore:carbon_plate',
-      ['createdelightcore:carbon_dust'],
-      200
-    );
-  });
-  run(['minecraft:diorite', 'minecraft:quartz'], () => {
-    e.recipes.create
-      .mixing('minecraft:diorite', ['#c:cobblestone/normal', 'minecraft:quartz'])
-      .id('createdelightcore:mixing/diorite');
-  });
+
+
+
   run(['minecraft:calcite', 'minecraft:flint', 'minecraft:bone_block', 'minecraft:lava'], () => {
     e.recipes.create
       .compacting('minecraft:calcite', [
@@ -48,32 +34,16 @@ ServerEvents.recipes((event) => {
       ])
       .id('createdelightcore:compacting/calcite');
   });
-  run(['create:cardboard'], () => {
-    e.recipes.create
-      .compacting('create:cardboard', ['3x minecraft:paper'])
-      .id('createdelightcore:compacting/cardboard');
-  });
-  run(['create:zinc_block', 'create:raw_zinc_block'], () => {
-    e.recipes.minecraft.blasting(Item.of('create:zinc_block'), 'create:raw_zinc_block');
-  });
-  run(['create:zinc_block', 'create:raw_zinc_block'], () => {
-    e.recipes.minecraft.smelting(Item.of('create:zinc_block'), 'create:raw_zinc_block');
-  });
+
+
+
   run(['create:polished_rose_quartz', 'create:rose_quartz'], () => {
     e.recipes.create
       .sandpaper_polishing('create:polished_rose_quartz', 'create:rose_quartz')
       .id('createdelightcore:sandpaper_polishing/rose_quartz');
   });
-  run(['create:polished_rose_quartz', 'create:rose_quartz'], () => {
-    e.recipes.create
-      .cutting('create:polished_rose_quartz', 'create:rose_quartz')
-      .id('createdelightcore:cutting/polished_rose_quartz');
-  });
-  run(['createutilities:polished_amethyst', 'minecraft:amethyst_shard'], () => {
-    e.recipes.create
-      .cutting('createutilities:polished_amethyst', 'minecraft:amethyst_shard')
-      .id('createdelightcore:cutting/polished_amethyst');
-  });
+
+
   run(['create:weighted_ejector', 'create:depot', 'create:cogwheel'], () => {
     e.recipes.kubejs
       .shapeless('create:weighted_ejector', [
@@ -214,19 +184,11 @@ ServerEvents.recipes((event) => {
       }
     }
   );
-  run(['create:electron_tube', 'createdelightcore:bleak_electron_tube'], () => {
-    e.recipes.create_new_age.energising(
-      'create:electron_tube',
-      'createdelightcore:bleak_electron_tube',
-      10000
-    );
-  });
+
   run(['minecraft:copper_block'], () => {
     e.recipes.vintageimprovements.turning('3x create:fluid_tank', 'minecraft:copper_block');
   });
-  run(['create:fluid_pipe', 'create:copper_sheet'], () => {
-    e.recipes.vintageimprovements.curving('create:fluid_pipe', 'create:copper_sheet');
-  });
+
   run([], () => {
     e.recipes.shaped('12x create:fluid_pipe', ['ABA'], {
       A: '#c:plates/bronze',
@@ -386,14 +348,8 @@ ServerEvents.recipes((event) => {
       'supplementaries:netherite_trapdoor'
     );
   });
-  run(['create:pulp', 'createdelightcore:paper_pulp'], () => {
-    e.recipes.create.mixing('create:pulp', Fluid.of('createdelightcore:paper_pulp', 50));
-  });
-  run(['minecraft:slime_ball'], () => {
-    e.recipes.create
-      .cutting('2x ratatouille:sausage_casing', 'minecraft:slime_ball')
-      .id('createdelightcore:cutting/sausage');
-  });
+
+
   run(['minecraft:sponge', 'minecraft:water'], () => {
     e.recipes.create.compacting('2x minecraft:sponge', [
       'minecraft:sponge',

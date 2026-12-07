@@ -10,9 +10,7 @@ ServerEvents.recipes((event) => {
       console.warn('[CDR增量跳过] ' + err);
     }
   };
-  run(['minecraft:bread', 'bakeries:whole_wheat_dough'], () => {
-    e.recipes.minecraft.smoking(Item.of('minecraft:bread'), 'bakeries:whole_wheat_dough', 0.7, 100);
-  });
+
   run(['minecraft:bread', 'minecraft:wheat'], () => {
     e.recipes.kubejs
       .shaped('minecraft:bread', ['AAA'], {

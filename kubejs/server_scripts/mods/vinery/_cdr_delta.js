@@ -13,12 +13,7 @@ ServerEvents.recipes((event) => {
   run(['minecraft:apple'], () => {
     e.recipes.create.pressing('2x vinery:apple_mash', 'minecraft:apple');
   });
-  run(['createdelightcore:apple_juice', 'vinery:apple_mash'], () => {
-    e.recipes.create.compacting(
-      Fluid.of('createdelightcore:apple_juice', 250),
-      'vinery:apple_mash'
-    );
-  });
+
   run(['vinery:apple_juice', 'vinery:wine_bottle', 'createdelightcore:apple_juice'], () => {
     e.recipes.create.filling('vinery:apple_juice', [
       'vinery:wine_bottle',

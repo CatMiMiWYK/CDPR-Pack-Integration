@@ -19,50 +19,11 @@ ServerEvents.recipes((event) => {
       ]);
     }
   );
-  run(['supplementaries:lumisene', 'minecraft:water', 'createdelightcore:fuel_mixtures'], () => {
-    e.recipes.create
-      .mixing(Fluid.of('supplementaries:lumisene', 100), [
-        Fluid.of('minecraft:water', 90),
-        Fluid.of('createdelightcore:fuel_mixtures', 10),
-      ])
-      .id('createdelightcore:mixing/lumisene');
-  });
-  run(
-    ['supplementaries:lumisene_bottle', 'minecraft:glass_bottle', 'supplementaries:lumisene'],
-    () => {
-      e.recipes.create
-        .filling('supplementaries:lumisene_bottle', [
-          'minecraft:glass_bottle',
-          Fluid.of('supplementaries:lumisene', 250),
-        ])
-        .id('createdelightcore:filling/lumisene_bottle');
-    }
-  );
-  run(
-    ['minecraft:glass_bottle', 'supplementaries:lumisene', 'supplementaries:lumisene_bottle'],
-    () => {
-      e.recipes.create
-        .emptying(
-          ['minecraft:glass_bottle', Fluid.of('supplementaries:lumisene', 250)],
-          'supplementaries:lumisene_bottle'
-        )
-        .id('createdelightcore:emptying/lumisene_bottle');
-    }
-  );
-  run(['minecraft:bucket', 'supplementaries:lumisene', 'supplementaries:lumisene_bucket'], () => {
-    e.recipes.create
-      .emptying(
-        ['minecraft:bucket', Fluid.of('supplementaries:lumisene', 1000)],
-        'supplementaries:lumisene_bucket'
-      )
-      .id('createdelightcore:emptying/lumisene_bucket');
-  });
-  run(['supplementaries:lumisene_bucket', 'minecraft:bucket'], () => {
-    e.recipes.kubejs.shapeless('supplementaries:lumisene_bucket', [
-      'minecraft:bucket',
-      '4x supplementaries:lumisene_bottle',
-    ]);
-  });
+
+
+
+
+
   run(['supplementaries:lumisene_bucket'], () => {
     e.recipes.kubejs.shapeless('4x supplementaries:lumisene_bottle', [
       '4x minecraft:glass_bottle',
@@ -75,25 +36,8 @@ ServerEvents.recipes((event) => {
       cd_step_deploying(iner_2, iner_2, 'minecraft:string'),
     ]);
   });
-  run(
-    ['supplementaries:lumisene', 'minecraft:gunpowder', 'createdieselgenerators:plant_oil'],
-    () => {
-      e.recipes.create
-        .mixing(Fluid.of('supplementaries:lumisene', 100), [
-          'minecraft:gunpowder',
-          Fluid.of('createdieselgenerators:plant_oil', 100),
-        ])
-        .id('createdelightcore:mixing/lumisene_2');
-    }
-  );
-  run(['supplementaries:lumisene', 'minecraft:gunpowder', 'createdieselgenerators:ethanol'], () => {
-    e.recipes.create
-      .mixing(Fluid.of('supplementaries:lumisene', 100), [
-        'minecraft:gunpowder',
-        Fluid.of('createdieselgenerators:ethanol', 100),
-      ])
-      .id('createdelightcore:mixing/lumisene_3');
-  });
+
+
   run(
     ['supplementaries:lumisene', 'minecraft:fire_charge', 'createdieselgenerators:plant_oil'],
     () => {

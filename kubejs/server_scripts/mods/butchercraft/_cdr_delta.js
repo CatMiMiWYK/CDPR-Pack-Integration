@@ -27,24 +27,8 @@ ServerEvents.recipes((event) => {
     // ]
     // );
   });
-  run(
-    ['butchercraft:blood_fluid', 'minecraft:glass_bottle', 'butchercraft:blood_fluid_bottle'],
-    () => {
-      e.recipes.create.emptying(
-        [Fluid.of('butchercraft:blood_fluid').withAmount(250), 'minecraft:glass_bottle'],
-        ['butchercraft:blood_fluid_bottle']
-      );
-    }
-  );
-  run(
-    ['butchercraft:blood_fluid_bottle', 'minecraft:glass_bottle', 'butchercraft:blood_fluid'],
-    () => {
-      e.recipes.create.filling('butchercraft:blood_fluid_bottle', [
-        'minecraft:glass_bottle',
-        Fluid.of('butchercraft:blood_fluid').withAmount(250),
-      ]);
-    }
-  );
+
+
   run(
     [
       'createdelightcore:braised_intestines_in_brown_sauce',

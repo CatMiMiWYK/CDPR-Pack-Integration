@@ -52,57 +52,9 @@ ServerEvents.recipes((event) => {
       );
     }
   );
-  run(
-    [
-      'createdelightcore:hydropower_station',
-      'ae2:sky_stone_brick',
-      'ae2:fluix_crystal',
-      'minecraft:quartz',
-      'vintageimprovements:redstone_module',
-    ],
-    () => {
-      e.recipes.create.mechanical_crafting(
-        'createdelightcore:hydropower_station',
-        ['AAAAA', 'ABBCA', 'ABDCA', 'ABCCA', 'AAAAA'],
-        {
-          A: 'ae2:sky_stone_brick',
-          B: 'ae2:fluix_crystal',
-          C: 'minecraft:quartz',
-          D: 'vintageimprovements:redstone_module',
-        }
-      );
-    }
-  );
-  run(['createdelightcore:wooden_fan', 'create:large_water_wheel'], () => {
-    e.recipes.create.mechanical_crafting(
-      'createdelightcore:wooden_fan',
-      [' A A ', 'ABBBA', ' BCB ', 'ABBBA', ' A A '],
-      {
-        A: '#minecraft:wooden_slabs',
-        B: '#minecraft:logs',
-        C: 'create:large_water_wheel',
-      }
-    );
-  });
-  run(
-    [
-      'createdelightcore:steel_fan',
-      'createdelightcore:steel_sheet',
-      'ae2:sky_dust',
-      'createdelightcore:wooden_fan',
-    ],
-    () => {
-      e.recipes.create.mechanical_crafting(
-        'createdelightcore:steel_fan',
-        [' A A ', 'ABBBA', ' BCB ', 'ABBBA', ' A A '],
-        {
-          A: 'createdelightcore:steel_sheet',
-          B: 'ae2:sky_dust',
-          C: 'createdelightcore:wooden_fan',
-        }
-      );
-    }
-  );
+
+
+
   run(
     [
       'createdelightcore:steel_fan',
@@ -153,29 +105,7 @@ ServerEvents.recipes((event) => {
       }
     }
   );
-  run(
-    [
-      'createdelightcore:alloy_electric_furnace',
-      'northstar:circuit',
-      'createmetallurgy:industrial_crucible',
-      'vintageimprovements:redstone_module',
-      'create:sturdy_sheet',
-    ],
-    () => {
-      e.recipes.create.mechanical_crafting(
-        'createdelightcore:alloy_electric_furnace',
-        ['ABBBA', 'ACCCA', 'ADEDA', 'AFFFA', 'AAAAA'],
-        {
-          A: '#c:plates/steel',
-          B: '#c:plates/bronze',
-          C: 'northstar:circuit',
-          D: 'createmetallurgy:industrial_crucible',
-          E: 'vintageimprovements:redstone_module',
-          F: 'create:sturdy_sheet',
-        }
-      );
-    }
-  );
+
   run(
     [
       'createdelightcore:life_matter_injector',
@@ -197,113 +127,11 @@ ServerEvents.recipes((event) => {
         .id('createdelightcore:life_matter_injector');
     }
   );
-  run(
-    [
-      'createdelightcore:big_centrifuge',
-      'createdelightcore:steel_casing',
-      'createdelightcore:magnetic_mechanism',
-      'alexscavesup:azure_neodymium_ingot',
-      'alexscavesup:scarlet_neodymium_ingot',
-      'alexscavesup:heart_of_iron',
-      'northstar:circuit',
-    ],
-    () => {
-      e.recipes.create
-        .mechanical_crafting(
-          'createdelightcore:big_centrifuge',
-          ['AABAA', 'ACCDA', 'FCEDF', 'ACDDA', 'AABAA'],
-          {
-            A: 'createdelightcore:steel_casing',
-            B: 'createdelightcore:magnetic_mechanism',
-            C: 'alexscavesup:azure_neodymium_ingot',
-            D: 'alexscavesup:scarlet_neodymium_ingot',
-            E: 'alexscavesup:heart_of_iron',
-            F: 'northstar:circuit',
-          }
-        )
-        .id('createdelightcore:mechanical_crafting/big_centrifuge');
-    }
-  );
-  run(
-    [
-      'createdelightcore:centrifuge_rotor',
-      'northstar:titanium_sheet',
-      'vintageimprovements:centrifuge',
-    ],
-    () => {
-      e.recipes.create
-        .mechanical_crafting(
-          'createdelightcore:centrifuge_rotor',
-          [' A A ', 'ABABA', ' ACA ', 'ABABA', ' A A '],
-          {
-            A: 'northstar:titanium_sheet',
-            B: '#c:spring/over_1000',
-            C: 'vintageimprovements:centrifuge',
-          }
-        )
-        .id('createdelightcore:mechanical_crafting/centrifuge_rotor');
-    }
-  );
-  run(
-    [
-      'createdelightcore:fission_fuel_assembly',
-      'create_new_age:reactor_casing',
-      'alexscavesup:uranium_rod',
-      'alexscavesup:fissile_core',
-    ],
-    () => {
-      e.recipes.create
-        .mechanical_crafting(
-          'createdelightcore:fission_fuel_assembly',
-          ['AAAAA', 'ABCBA', 'ABCBA', 'AAAAA'],
-          {
-            A: 'create_new_age:reactor_casing',
-            B: 'alexscavesup:uranium_rod',
-            C: 'alexscavesup:fissile_core',
-          }
-        )
-        .id('createdelightcore:mechanical_crafting/fission_fuel_assembly');
-    }
-  );
-  run(
-    [
-      'createdelightcore:fission_reactor',
-      'create_new_age:reactor_casing',
-      'northstar:circuit',
-      'alexscavesup:fissile_core',
-      'northstar:advanced_circuit',
-      'vintageimprovements:redstone_module',
-    ],
-    () => {
-      e.recipes.create
-        .mechanical_crafting(
-          'createdelightcore:fission_reactor',
-          ['AAAAA', 'ABCBA', 'ADEDA', 'ABCBA', 'AAAAA'],
-          {
-            A: 'create_new_age:reactor_casing',
-            B: 'northstar:circuit',
-            C: 'alexscavesup:fissile_core',
-            D: 'northstar:advanced_circuit',
-            E: 'vintageimprovements:redstone_module',
-          }
-        )
-        .id('createdelightcore:mechanical_crafting/fission_reactor');
-    }
-  );
-  run(
-    [
-      'createdelightcore:order_deliverer_item',
-      'createdelightcore:unopened_order',
-      'lightmanscurrency:trading_core',
-    ],
-    () => {
-      e.recipes.kubejs.shaped('createdelightcore:order_deliverer_item', ['AB ', 'BC '], {
-        A: 'createdelightcore:unopened_order',
-        B: 'lightmanscurrency:trading_core',
-        C: '#c:chests',
-      });
-    }
-  );
+
+
+
+
+
   run(
     [
       'createdelightcore:supply_commission_table',
@@ -405,19 +233,5 @@ ServerEvents.recipes((event) => {
     //     ]
     // ).id("createdelightcore:contract_executor");
   });
-  run(
-    [
-      'createdelightcore:fission_reactor_controller',
-      'createdelightcore:forge_steel_casing',
-      'vintageimprovements:redstone_module',
-    ],
-    () => {
-      e.recipes.create
-        .item_application('createdelightcore:fission_reactor_controller', [
-          'createdelightcore:forge_steel_casing',
-          'vintageimprovements:redstone_module',
-        ])
-        .id('createdelightcore:fission_reactor_controller');
-    }
-  );
+
 });
