@@ -70,7 +70,7 @@ robocopy D:\CDPR-git-dev\CDPR-Port\kubejs D:\CDPR移植\Create-Delight-Project-R
 | 9 | `ported_cdr/util/ratatouille.js` | `refurbished_furniture:freezer_solidifying` 4 参构造不存在 → 改 json（`ingredient`/`result{count,id}`/`time`） | 待验 |
 | 10 | `kubejs/assets/**` | 补 `createdelight` 整个命名空间（43 模型 / 336 贴图 / 27 方块贴图 / lang zh_cn 109KB+en_us 29KB）；补 `northeast_china_delight`；按 1.21 modId 改名复制：`casualness_delight`→`casualnessdelight`、`miners_delight`→`minersdelight`、`expatternprovider`→`extendedae`（65 处 id 改写）、`alexscaves`→`alexscavesup`、`create_mob_spawners`→`create_mechanical_spawner` | 部分验证 |
 | 11 | `kubejs/startup_scripts/_tab_helpers.js` | `cdTabAdd` 加同页去重（`id+count+components`，换 event 自动重置）；整批 `event.add` 失败时**退回逐条 add**，避免"一条坏整批消失" | 待验 |
-| 12 | `kubejs/data/tetra/**` | 移除 **130 个** `{"replace": true}` 删除标记（improvements 90 / modules 23 / schematics 15 / synergies 2），备份在 `docs/migration/tetra-replace-markers-backup/`（保留原目录结构） | 待验 |
+| 12 | `kubejs/data/tetra/**` | 移除 **130 个** `{"replace": true}` 删除标记（improvements 90 / modules 23 / schematics 15 / synergies 2），备份在 `docs/generated/tetra-replace-markers-backup/`（保留原目录结构，该目录由 Git 忽略） | 待验 |
 | 13 | `kubejs/server_scripts/util/recipes.js` | **A 批第一刀**：`cd_step_deploying/filling/pressing/cutting` 的 `ingredients`/`results` 改用 `cd_step_arr()` → `Java.to(list,'java.lang.Object[]')`，解决 Rhino NativeArray 被当成单个 ingredient。**调用点一行未动** | 待验 |
 
 **其他已确认的环境事实**
@@ -116,7 +116,7 @@ robocopy D:\CDPR-git-dev\CDPR-Port\kubejs D:\CDPR移植\Create-Delight-Project-R
   - `668` 条 `Failed to create schematic … Slots field is empty`
   - `54` 条 `Failed to create module … Unknown type 'null'`
   - `780` 条 `InvalidSchematicException: sword/ra…`
-- 已处理：130 个标记移到 `docs/migration/tetra-replace-markers-backup/`，并已同步实例
+- 已处理：130 个标记移到 `docs/generated/tetra-replace-markers-backup/`（Git 忽略），并已同步实例
 - **待验**：重启后看这 4 类是否归零
 - 另 `2402` 条 `SimpleItemPredicate: unknown item id 'goety:unholy_blood' / 'avaritia:singularity'` = CDR 材料引用了 1.20.1 才有的物品，只 warn，可留
 

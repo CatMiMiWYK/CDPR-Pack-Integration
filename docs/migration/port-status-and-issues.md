@@ -71,7 +71,7 @@ java.lang.IllegalStateException: Adding duplicate key
 ## 三、仍然存在的问题（按根因分组）
 
 > 全部是**警告/错误日志级**，不影响进世界，也不崩档；但会造成「配方缺失 / 内容缺件」。
-> 详细逐条清单见 `docs/migration/runtime-errors-latest.txt`。
+> 详细逐条清单见 `docs/generated/runtime-errors-latest.txt`（Git 忽略）。
 
 ### A. 配方层（主因：1.21 内容改名 / API 签名变化）— 合计约 370 行日志、61 条解析失败
 

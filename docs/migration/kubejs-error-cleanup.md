@@ -16,7 +16,7 @@
 | 5 | `config/createdelightcore-common.toml` | `recipeRemoveMissingIdMode`：`STRICT` → `WARN` |
 | 6 | `startup_scripts/_tab_helpers.js` | `cdTabAdd` 加同页去重（id+count+components），整批失败退回逐条 add，避免"一整批消失" |
 | 7 | `kubejs/assets/*` | 补 `createdelight`（43 模型/336 贴图/lang）、`northeast_china_delight`；按 1.21 modId 改名复制 `casualnessdelight`、`minersdelight`、`extendedae`（65 处 id 改写）、`alexscavesup`、`create_mechanical_spawner` |
-| 8 | `kubejs/data/tetra/**` | 移除 130 个 `{"replace": true}` 删除标记（Tetra 7.0 会当空对象合并，清空 slots/type），备份在 `docs/migration/tetra-replace-markers-backup/` |
+| 8 | `kubejs/data/tetra/**` | 移除 130 个 `{"replace": true}` 删除标记（Tetra 7.0 会当空对象合并，清空 slots/type），备份在 `docs/generated/tetra-replace-markers-backup/`（Git 忽略） |
 
 ## 待办（按优先级）
 
