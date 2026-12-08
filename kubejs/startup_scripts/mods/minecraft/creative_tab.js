@@ -1,5 +1,9 @@
 StartupEvents.modifyCreativeTab('minecraft:food_and_drinks', (e) => {
-  global.cdTabRemove(e, ['farmersrespite:coffee', 'farmersrespite:long_coffee', 'farmersrespite:strong_coffee']);
+  global.cdTabRemove(e, [
+    'farmersrespite:coffee',
+    'farmersrespite:long_coffee',
+    'farmersrespite:strong_coffee',
+  ]);
 });
 StartupEvents.modifyCreativeTab('minecraft:ingredients', (e) => {
   global.cdTabRemove(e, [

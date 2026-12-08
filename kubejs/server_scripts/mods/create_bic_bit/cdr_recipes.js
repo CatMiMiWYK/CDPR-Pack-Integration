@@ -209,18 +209,18 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:filling/classic_corn_dog_from_ketchup_corn_dog');
 
   kubejs
-      .shapeless('create_bic_bit:wrapped_coated_churros', [
-        'create_bic_bit:coated_churros',
-        'minecraft:paper',
-      ])
-    .id('createdelightcore:crafting/wrapped_coated_churros');
-  cd_deploy('create_bic_bit:wrapped_coated_churros', [
+    .shapeless('create_bic_bit:wrapped_coated_churros', [
       'create_bic_bit:coated_churros',
       'minecraft:paper',
     ])
-    .id('createdelightcore:deploying/wrapped_coated_churros');
-  cd_deploy('create_deepfried:raw_donut', ['farmersdelight:wheat_dough', 'minecraft:stick'])
-    .id('createdelightcore:deploying/raw_donut');
+    .id('createdelightcore:crafting/wrapped_coated_churros');
+  cd_deploy('create_bic_bit:wrapped_coated_churros', [
+    'create_bic_bit:coated_churros',
+    'minecraft:paper',
+  ]).id('createdelightcore:deploying/wrapped_coated_churros');
+  cd_deploy('create_deepfried:raw_donut', ['farmersdelight:wheat_dough', 'minecraft:stick']).id(
+    'createdelightcore:deploying/raw_donut'
+  );
 });
 
 ServerEvents.tags('minecraft:item', (e) => {

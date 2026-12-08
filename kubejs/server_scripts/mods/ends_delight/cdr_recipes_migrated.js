@@ -37,8 +37,6 @@ ServerEvents.recipes((event) => {
     }
   );
 
-
-
   run(
     ['ends_delight:ender_pearl_grain', 'create_dragons_plus:dragon_breath', 'createcafe:raw_boba'],
     () => {
@@ -48,7 +46,6 @@ ServerEvents.recipes((event) => {
       ]);
     }
   );
-
 
   run(['createdelightcore:chorus_sauce', 'ends_delight:chorus_succulent'], () => {
     e.recipes.create

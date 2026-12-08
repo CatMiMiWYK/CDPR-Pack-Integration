@@ -123,10 +123,9 @@ ServerEvents.recipes((event) => {
           ])
           .id('createdelightcore:shapeless/unbake_cherry_cheese_pie_1_manual_only');
         cd_deploy('createdelightcore:unbake_cherry_cheese_pie', [
-            'farmersdelight:pie_crust',
-            'trailandtales_delight:cherry_cheese_slice',
-          ])
-          .id('createdelightcore:sequenced_assembly/unbake_cherry_cheese_pie_2');
+          'farmersdelight:pie_crust',
+          'trailandtales_delight:cherry_cheese_slice',
+        ]).id('createdelightcore:sequenced_assembly/unbake_cherry_cheese_pie_2');
         e.recipes.kubejs
           .shapeless('createdelightcore:unbake_cherry_cheese_pie', [
             'trailandtales_delight:cherry_cheese_slice',
@@ -240,8 +239,9 @@ ServerEvents.recipes((event) => {
       .id('createdelightcore:filling/cream_pumpkin_pie');
   });
   run(['bakeries:cream_pumpkin_pie', 'minecraft:pumpkin_pie'], () => {
-    cd_deploy('bakeries:cream_pumpkin_pie', ['minecraft:pumpkin_pie', '#c:cream'])
-      .id('createdelightcore:deploying/cream_pumpkin_pie');
+    cd_deploy('bakeries:cream_pumpkin_pie', ['minecraft:pumpkin_pie', '#c:cream']).id(
+      'createdelightcore:deploying/cream_pumpkin_pie'
+    );
   });
 });
 

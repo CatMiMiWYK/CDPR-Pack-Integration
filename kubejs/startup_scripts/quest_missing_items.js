@@ -7,20 +7,22 @@
 
 function cd91ItemExists(id) {
   try {
-    let registry = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ITEM
-    return registry.containsKey(Java.loadClass('net.minecraft.resources.ResourceLocation').parse(id))
+    let registry = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ITEM;
+    return registry.containsKey(
+      Java.loadClass('net.minecraft.resources.ResourceLocation').parse(id)
+    );
   } catch (e) {
-    return false
+    return false;
   }
 }
 
-StartupEvents.registry('item', event => {
+StartupEvents.registry('item', (event) => {
   const items = [
     // ---- createdelight：1.21.1 无对应物 ----
     {
       id: 'createdelight:adzuki_beans_seed',
       texture: 'neapolitan:item/adzuki_beans',
-      key: 'item.createdelight.adzuki_beans_seed'
+      key: 'item.createdelight.adzuki_beans_seed',
     },
     {
       id: 'createdelight:order_seal',
@@ -30,8 +32,8 @@ StartupEvents.registry('item', event => {
         'tooltip.createdelight.order_seal.empty',
         'tooltip.createdelight.order_seal.use',
         'tooltip.createdelight.order_seal.customer',
-        'tooltip.createdelight.order_seal.category'
-      ]
+        'tooltip.createdelight.order_seal.category',
+      ],
     },
     {
       id: 'createdelight:orbital_telemetry_scanner',
@@ -41,27 +43,27 @@ StartupEvents.registry('item', event => {
       unstackable: true,
       tooltips: [
         'tooltip.createdelight.orbital_telemetry_scanner.1',
-        'tooltip.createdelight.orbital_telemetry_scanner.2'
-      ]
+        'tooltip.createdelight.orbital_telemetry_scanner.2',
+      ],
     },
 
     // ---- northeast_china_delight：1.21.1 未安装该模组（守卫会在已安装时跳过）----
     {
       id: 'northeast_china_delight:soy_sauce',
       texture: 'minecraft:item/potion',
-      key: 'item.northeast_china_delight.soy_sauce'
-    }
-  ]
+      key: 'item.northeast_china_delight.soy_sauce',
+    },
+  ];
 
-  items.forEach(it => {
-    if (cd91ItemExists(it.id)) return
-    let builder = event.create(it.id).texture(it.texture).translationKey(it.key)
-    if (it.unstackable) builder.unstackable()
-    if (it.rarity) builder.rarity(it.rarity)
+  items.forEach((it) => {
+    if (cd91ItemExists(it.id)) return;
+    let builder = event.create(it.id).texture(it.texture).translationKey(it.key);
+    if (it.unstackable) builder.unstackable();
+    if (it.rarity) builder.rarity(it.rarity);
     if (it.tooltips) {
-      it.tooltips.forEach(t => {
-        builder.tooltip(t.indexOf('.') >= 0 ? Text.translate(t) : t)
-      })
+      it.tooltips.forEach((t) => {
+        builder.tooltip(t.indexOf('.') >= 0 ? Text.translate(t) : t);
+      });
     }
-  })
-})
+  });
+});

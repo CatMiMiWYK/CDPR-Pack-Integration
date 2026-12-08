@@ -23,10 +23,9 @@ if (
     remove_recipes_output(event, ['trailandtales_delight:ancient_coffee']);
 
     cd_deploy('trailandtales_delight:cherry_cake', [
-        'minecraft:cake',
-        'trailandtales_delight:cherry_petal',
-      ])
-      .id(id('deploying/cherry_cake'));
+      'minecraft:cake',
+      'trailandtales_delight:cherry_petal',
+    ]).id(id('deploying/cherry_cake'));
 
     create
       .mixing(Fluid.of('createdelightcore:ancient_coffee', 1000), [

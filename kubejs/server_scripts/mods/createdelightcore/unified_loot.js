@@ -718,9 +718,9 @@ function buildWeightedItems(entries) {
   for (mergedKeyIndex = 0; mergedKeyIndex < mergedEntries.length; mergedKeyIndex++) {
     pooledEntry = mergedEntries[mergedKeyIndex];
     pooledItemCountSpec = pooledEntry.countSpec;
-      if (pooledEntry.itemId != null && !cd_item_ok(pooledEntry.itemId)) {
-        continue;
-      }
+    if (pooledEntry.itemId != null && !cd_item_ok(pooledEntry.itemId)) {
+      continue;
+    }
 
     try {
       if (Array.isArray(pooledItemCountSpec)) {
@@ -791,7 +791,9 @@ function addLootPools(event, tableId, poolConfigs) {
       (function (rollRangeValue, weightedItemsValue) {
         return function (groupedPool) {
           groupedPool.rolls(rollRangeValue);
-          try { groupedPool.addWeightedLoot(weightedItemsValue); } catch (err) {}
+          try {
+            groupedPool.addWeightedLoot(weightedItemsValue);
+          } catch (err) {}
         };
       })(currentRollRange, currentWeightedItems)
     );

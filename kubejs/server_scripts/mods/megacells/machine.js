@@ -78,16 +78,12 @@ if (global.hasAllMods(['ae2', 'create', 'megacells'])) {
       .sequenced_assembly(
         'megacells:mega_energy_cell',
         'megacells:accumulation_processor',
-        cd_deploy(incompleteMegaEnergyCell, [
-          incompleteMegaEnergyCell,
-          'ae2:dense_energy_cell',
-        ])
+        cd_deploy(incompleteMegaEnergyCell, [incompleteMegaEnergyCell, 'ae2:dense_energy_cell'])
       )
       .transitionalItem(incompleteMegaEnergyCell)
       .loops(4)
       .id(id('mega_energy_cell'));
 
-    cd_deploy(Item.of('megacells:cell_dock', 10), ['ae2:drive', skySteelIngot])
-      .id(id('cell_dock'));
+    cd_deploy(Item.of('megacells:cell_dock', 10), ['ae2:drive', skySteelIngot]).id(id('cell_dock'));
   });
 }

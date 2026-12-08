@@ -47,39 +47,25 @@ ServerEvents.recipes((e) => {
   threshing(
     e,
     'vintagedelight:oat',
-    [
-      '2x vintagedelight:raw_oats',
-      '2x vintagedelight:raw_oats',
-      'farmersdelight:straw',
-    ],
+    ['2x vintagedelight:raw_oats', '2x vintagedelight:raw_oats', 'farmersdelight:straw'],
     300
   );
   threshing(
     e,
     'farmersdelight:rice_panicle',
-    [
-      '3x farmersdelight:rice',
-      '3x farmersdelight:rice',
-      'farmersdelight:straw',
-    ],
+    ['3x farmersdelight:rice', '3x farmersdelight:rice', 'farmersdelight:straw'],
     400
   );
   // 蛋液适配（KubeJS 的 emptying 绑定不支持流体结果，直接写 Create 原生 JSON）
   e.custom({
     type: 'create:emptying',
     ingredients: [{ tag: 'c:eggs' }],
-    results: [
-      { id: 'createdelightcore:egg_yolk', amount: 250 },
-      { id: 'ratatouille:egg_shell' },
-    ],
+    results: [{ id: 'createdelightcore:egg_yolk', amount: 250 }, { id: 'ratatouille:egg_shell' }],
   }).id('createdelightcore:emptying/yolk');
   e.custom({
     type: 'create:emptying',
     ingredients: [{ tag: 'c:bigger_eggs' }],
-    results: [
-      { id: 'createdelightcore:egg_yolk', amount: 1000 },
-      { id: 'ratatouille:egg_shell' },
-    ],
+    results: [{ id: 'createdelightcore:egg_yolk', amount: 1000 }, { id: 'ratatouille:egg_shell' }],
   }).id('createdelightcore:emptying/more_yolk');
   //人工蛋液适配
   e.recipes.create
@@ -145,7 +131,9 @@ ServerEvents.recipes((e) => {
   );
   // 山竹糕合成
   e.recipes.farmersdelight
-    .cooking('meals', [
+    .cooking(
+      'meals',
+      [
         'farmersdelight:rice',
         'minecraft:sugar',
         'minecraft:sugar',

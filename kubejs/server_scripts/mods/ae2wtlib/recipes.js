@@ -8,26 +8,11 @@ if (global.hasAllMods(['ae2', 'ae2wtlib', 'create'])) {
 
     create
       .sequenced_assembly('ae2wtlib:quantum_bridge_card', 'ae2:advanced_card', [
-        cd_deploy(incompleteQuantumBridgeCard, [
-          incompleteQuantumBridgeCard,
-          'ae2:quantum_ring',
-        ]),
-        cd_deploy(incompleteQuantumBridgeCard, [
-          incompleteQuantumBridgeCard,
-          'ae2:quantum_ring',
-        ]),
-        cd_deploy(incompleteQuantumBridgeCard, [
-          incompleteQuantumBridgeCard,
-          'ae2:quantum_ring',
-        ]),
-        cd_deploy(incompleteQuantumBridgeCard, [
-          incompleteQuantumBridgeCard,
-          'ae2:quantum_ring',
-        ]),
-        cd_deploy(incompleteQuantumBridgeCard, [
-          incompleteQuantumBridgeCard,
-          'ae2:quantum_link',
-        ]),
+        cd_deploy(incompleteQuantumBridgeCard, [incompleteQuantumBridgeCard, 'ae2:quantum_ring']),
+        cd_deploy(incompleteQuantumBridgeCard, [incompleteQuantumBridgeCard, 'ae2:quantum_ring']),
+        cd_deploy(incompleteQuantumBridgeCard, [incompleteQuantumBridgeCard, 'ae2:quantum_ring']),
+        cd_deploy(incompleteQuantumBridgeCard, [incompleteQuantumBridgeCard, 'ae2:quantum_ring']),
+        cd_deploy(incompleteQuantumBridgeCard, [incompleteQuantumBridgeCard, 'ae2:quantum_link']),
       ])
       .transitionalItem(incompleteQuantumBridgeCard)
       .loops(1)
@@ -61,9 +46,9 @@ if (global.hasAllMods(['ae2', 'ae2wtlib', 'create'])) {
             'ae2:wireless_receiver',
           ]),
           cd_deploy(incompleteWirelessPatternAccessTerminal, [
-              incompleteWirelessPatternAccessTerminal,
-              Ingredient.of('#ae2:quartz_wrench'),
-            ]),
+            incompleteWirelessPatternAccessTerminal,
+            Ingredient.of('#ae2:quartz_wrench'),
+          ]),
         ]
       )
       .loops(1)
@@ -84,9 +69,9 @@ if (global.hasAllMods(['ae2', 'ae2wtlib', 'create'])) {
             'ae2:wireless_receiver',
           ]),
           cd_deploy(incompleteWirelessPatternEncodingTerminal, [
-              incompleteWirelessPatternEncodingTerminal,
-              Ingredient.of('#ae2:quartz_wrench'),
-            ]),
+            incompleteWirelessPatternEncodingTerminal,
+            Ingredient.of('#ae2:quartz_wrench'),
+          ]),
         ]
       )
       .loops(1)

@@ -11,7 +11,6 @@ ServerEvents.recipes((event) => {
     }
   };
 
-
   run(
     [
       'create_new_age:reinforced_energiser',
@@ -76,7 +75,6 @@ ServerEvents.recipes((event) => {
       ]);
     }
   );
-
 
   run(
     [
@@ -182,9 +180,6 @@ ServerEvents.recipes((event) => {
       results: [cd_item_out('create_new_age:reactor_glass')],
     }).id('createdelightcore:item_application/reactor_glass');
   });
-
-
-
 });
 
 ServerEvents.tags('item', (e) => {

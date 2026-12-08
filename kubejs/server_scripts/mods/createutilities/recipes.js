@@ -147,9 +147,8 @@ if (
       .id(id('item_application/ender_drawer'));
 
     cd_deploy('createutilities:void_motor', [
-        'createutilities:void_casing',
-        'createutilities:graviton_tube',
-      ])
-      .id(id('deploying/void_motor'));
+      'createutilities:void_casing',
+      'createutilities:graviton_tube',
+    ]).id(id('deploying/void_motor'));
   });
 }

@@ -5,7 +5,7 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function cutting_roll(input, output) {
-      if (!cd_item_ok(output)) return;
+    if (!cd_item_ok(output)) return;
     e.recipes.create
       .cutting(Item.of(output, 3), input)
       .id(`createdelightcore:cutting/${output.split(':')[1]}_roll`);
@@ -17,8 +17,9 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function sushi(input, output) {
-    cd_deploy(output, ['createdelightcore:empty_riceball', input])
-      .id(`createdelightcore:deploying/sushi/${output.split(':')[1]}`);
+    cd_deploy(output, ['createdelightcore:empty_riceball', input]).id(
+      `createdelightcore:deploying/sushi/${output.split(':')[1]}`
+    );
   }
   /**
    *
@@ -42,7 +43,7 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function nigiri(input, output) {
-      if (!cd_item_ok(String(output).split(' ').pop())) return;
+    if (!cd_item_ok(String(output).split(' ').pop())) return;
     let iner = 'createdelightcore:incomplete_nigiri';
     e.recipes.create
       .sequenced_assembly(output, 'createdelightcore:empty_riceball', [
@@ -59,7 +60,7 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function hosomaki(ingredient, output) {
-      if (!cd_item_ok(String(output).split(' ').pop())) return;
+    if (!cd_item_ok(String(output).split(' ').pop())) return;
     let iner = 'createdelightcore:incomplete_hosomaki';
     e.recipes.create
       .sequenced_assembly(output, 'minecraft:dried_kelp', [
@@ -77,15 +78,13 @@ ServerEvents.recipes((e) => {
    * @param {OutputItem_} output
    */
   function futomaki(ingredients, output) {
-      if (!cd_item_ok(String(output).split(' ').pop())) return;
+    if (!cd_item_ok(String(output).split(' ').pop())) return;
     let iner = 'createdelightcore:incomplete_futomaki';
     let recipes = [];
     ingredients.forEach((ingredient) => {
       recipes.push(cd_step_deploying(iner, iner, ingredient));
     });
-    recipes.push(
-      cd_step_filling(iner, iner, 'northeast_china_delight:soy_sauce', 250)
-    );
+    recipes.push(cd_step_filling(iner, iner, 'northeast_china_delight:soy_sauce', 250));
     recipes.push(cd_step_deploying(iner, iner, 'createdelightcore:empty_riceball'));
     recipes.push(cd_step_deploying(iner, iner, 'createdelightcore:empty_riceball'));
     // recipes.push(cd_step_deploying(iner, iner, base))
@@ -240,10 +239,9 @@ ServerEvents.recipes((e) => {
       .id('createdelightcore:sequenced_assembly/california_roll');
   }
   cd_deploy('youkaishomecoming:roe_california_roll', [
-      'youkaishomecoming:california_roll',
-      '#c:roe',
-    ])
-    .id('createdelightcore:deploying/roe_california_roll');
+    'youkaishomecoming:california_roll',
+    '#c:roe',
+  ]).id('createdelightcore:deploying/roe_california_roll');
   {
     let iner = 'youkaishomecoming:california_roll';
     e.recipes.create

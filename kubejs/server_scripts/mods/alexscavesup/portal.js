@@ -12,7 +12,10 @@ BlockEvents.rightClicked((e) => {
   if (player.mainHandItem.id == 'minecraft:bone' && block.id == 'create:limestone') {
     player.swing();
   }
-  if (player.mainHandItem.id == 'alexscavesup:pure_darkness' && block.id == 'minecraft:packed_mud') {
+  if (
+    player.mainHandItem.id == 'alexscavesup:pure_darkness' &&
+    block.id == 'minecraft:packed_mud'
+  ) {
     player.swing();
   } else {
     return 0;

@@ -66,19 +66,11 @@ ServerEvents.recipes((e) => {
 
   // Component sources: shapeless recipes also receive auto-generated mixing routes.
   e.recipes.kubejs
-    .shapeless(`2x ${C.andesite}`, [
-      'create:andesite_alloy',
-      'create:shaft',
-      '#minecraft:planks',
-    ])
+    .shapeless(`2x ${C.andesite}`, ['create:andesite_alloy', 'create:shaft', '#minecraft:planks'])
     .id('createdelightcore:test/component/andesite_structure');
 
   e.recipes.kubejs
-    .shapeless(`2x ${C.copper}`, [
-      '#c:ingots/copper',
-      'minecraft:dried_kelp',
-      '#c:ingots/iron',
-    ])
+    .shapeless(`2x ${C.copper}`, ['#c:ingots/copper', 'minecraft:dried_kelp', '#c:ingots/iron'])
     .id('createdelightcore:test/component/copper_fluid');
 
   e.recipes.kubejs

@@ -18,21 +18,11 @@ if (global.hasMod('farmersdelight')) {
       ['dumplings_delight:chinese_cabbage', 'dumplings_delight:chinese_cabbage_leaf']
     );
     addTags(
-      [
-        'c:vegetables/cabbage',
-        'c:vegetables/cabbage',
-        'c:crops/cabbage',
-        'c:crops/cabbage',
-      ],
+      ['c:vegetables/cabbage', 'c:vegetables/cabbage', 'c:crops/cabbage', 'c:crops/cabbage'],
       ['dumplings_delight:chinese_cabbage', 'dumplings_delight:chinese_cabbage_leaf']
     );
     addTags(
-      [
-        'c:vegetables/eggplant',
-        'c:vegetables/eggplant',
-        'c:crops/eggplant',
-        'c:crops/eggplant',
-      ],
+      ['c:vegetables/eggplant', 'c:vegetables/eggplant', 'c:crops/eggplant', 'c:crops/eggplant'],
       ['culturaldelights:eggplant', 'culturaldelights:cut_eggplant', 'dumplings_delight:eggplant']
     );
     addTags(
@@ -137,18 +127,10 @@ if (global.hasMod('farmersdelight')) {
     addTags(['c:milk/milk_bottle', 'c:milk/milk_bottle'], ['vintagedelight:nut_milk_bottle']);
     addTags(['c:cheese', 'c:cheese'], ['trailandtales_delight:cheese_slice']);
     addTags(
-      [
-        'c:crops/cucumber',
-        'c:vegetables/cucumber',
-        'c:crops/cucumber',
-        'c:vegetables/cucumber',
-      ],
+      ['c:crops/cucumber', 'c:vegetables/cucumber', 'c:crops/cucumber', 'c:vegetables/cucumber'],
       ['vintagedelight:cucumber', 'culturaldelights:cut_cucumber']
     );
-    addTags(
-      ['c:pickles', 'c:pickle'],
-      ['culturaldelights:pickle', 'culturaldelights:cut_pickle']
-    );
+    addTags(['c:pickles', 'c:pickle'], ['culturaldelights:pickle', 'culturaldelights:cut_pickle']);
     addTags(['c:seeds/corn', 'c:seeds/corn'], ['culturaldelights:corn_kernels']);
     addTags(
       ['c:foods/sausage', 'c:sausage/raw'],

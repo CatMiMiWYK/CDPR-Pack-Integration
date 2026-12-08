@@ -6,6 +6,6 @@ if (global.hasMod('tetra')) {
       .create('meng:createdelight_tetra_module')
       .translationKey('item_group.meng.createdelight_tetra_module')
       .icon(() => Item.of('tetra:pale_steel_needle'))
-      .content(() => ['tetra:pale_steel_needle'])
-  })
+      .content(() => ['tetra:pale_steel_needle']);
+  });
 }

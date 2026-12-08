@@ -21,9 +21,9 @@ if (global.hasAllMods(['ae2', 'create'])) {
           'ae2:wireless_receiver',
         ]),
         cd_deploy(incompleteWirelessTerminal, [
-            incompleteWirelessTerminal,
-            Ingredient.of('#ae2:quartz_wrench'),
-          ]),
+          incompleteWirelessTerminal,
+          Ingredient.of('#ae2:quartz_wrench'),
+        ]),
       ])
       .loops(1)
       .transitionalItem(incompleteWirelessTerminal)
@@ -40,9 +40,9 @@ if (global.hasAllMods(['ae2', 'create'])) {
           'ae2:wireless_receiver',
         ]),
         cd_deploy(incompleteWirelessCraftingTerminal, [
-            incompleteWirelessCraftingTerminal,
-            Ingredient.of('#ae2:quartz_wrench'),
-          ]),
+          incompleteWirelessCraftingTerminal,
+          Ingredient.of('#ae2:quartz_wrench'),
+        ]),
       ])
       .loops(1)
       .transitionalItem(incompleteWirelessCraftingTerminal)

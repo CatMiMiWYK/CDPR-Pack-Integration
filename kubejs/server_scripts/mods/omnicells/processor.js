@@ -77,8 +77,9 @@ if (
         .shapeless(inscribed, [initial, 'ae2:printed_silicon'])
         .id(id(`shapeless/${inscribed.split(':')[1]}`));
 
-      cd_deploy(inscribed, [initial, 'ae2:printed_silicon'])
-        .id(id(`deploying/${inscribed.split(':')[1]}`));
+      cd_deploy(inscribed, [initial, 'ae2:printed_silicon']).id(
+        id(`deploying/${inscribed.split(':')[1]}`)
+      );
 
       vintageimprovements
         .curving(Item.of(cfg.result, 2), inscribed)

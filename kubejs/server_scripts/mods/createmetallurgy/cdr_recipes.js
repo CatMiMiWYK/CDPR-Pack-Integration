@@ -86,7 +86,11 @@ ServerEvents.recipes((e) => {
     'create:andesite_alloy',
     'createdeco:industrial_iron_ingot'
   );
-  e.replaceInput({ output: 'createmetallurgy:coke' }, Ingredient.of('#c:ores/coal'), Ingredient.of('#minecraft:coals'));
+  e.replaceInput(
+    { output: 'createmetallurgy:coke' },
+    Ingredient.of('#c:ores/coal'),
+    Ingredient.of('#minecraft:coals')
+  );
   kubejs
     .shapeless('createmetallurgy:refractory_mortar', [
       'minecraft:water_bucket',
@@ -135,35 +139,44 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:alloying/molten_obdurium_from_fluid');
 
   e.recipes.create
-    .mixing(
-      Fluid.of('createmetallurgy:molten_bronze', 40),
-      [Fluid.of('createmetallurgy:molten_tin', 10), Fluid.of('createmetallurgy:molten_copper', 30)]).processingTime(150).heatRequirement('heated')
+    .mixing(Fluid.of('createmetallurgy:molten_bronze', 40), [
+      Fluid.of('createmetallurgy:molten_tin', 10),
+      Fluid.of('createmetallurgy:molten_copper', 30),
+    ])
+    .processingTime(150)
+    .heatRequirement('heated')
     .id('createdelightcore:mixing/alloying_bronze');
   e.recipes.create
-    .mixing(
-      Fluid.of('createmetallurgy:molten_electrum', 30),
-      [
-        Fluid.of('createmetallurgy:molten_silver', 15),
-        Fluid.of('createmetallurgy:molten_gold', 15),
-      ]).processingTime(100).heatRequirement('heated')
+    .mixing(Fluid.of('createmetallurgy:molten_electrum', 30), [
+      Fluid.of('createmetallurgy:molten_silver', 15),
+      Fluid.of('createmetallurgy:molten_gold', 15),
+    ])
+    .processingTime(100)
+    .heatRequirement('heated')
     .id('createdelightcore:mixing/molten_electrum');
   e.recipes.create
-    .mixing(
-      Fluid.of('createmetallurgy:molten_brass', 30),
-      [
-        Fluid.of('createmetallurgy:molten_copper', 15),
-        Fluid.of('createmetallurgy:molten_zinc', 15),
-      ]).processingTime(150).heatRequirement('heated')
+    .mixing(Fluid.of('createmetallurgy:molten_brass', 30), [
+      Fluid.of('createmetallurgy:molten_copper', 15),
+      Fluid.of('createmetallurgy:molten_zinc', 15),
+    ])
+    .processingTime(150)
+    .heatRequirement('heated')
     .id('createdelightcore:mixing/alloying_brass');
   e.recipes.create
-    .mixing(
-      Fluid.of('createdelightcore:molten_andesite', 270),
-      ['minecraft:andesite', Fluid.of('createmetallurgy:molten_iron', 20)]).processingTime(50).heatRequirement('heated')
+    .mixing(Fluid.of('createdelightcore:molten_andesite', 270), [
+      'minecraft:andesite',
+      Fluid.of('createmetallurgy:molten_iron', 20),
+    ])
+    .processingTime(50)
+    .heatRequirement('heated')
     .id('createdelightcore:mixing/andesite_alloyed_from_iron');
   e.recipes.create
-    .mixing(
-      Fluid.of('createdelightcore:molten_andesite', 270),
-      ['minecraft:andesite', Fluid.of('createmetallurgy:molten_zinc', 20)]).processingTime(50).heatRequirement('heated')
+    .mixing(Fluid.of('createdelightcore:molten_andesite', 270), [
+      'minecraft:andesite',
+      Fluid.of('createmetallurgy:molten_zinc', 20),
+    ])
+    .processingTime(50)
+    .heatRequirement('heated')
     .id('createdelightcore:mixing/andesite_alloyed_from_zinc');
   e.recipes.create
     .pressing('createdelightcore:steel_sheet', 'createmetallurgy:steel_ingot')

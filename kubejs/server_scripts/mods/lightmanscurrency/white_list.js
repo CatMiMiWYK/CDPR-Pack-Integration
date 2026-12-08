@@ -102,7 +102,9 @@ let order_clause_trade_unlocks = [
 ];
 
 function cdOrderClauseTradeStack(clause) {
-  return Item.of('createdelightcore:order_clause', 1, { 'minecraft:custom_data': { OrderClause: clause } });
+  return Item.of('createdelightcore:order_clause', 1, {
+    'minecraft:custom_data': { OrderClause: clause },
+  });
 }
 
 function cdUnlockOrderClauseTrades(player, minimumExclusiveLevel, currentLevel, notify) {

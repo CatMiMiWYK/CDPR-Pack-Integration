@@ -87,7 +87,9 @@ ServerEvents.recipes((e) => {
     .haunting('farmersrespite:black_tea_leaves', 'farmersrespite:yellow_tea_leaves')
     .id('createdelightcore:haunting/black_tea_leaves');
   e.recipes.farmersdelight
-    .cooking('meals', [
+    .cooking(
+      'meals',
+      [
         'minecraft:cooked_cod',
         'farmersrespite:black_tea_leaves',
         'farmersdelight:cabbage',

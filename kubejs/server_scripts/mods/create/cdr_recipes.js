@@ -23,8 +23,6 @@ ServerEvents.recipes((event) => {
     ]);
   });
 
-
-
   run(['minecraft:calcite', 'minecraft:flint', 'minecraft:bone_block', 'minecraft:lava'], () => {
     e.recipes.create
       .compacting('minecraft:calcite', [
@@ -35,14 +33,11 @@ ServerEvents.recipes((event) => {
       .id('createdelightcore:compacting/calcite');
   });
 
-
-
   run(['create:polished_rose_quartz', 'create:rose_quartz'], () => {
     e.recipes.create
       .sandpaper_polishing('create:polished_rose_quartz', 'create:rose_quartz')
       .id('createdelightcore:sandpaper_polishing/rose_quartz');
   });
-
 
   run(['create:weighted_ejector', 'create:depot', 'create:cogwheel'], () => {
     e.recipes.kubejs
@@ -315,8 +310,9 @@ ServerEvents.recipes((event) => {
       .id('createdelightcore:crafting/portable_fuel_interface');
   });
   run(['create:brass_sheet', 'alexscavesup:telecore'], () => {
-    cd_deploy('2x create:precision_mechanism', ['create:brass_sheet', 'alexscavesup:telecore'])
-      .id('createdelightcore:deploying/precision_mechanism_from_telecore');
+    cd_deploy('2x create:precision_mechanism', ['create:brass_sheet', 'alexscavesup:telecore']).id(
+      'createdelightcore:deploying/precision_mechanism_from_telecore'
+    );
   });
   run(
     [
@@ -348,7 +344,6 @@ ServerEvents.recipes((event) => {
       'supplementaries:netherite_trapdoor'
     );
   });
-
 
   run(['minecraft:sponge', 'minecraft:water'], () => {
     e.recipes.create.compacting('2x minecraft:sponge', [

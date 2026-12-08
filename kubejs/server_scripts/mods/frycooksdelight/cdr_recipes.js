@@ -11,7 +11,6 @@ ServerEvents.recipes((event) => {
     }
   };
 
-
   run(
     ['createdelightcore:unfried_potato', 'minecraft:potato', 'bakeries:flour', 'minecraft:water'],
     () => {

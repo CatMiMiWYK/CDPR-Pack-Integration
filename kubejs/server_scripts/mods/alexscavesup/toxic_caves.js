@@ -332,15 +332,9 @@ if (global.hasAllMods(['alexscavesup', 'create', 'bakeries'])) {
 
     create
       .sequenced_assembly('alexscavesup:spelunkie', 'bakeries:cut_cake_base', [
-        cd_deploy('bakeries:cut_cake_base', [
-          'bakeries:cut_cake_base',
-          'alexscavesup:sulfur_dust',
-        ]),
+        cd_deploy('bakeries:cut_cake_base', ['bakeries:cut_cake_base', 'alexscavesup:sulfur_dust']),
         create.pressing('bakeries:cut_cake_base', 'bakeries:cut_cake_base'),
-        cd_deploy('bakeries:cut_cake_base', [
-          'bakeries:cut_cake_base',
-          Ingredient.of('#c:creams'),
-        ]),
+        cd_deploy('bakeries:cut_cake_base', ['bakeries:cut_cake_base', Ingredient.of('#c:creams')]),
       ])
       .loops(1)
       .transitionalItem('bakeries:cut_cake_base')
@@ -367,10 +361,7 @@ if (global.hasAllMods(['alexscavesup', 'create', 'bakeries', 'cosmopolitan'])) {
 
     create
       .sequenced_assembly('alexscavesup:spelunkie', 'bakeries:cut_cake_base', [
-        cd_deploy('bakeries:cut_cake_base', [
-          'bakeries:cut_cake_base',
-          'alexscavesup:sulfur_dust',
-        ]),
+        cd_deploy('bakeries:cut_cake_base', ['bakeries:cut_cake_base', 'alexscavesup:sulfur_dust']),
         create.filling('bakeries:cut_cake_base', [
           'bakeries:cut_cake_base',
           Fluid.of('cosmopolitan:cream', 250),

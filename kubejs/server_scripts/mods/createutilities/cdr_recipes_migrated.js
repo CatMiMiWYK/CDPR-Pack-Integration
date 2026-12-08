@@ -14,9 +14,12 @@ ServerEvents.recipes((event) => {
     ['createmetallurgy:molten_void_steel', 'ae2:ender_dust', 'createmetallurgy:molten_steel'],
     () => {
       e.recipes.createmetallurgy
-        .alloying(
-          Fluid.of('createmetallurgy:molten_void_steel', 90),
-          ['ae2:ender_dust', Fluid.of('createmetallurgy:molten_steel', 90)]).processingTime(180).heatRequirement('superheated')
+        .alloying(Fluid.of('createmetallurgy:molten_void_steel', 90), [
+          'ae2:ender_dust',
+          Fluid.of('createmetallurgy:molten_steel', 90),
+        ])
+        .processingTime(180)
+        .heatRequirement('superheated')
         .id('createdelightcore:alloying/molten_void_steel');
     }
   );
@@ -56,15 +59,13 @@ ServerEvents.recipes((event) => {
     }
   );
 
-
   run(
     ['createutilities:void_motor', 'createutilities:void_casing', 'createutilities:graviton_tube'],
     () => {
       cd_deploy('createutilities:void_motor', [
-          'createutilities:void_casing',
-          'createutilities:graviton_tube',
-        ])
-        .id('createdelightcore:void_motor');
+        'createutilities:void_casing',
+        'createutilities:graviton_tube',
+      ]).id('createdelightcore:void_motor');
     }
   );
 });

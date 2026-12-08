@@ -32,7 +32,6 @@ ServerEvents.recipes((event) => {
       .rolling('vintageimprovements:netherite_sheet', '2x vintageimprovements:netherite_wire')
       .id('createdelightcore:rolling/netherite_sheet');
   });
-
 });
 
 ServerEvents.tags('item', (e) => {

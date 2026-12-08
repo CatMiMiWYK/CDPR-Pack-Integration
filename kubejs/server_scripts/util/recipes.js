@@ -27,7 +27,9 @@ function remove_recipes_id(event, ids) {
  */
 function remove_recipes_output(event, outputs) {
   const list = Array.isArray(outputs) ? outputs : [outputs];
-  const valid = list.filter((x) => typeof x !== 'string' || x.charAt(0) === '#' || cd_item_ok(x) || cd_fluid_ok(x));
+  const valid = list.filter(
+    (x) => typeof x !== 'string' || x.charAt(0) === '#' || cd_item_ok(x) || cd_fluid_ok(x)
+  );
   if (valid.length === 0) return;
   event.remove({ output: valid.length === 1 ? valid[0] : valid });
 }
@@ -41,7 +43,9 @@ function remove_recipes_output(event, outputs) {
  */
 function remove_recipes_input(event, inputs) {
   const list = Array.isArray(inputs) ? inputs : [inputs];
-  const valid = list.filter((x) => typeof x !== 'string' || x.charAt(0) === '#' || cd_item_ok(x) || cd_fluid_ok(x));
+  const valid = list.filter(
+    (x) => typeof x !== 'string' || x.charAt(0) === '#' || cd_item_ok(x) || cd_fluid_ok(x)
+  );
   if (valid.length === 0) return;
   event.remove({ input: valid.length === 1 ? valid[0] : valid });
 }
@@ -113,7 +117,9 @@ function cd_tag_ok(tag) {
 }
 // 过滤掉缺失物品/空标签，避免 1.21 的 ingredient 解析整条报错。
 function cd_ings(list) {
-  return list.filter(function (x) { return cd_ing_ok(x); });
+  return list.filter(function (x) {
+    return cd_ing_ok(x);
+  });
 }
 function cd_ing_ok(x) {
   if (x == null) return false;
@@ -209,7 +215,11 @@ function cd_deploy(result, items) {
         return cdCreateRecipes.pressing(anchor, anchor);
       } catch (e) {}
     }
-    return { type: 'create:pressing', ingredients: cd_step_arr([cd_item_in(anchor)]), results: cd_step_arr([cd_item_out(anchor)]) };
+    return {
+      type: 'create:pressing',
+      ingredients: cd_step_arr([cd_item_in(anchor)]),
+      results: cd_step_arr([cd_item_out(anchor)]),
+    };
   }
   if (cdCreateRecipes && cdCreateRecipes.deploying) {
     try {

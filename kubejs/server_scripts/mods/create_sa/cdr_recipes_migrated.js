@@ -131,7 +131,6 @@ ServerEvents.recipes((event) => {
       // ).id("createdelight_sa:brass_exoskeleton_recipe");
     }
   );
-
 });
 
 ServerEvents.tags('item', (e) => {

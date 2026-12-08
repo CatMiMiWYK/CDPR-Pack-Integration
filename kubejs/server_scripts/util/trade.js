@@ -21,13 +21,13 @@ TradeUtil.replaceVillageTradeIndex = function (e, villager, trades, index) {
  * @param {number} index
  */
 TradeUtil.addVillageTradeIndex = function (e, villager, trades, index) {
-    const okStack = (v) => (Array.isArray(v) ? v.every(okStack) : cd_stack_ok(v));
-    trades.forEach((trade) => {
-      try {
-        if (!okStack(trade[0]) || !okStack(trade[1])) return;
-        e.addTrade(villager, index, trade[0], trade[1]);
-      } catch (err) {}
-    });
+  const okStack = (v) => (Array.isArray(v) ? v.every(okStack) : cd_stack_ok(v));
+  trades.forEach((trade) => {
+    try {
+      if (!okStack(trade[0]) || !okStack(trade[1])) return;
+      e.addTrade(villager, index, trade[0], trade[1]);
+    } catch (err) {}
+  });
 };
 /**
  *

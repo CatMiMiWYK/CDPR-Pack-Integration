@@ -111,7 +111,9 @@ ServerEvents.recipes((e) => {
   deep_frying('culturaldelights:empanada', 'createdelightcore:raw_empanada', 100);
   // 生暴辣疣猪兽排
   e.recipes.farmersdelight
-    .cooking('meals', [
+    .cooking(
+      'meals',
+      [
         'mynethersdelight:hoglin_loin',
         'farmersdelight:wheat_dough',
         'minecraft:milk_bucket',

@@ -16,8 +16,7 @@ if (global.hasAllMods(['collectorsreap', 'farmersdelight', 'create', 'createdeli
     };
 
     const makeCake = (input, output) => {
-      cd_deploy(output, ['minecraft:cake', input])
-        .id(id(`deploying/${output.split(':')[1]}`));
+      cd_deploy(output, ['minecraft:cake', input]).id(id(`deploying/${output.split(':')[1]}`));
     };
 
     const cooking = (path, ingredients, output, container) => {

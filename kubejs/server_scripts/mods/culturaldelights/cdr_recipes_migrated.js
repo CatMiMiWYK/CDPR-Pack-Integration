@@ -11,14 +11,11 @@ ServerEvents.recipes((event) => {
     }
   };
 
-
-
-
-
-
   run(['corn_delight:cornbread', 'corn_delight:cornbread_stuffing', 'minecraft:bowl'], () => {
     e.recipes.farmersdelight
-      .cooking('meals', ['corn_delight:cornbread', '#c:vegetables', '#c:sausage', 'farmersdelight:onion'],
+      .cooking(
+        'meals',
+        ['corn_delight:cornbread', '#c:vegetables', '#c:sausage', 'farmersdelight:onion'],
         'corn_delight:cornbread_stuffing',
         1.0,
         200,
@@ -36,5 +33,4 @@ ServerEvents.recipes((event) => {
       ])
       .id('culturaldelights:cooking/empanada');
   });
-
 });

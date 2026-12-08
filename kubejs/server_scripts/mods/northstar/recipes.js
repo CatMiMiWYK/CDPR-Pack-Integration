@@ -265,10 +265,7 @@ if (
       (incomplete) => [
         cd_deploy(incomplete, [incomplete, 'northstar:polished_lunar_sapphire']),
         cd_deploy(incomplete, [incomplete, 'northstar:martian_steel_sheet']),
-        cd_deploy(incomplete, [
-          incomplete,
-          Ingredient.of('ae2omnicells:omni_link_processor'),
-        ]),
+        cd_deploy(incomplete, [incomplete, Ingredient.of('ae2omnicells:omni_link_processor')]),
         vintageimprovements.laser_cutting(incomplete, incomplete),
       ],
       1

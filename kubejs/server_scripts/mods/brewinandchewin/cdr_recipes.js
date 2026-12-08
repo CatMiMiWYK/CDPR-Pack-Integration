@@ -176,7 +176,7 @@ ServerEvents.recipes((e) => {
     'drinks',
     2.0
   );
-  
+
   vintagedelight
     .fermenting('2x brewinandchewin:kippers', [
       '#c:raw_fishes',
@@ -224,12 +224,7 @@ ServerEvents.recipes((e) => {
   frementing_3(
     e,
     'brewinandchewin:beer',
-    [
-      'minecraft:beetroot',
-      'minecraft:potato',
-      'minecraft:brown_mushroom',
-      'brewinandchewin:jerky',
-    ],
+    ['minecraft:beetroot', 'minecraft:potato', 'minecraft:brown_mushroom', 'brewinandchewin:jerky'],
     'brewinandchewin:strongroot_ale',
     'brewinandchewin:strongroot_ale',
     3,
@@ -283,13 +278,23 @@ ServerEvents.recipes((e) => {
   farmersdelight
     .cooking(
       'meals',
-      ['create:dough', 'brewinandchewin:scarlet_cheese_wedge', 'minecraft:nether_wart', '#c:shrimps'],
+      [
+        'create:dough',
+        'brewinandchewin:scarlet_cheese_wedge',
+        'minecraft:nether_wart',
+        '#c:shrimps',
+      ],
       'brewinandchewin:scarlet_pierogi',
       1.0,
       200
     )
     .id('createdelightcore:cooking/scarlet_pierogi');
-  e.custom({ type: 'ratatouille:baking', results: [{ id: 'brewinandchewin:jerky' }], ingredients: [{ item: 'minecraft:cooked_beef' }], processing_time: 200 }).id('createdelightcore:baking/jerky');
+  e.custom({
+    type: 'ratatouille:baking',
+    results: [{ id: 'brewinandchewin:jerky' }],
+    ingredients: [{ item: 'minecraft:cooked_beef' }],
+    processing_time: 200,
+  }).id('createdelightcore:baking/jerky');
 
   // 酒桶灌注：1.21 的 KegPouringRecipe 构造器是 6 参 Java 类型，KubeJS 构建器匹配不到，
   // 按 jar 内 data/brewinandchewin/recipe/pouring 的 JSON 形态写。
@@ -303,7 +308,12 @@ ServerEvents.recipes((e) => {
       filling: !!filling,
       container: container ? { id: String(container), count: 1 } : undefined,
       strict: !!strict,
-    }).id('brewinandchewin:pouring/' + String(output).replace(/^\d+x\s+/, '').split(':')[1]);
+    }).id(
+      'brewinandchewin:pouring/' +
+        String(output)
+          .replace(/^\d+x\s+/, '')
+          .split(':')[1]
+    );
   }
   kegPouring('create:honey', 'minecraft:honey_bottle', 250, true, 'minecraft:glass_bottle', false);
   kegPouring('create:honey', 'create:honey_bucket', 1000, true, 'minecraft:bucket', false);
@@ -315,5 +325,12 @@ ServerEvents.recipes((e) => {
     'minecraft:honeycomb',
     false
   );
-  kegPouring('create_bic_bit:curdled_milk', 'create_bic_bit:curdled_milk_bucket', 1000, true, 'minecraft:bucket', false);
+  kegPouring(
+    'create_bic_bit:curdled_milk',
+    'create_bic_bit:curdled_milk_bucket',
+    1000,
+    true,
+    'minecraft:bucket',
+    false
+  );
 });

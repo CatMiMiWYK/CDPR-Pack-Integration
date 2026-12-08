@@ -149,9 +149,9 @@ if (global.hasAllMods(['ae2', 'extendedae', 'create', 'vintageimprovements'])) {
           'ae2:wireless_receiver',
         ]),
         cd_deploy(incompleteWirelessExPatternAccessTerminal, [
-            incompleteWirelessExPatternAccessTerminal,
-            Ingredient.of('#ae2:quartz_wrench'),
-          ]),
+          incompleteWirelessExPatternAccessTerminal,
+          Ingredient.of('#ae2:quartz_wrench'),
+        ]),
       ])
       .loops(1)
       .transitionalItem(incompleteWirelessExPatternAccessTerminal)

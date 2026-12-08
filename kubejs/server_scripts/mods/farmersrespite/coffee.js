@@ -31,5 +31,10 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:coffee_beans');
   //焙烧咖啡豆
   blast_and_smelting(e, 'createcafe:coffee_beans', 'createcafe:roasted_coffee_beans', 0.7, 100);
-  e.custom({ type: 'ratatouille:baking', results: [{ id: 'createcafe:roasted_coffee_beans' }], ingredients: [{ item: 'createcafe:coffee_beans' }], processing_time: 200 }).id('createdelightcore:baking/roasted_coffee_beans');
+  e.custom({
+    type: 'ratatouille:baking',
+    results: [{ id: 'createcafe:roasted_coffee_beans' }],
+    ingredients: [{ item: 'createcafe:coffee_beans' }],
+    processing_time: 200,
+  }).id('createdelightcore:baking/roasted_coffee_beans');
 });

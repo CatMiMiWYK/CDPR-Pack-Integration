@@ -18,7 +18,9 @@ ServerEvents.recipes((e) => {
   remove_recipes_output(e, ['vintagedelight:meat_pizza', 'vintagedelight:meat_pizza_slice']);
   // 幻翼泡芙
   e.recipes.farmersdelight
-    .cooking('meals', ['phantom_membrane', '#c:cheese', '#c:drinks/milk'],
+    .cooking(
+      'meals',
+      ['phantom_membrane', '#c:cheese', '#c:drinks/milk'],
       '2x casualnessdelight:phantom_puff',
       1.0,
       200

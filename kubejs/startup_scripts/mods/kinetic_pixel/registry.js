@@ -54,7 +54,14 @@ StartupEvents.registry('item', (e) => {
 });
 
 StartupEvents.registry('block', (e) => {
-  const IDS = ['graycotton0', 'graycotton1', 'graycotton2', 'graycotton3', 'graycotton4', 'graycotton5'];
+  const IDS = [
+    'graycotton0',
+    'graycotton1',
+    'graycotton2',
+    'graycotton3',
+    'graycotton4',
+    'graycotton5',
+  ];
   IDS.forEach((id) => {
     const full = 'kinetic_pixel:' + id;
     try {

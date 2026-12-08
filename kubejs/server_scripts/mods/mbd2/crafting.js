@@ -183,10 +183,7 @@ ServerEvents.recipes((event) => {
 
   create
     .sequenced_assembly('createdelightcore:forge_steel_fan', 'createdelightcore:steel_fan', [
-      cd_deploy('createdelightcore:steel_fan', [
-        'createdelightcore:steel_fan',
-        'ae2:sky_dust',
-      ]),
+      cd_deploy('createdelightcore:steel_fan', ['createdelightcore:steel_fan', 'ae2:sky_dust']),
       create.filling('createdelightcore:steel_fan', [
         'createdelightcore:steel_fan',
         Fluid.of('createdelightcore:molten_forged_steel', 90),

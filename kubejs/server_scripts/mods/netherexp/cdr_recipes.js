@@ -48,7 +48,9 @@ ServerEvents.recipes((e) => {
     .id('createdelightcore:compat/curdled_milk');
 
   farmersdelight
-    .cooking('meals', ['netherexp:cerebrage', 'warped_fungus', '#netherexp:cooked_hogham'],
+    .cooking(
+      'meals',
+      ['netherexp:cerebrage', 'warped_fungus', '#netherexp:cooked_hogham'],
       'netherexp:roasted_bone',
       5.0,
       200,

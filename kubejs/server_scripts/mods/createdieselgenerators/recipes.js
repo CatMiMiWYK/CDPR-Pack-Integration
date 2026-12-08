@@ -110,8 +110,12 @@ if (
       [Fluid.of('createdieselgenerators:ethanol', 100), 'minecraft:fermented_spider_eye'],
       ['minecraft:spider_eye', 'minecraft:sugar', 'createdelightcore:dry_yeast', Fluid.water(100)]
     );
-    const coalSulfur = fermenting('coal_sulfur', ['vintageimprovements:sulfur_chunk', CreateItem.of('vintageimprovements:sulfur_chunk', 0.25)], Ingredient.of('#minecraft:coals'));
-      if (coalSulfur) coalSulfur.processingTime(100).heatRequirement('heated');
+    const coalSulfur = fermenting(
+      'coal_sulfur',
+      ['vintageimprovements:sulfur_chunk', CreateItem.of('vintageimprovements:sulfur_chunk', 0.25)],
+      Ingredient.of('#minecraft:coals')
+    );
+    if (coalSulfur) coalSulfur.processingTime(100).heatRequirement('heated');
 
     kubejs
       .shaped('9x createdieselgenerators:distillation_controller', ['BBB', 'PCP', 'AIA'], {

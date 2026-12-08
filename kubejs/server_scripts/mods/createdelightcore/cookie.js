@@ -76,11 +76,7 @@ ServerEvents.recipes((e) => {
       '#minersdelight:bat_wing',
       'minersdelight:bat_cookie',
     ],
-    [
-      '4x createdelightcore:chorus_cookie_dough',
-      '#c:chorus_fruits',
-      'ends_delight:chorus_cookie',
-    ],
+    ['4x createdelightcore:chorus_cookie_dough', '#c:chorus_fruits', 'ends_delight:chorus_cookie'],
     [
       '4x createdelightcore:star_cookie_dough',
       ['alexscavesup:tree_star', 'alexscavesup:pewen_sap'],
@@ -89,22 +85,26 @@ ServerEvents.recipes((e) => {
   ];
   recipes.forEach(([result, input, cookie]) => {
     try {
-    const outId = String(result).split(' ').pop();
-    if (!cd_item_ok(outId)) return;
-    let ingredients = input instanceof Array ? input.slice() : [input];
-    ingredients = ingredients.filter((x) => typeof x !== 'string' || (x.charAt(0) === '#' ? cd_tag_ok(x) : cd_item_ok(x)));
-    if (ingredients.length === 0) return;
-    if (cd_tag_ok('#c:animal_oil')) ingredients.push('#c:animal_oil');
-    // 流体只通过下面的 neoforge:single 追加，不能再 push 进 items 列表（会序列化成 {id,amount} 非法 item ingredient）
-    e.custom({
+      const outId = String(result).split(' ').pop();
+      if (!cd_item_ok(outId)) return;
+      let ingredients = input instanceof Array ? input.slice() : [input];
+      ingredients = ingredients.filter(
+        (x) => typeof x !== 'string' || (x.charAt(0) === '#' ? cd_tag_ok(x) : cd_item_ok(x))
+      );
+      if (ingredients.length === 0) return;
+      if (cd_tag_ok('#c:animal_oil')) ingredients.push('#c:animal_oil');
+      // 流体只通过下面的 neoforge:single 追加，不能再 push 进 items 列表（会序列化成 {id,amount} 非法 item ingredient）
+      e.custom({
         type: 'create:mixing',
         ingredients: ingredients
           .map((x) => cd_item_in(x))
-          .concat([{ type: 'neoforge:single', fluid: 'createdelightcore:cake_batter', amount: 100 }]),
+          .concat([
+            { type: 'neoforge:single', fluid: 'createdelightcore:cake_batter', amount: 100 },
+          ]),
         results: [cd_item_out(result)],
         processing_time: 200,
       }).id(`createdelightcore:mixing/${result.split(':')[1]}`);
-    baking(e, result.split(' ')[1], cookie, 4, 'food', 100);
+      baking(e, result.split(' ')[1], cookie, 4, 'food', 100);
     } catch (err) {}
   });
   const { $SuspiciousEffectHolder, $MobEffect, $MobEffects, $ForgeRegistries } =

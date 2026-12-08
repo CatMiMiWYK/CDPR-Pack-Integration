@@ -68,18 +68,9 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
 
     create
       .sequenced_assembly('2x ae2:pattern_provider', 'createdelightcore:iron_casing', [
-        cd_deploy(incompletePatternProvider, [
-          incompletePatternProvider,
-          'create:factory_gauge',
-        ]),
-        cd_deploy(incompletePatternProvider, [
-          incompletePatternProvider,
-          'ae2:annihilation_core',
-        ]),
-        cd_deploy(incompletePatternProvider, [
-          incompletePatternProvider,
-          'ae2:formation_core',
-        ]),
+        cd_deploy(incompletePatternProvider, [incompletePatternProvider, 'create:factory_gauge']),
+        cd_deploy(incompletePatternProvider, [incompletePatternProvider, 'ae2:annihilation_core']),
+        cd_deploy(incompletePatternProvider, [incompletePatternProvider, 'ae2:formation_core']),
         cd_deploy(incompletePatternProvider, [incompletePatternProvider, obduriumPlate]),
       ])
       .loops(1)
@@ -130,10 +121,7 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
 
     create
       .sequenced_assembly('2x ae2:me_p2p_tunnel', '#c:ingots/iron', [
-        cd_deploy(incompleteMeP2pTunnel, [
-          incompleteMeP2pTunnel,
-          'ae2:engineering_processor',
-        ]),
+        cd_deploy(incompleteMeP2pTunnel, [incompleteMeP2pTunnel, 'ae2:engineering_processor']),
         cd_deploy(incompleteMeP2pTunnel, [incompleteMeP2pTunnel, 'ae2:singularity']),
         cd_deploy(incompleteMeP2pTunnel, [incompleteMeP2pTunnel, fluixGem]),
       ])
@@ -193,10 +181,7 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
     create
       .sequenced_assembly('2x ae2:crafting_unit', 'createdelightcore:iron_casing', [
         cd_deploy(incompleteCraftingUnit, [incompleteCraftingUnit, ae2MeP2pTunnel]),
-        cd_deploy(incompleteCraftingUnit, [
-          incompleteCraftingUnit,
-          'ae2:calculation_processor',
-        ]),
+        cd_deploy(incompleteCraftingUnit, [incompleteCraftingUnit, 'ae2:calculation_processor']),
         cd_deploy(incompleteCraftingUnit, [incompleteCraftingUnit, 'ae2:logic_processor']),
       ])
       .loops(1)

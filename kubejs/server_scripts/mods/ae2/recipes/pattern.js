@@ -13,10 +13,7 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
           incompleteBlankPattern,
           Ingredient.of('#createdelightcore:quartz_vibrant_glass'),
         ]),
-        cd_deploy(incompleteBlankPattern, [
-          incompleteBlankPattern,
-          'ae2:certus_quartz_crystal',
-        ]),
+        cd_deploy(incompleteBlankPattern, [incompleteBlankPattern, 'ae2:certus_quartz_crystal']),
         vintageimprovements
           .curving(incompleteBlankPattern, incompleteBlankPattern)
           .itemAsHead(cellHousingHead),
@@ -35,10 +32,7 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
           incompleteBlankPattern,
           Ingredient.of('#createdelightcore:quartz_glass'),
         ]),
-        cd_deploy(incompleteBlankPattern, [
-          incompleteBlankPattern,
-          'ae2:certus_quartz_crystal',
-        ]),
+        cd_deploy(incompleteBlankPattern, [incompleteBlankPattern, 'ae2:certus_quartz_crystal']),
         vintageimprovements
           .curving(incompleteBlankPattern, incompleteBlankPattern)
           .itemAsHead(cellHousingHead),
@@ -59,10 +53,7 @@ if (global.hasAllMods(['ae2', 'extendedae', 'create', 'vintageimprovements'])) {
 
     create
       .sequenced_assembly('extendedae:pattern_modifier', 'ae2:blank_pattern', [
-        cd_deploy(incompletePatternModifier, [
-          incompletePatternModifier,
-          'ae2:logic_processor',
-        ]),
+        cd_deploy(incompletePatternModifier, [incompletePatternModifier, 'ae2:logic_processor']),
         cd_deploy(incompletePatternModifier, [
           incompletePatternModifier,
           Ingredient.of('#c:dyes/green'),

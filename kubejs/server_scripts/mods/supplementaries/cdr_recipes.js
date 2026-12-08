@@ -20,10 +20,6 @@ ServerEvents.recipes((event) => {
     }
   );
 
-
-
-
-
   run(['supplementaries:lumisene_bucket'], () => {
     e.recipes.kubejs.shapeless('4x supplementaries:lumisene_bottle', [
       '4x minecraft:glass_bottle',
@@ -36,7 +32,6 @@ ServerEvents.recipes((event) => {
       cd_step_deploying(iner_2, iner_2, 'minecraft:string'),
     ]);
   });
-
 
   run(
     ['supplementaries:lumisene', 'minecraft:fire_charge', 'createdieselgenerators:plant_oil'],

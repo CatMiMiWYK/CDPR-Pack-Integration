@@ -3,11 +3,19 @@
 try {
   // 货币系统
   StartupEvents.modifyCreativeTab('lightmanscurrency:machines', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, ['lightmanscurrency:coinmint']);
   });
   StartupEvents.modifyCreativeTab('lightmanscurrency:coins', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, [
       'lightmanscurrency:coin_diamond',
       'lightmanscurrency:coinpile_copper',

@@ -2,7 +2,11 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('ratatouille:base', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, [
       'ratatouille:compost_residue',
       'ratatouille:boil_stone',

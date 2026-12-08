@@ -40,29 +40,38 @@ function metal_production_line(event, metal, heat, time) {
     .processingTime(2 * time)
     .id(`createdelight:casting_in_basin/${metal[0].split(':')[1]}`);
   event.recipes.createmetallurgy
-    .casting_in_table(metal[1], [Fluid.of(`${metal[4]}`, 90), 'createmetallurgy:graphite_ingot_mold'])
+    .casting_in_table(metal[1], [
+      Fluid.of(`${metal[4]}`, 90),
+      'createmetallurgy:graphite_ingot_mold',
+    ])
     .processingTime(time)
     .id(`createdelight:casting_in_table/${metal[1].split(':')[1]}`);
   event.recipes.createmetallurgy
-    .casting_in_table(metal[2], [Fluid.of(`${metal[4]}`, 10), 'createmetallurgy:graphite_nugget_mold'])
+    .casting_in_table(metal[2], [
+      Fluid.of(`${metal[4]}`, 10),
+      'createmetallurgy:graphite_nugget_mold',
+    ])
     .processingTime(0.5 * time)
     .id(`createdelight:casting_in_table/${metal[2].split(':')[1]}`);
   event.recipes.createmetallurgy
-    .casting_in_table(metal[3], [Fluid.of(`${metal[4]}`, 90), 'createmetallurgy:graphite_plate_mold'])
+    .casting_in_table(metal[3], [
+      Fluid.of(`${metal[4]}`, 90),
+      'createmetallurgy:graphite_plate_mold',
+    ])
     .processingTime(time)
     .id(`createdelight:casting_in_table/${metal[3].split(':')[1]}`);
-  event.shapeless(metal[0], `9x ${metal[1]}`).id(
-    `createdelight:crafting/${metal[1].split(':')[1]}_2_${metal[0].split(':')[1]}`
-  );
-  event.shapeless(`9x ${metal[1]}`, metal[0]).id(
-    `createdelight:crafting/${metal[0].split(':')[1]}_2_${metal[1].split(':')[1]}`
-  );
-  event.shapeless(metal[1], `9x ${metal[2]}`).id(
-    `createdelight:crafting/${metal[2].split(':')[1]}_2_${metal[1].split(':')[1]}`
-  );
-  event.shapeless(`9x ${metal[2]}`, metal[1]).id(
-    `createdelight:crafting/${metal[1].split(':')[1]}_2_${metal[2].split(':')[1]}`
-  );
+  event
+    .shapeless(metal[0], `9x ${metal[1]}`)
+    .id(`createdelight:crafting/${metal[1].split(':')[1]}_2_${metal[0].split(':')[1]}`);
+  event
+    .shapeless(`9x ${metal[1]}`, metal[0])
+    .id(`createdelight:crafting/${metal[0].split(':')[1]}_2_${metal[1].split(':')[1]}`);
+  event
+    .shapeless(metal[1], `9x ${metal[2]}`)
+    .id(`createdelight:crafting/${metal[2].split(':')[1]}_2_${metal[1].split(':')[1]}`);
+  event
+    .shapeless(`9x ${metal[2]}`, metal[1])
+    .id(`createdelight:crafting/${metal[1].split(':')[1]}_2_${metal[2].split(':')[1]}`);
   event.recipes.create
     .sequenced_assembly(`9x ${metal[3]}`, metal[0], [
       event.recipes.vintageimprovements.hammering(metal[0], metal[0]),
@@ -102,11 +111,17 @@ function metal_production_line_3(event, metal, heat, time) {
     .processingTime(2 * time)
     .id(`createdelight:casting_in_basin/${metal[0].split(':')[1]}`);
   event.recipes.createmetallurgy
-    .casting_in_table(metal[1], [Fluid.of(`${metal[3]}`, 90), 'createmetallurgy:graphite_ingot_mold'])
+    .casting_in_table(metal[1], [
+      Fluid.of(`${metal[3]}`, 90),
+      'createmetallurgy:graphite_ingot_mold',
+    ])
     .processingTime(time)
     .id(`createdelight:casting_in_table/${metal[1].split(':')[1]}`);
   event.recipes.createmetallurgy
-    .casting_in_table(metal[2], [Fluid.of(`${metal[3]}`, 90), 'createmetallurgy:graphite_plate_mold'])
+    .casting_in_table(metal[2], [
+      Fluid.of(`${metal[3]}`, 90),
+      'createmetallurgy:graphite_plate_mold',
+    ])
     .processingTime(time)
     .id(`createdelight:casting_in_table/${metal[2].split(':')[1]}`);
   event.recipes.create
@@ -143,10 +158,10 @@ byProductMap.set('createdelightcore:titanium_dust', ['createmetallurgy:iron_dust
 function metal_production_line_5(event, metal) {
   let byProduct = byProductMap.get(metal[1]) || ['minecraft:redstone', 0.5];
   event.recipes.vintageimprovements
-    .pressurizing([Item.of(metal[0], 2), CreateItem.of(metal[0], 0.66)], [
-      FluidIngredients('c:sulfuric_acid', 100),
-      metal[3],
-    ])
+    .pressurizing(
+      [Item.of(metal[0], 2), CreateItem.of(metal[0], 0.66)],
+      [FluidIngredients('c:sulfuric_acid', 100), metal[3]]
+    )
     .superheated()
     .id(`createdelight:pressurizing/${metal[0].split(':')[1]}`);
   const cent1 = centrifugation(
@@ -155,7 +170,11 @@ function metal_production_line_5(event, metal) {
     metal[0]
   );
   if (cent1) cent1.id(`createdelight:centrifugation/${metal[0].split(':')[1]}`);
-  const cent2 = centrifugation(event, [Item.of(metal[4], 12), CreateItem.of(metal[4], 0.25)], metal[2]);
+  const cent2 = centrifugation(
+    event,
+    [Item.of(metal[4], 12), CreateItem.of(metal[4], 0.25)],
+    metal[2]
+  );
   if (cent2) cent2.id(`createdelight:centrifugation/${metal[4].split(':')[1]}`);
   event.recipes.vintageimprovements
     .vibrating(Item.of(metal[4], 18), metal[2])
@@ -200,7 +219,10 @@ function metal_production_line_7(event, metal, heat, time) {
     .processingTime(2 * time)
     .id(`createdelight:casting_in_basin/${metal[0].split(':')[1]}`);
   event.recipes.createmetallurgy
-    .casting_in_table(metal[1], [Fluid.of(`${metal[2]}`, 90), 'createmetallurgy:graphite_ingot_mold'])
+    .casting_in_table(metal[1], [
+      Fluid.of(`${metal[2]}`, 90),
+      'createmetallurgy:graphite_ingot_mold',
+    ])
     .processingTime(time)
     .id(`createdelight:casting_in_table/${metal[1].split(':')[1]}`);
 }
@@ -214,7 +236,15 @@ function metal_production_line_7(event, metal, heat, time) {
  * @param {number} [maxHeatRequirement]
  * @param {number} [minHeatRequirement]
  */
-function entity_melting(e, results, entity, damage, ingredient, maxHeatRequirement, minHeatRequirement) {
+function entity_melting(
+  e,
+  results,
+  entity,
+  damage,
+  ingredient,
+  maxHeatRequirement,
+  minHeatRequirement
+) {
   let ingr = ingredient == null ? [] : Array.isArray(ingredient) ? ingredient : [ingredient];
   let res = Array.isArray(results) ? results : [results];
   return e.recipes.createmetallurgy.entity_melting(

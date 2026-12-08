@@ -152,23 +152,13 @@ ServerEvents.recipes((e) => {
   );
   combination(
     e,
-    [
-      'minecraft:bread',
-      '#c:cooked_chicken',
-      '#c:salad_ingredients',
-      'minecraft:carrot',
-    ],
+    ['minecraft:bread', '#c:cooked_chicken', '#c:salad_ingredients', 'minecraft:carrot'],
     'farmersdelight:chicken_sandwich',
     1
   );
   combination(
     e,
-    [
-      'minecraft:bread',
-      '#c:cooked_bacon',
-      '#c:salad_ingredients',
-      'farmersdelight:tomato',
-    ],
+    ['minecraft:bread', '#c:cooked_bacon', '#c:salad_ingredients', 'farmersdelight:tomato'],
     'farmersdelight:bacon_sandwich',
     1
   );

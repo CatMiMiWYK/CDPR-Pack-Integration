@@ -58,9 +58,6 @@ ServerEvents.recipes((event) => {
     );
   });
 
-
-
-
   run(
     [
       'create:crushed_raw_copper',

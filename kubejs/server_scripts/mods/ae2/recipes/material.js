@@ -69,10 +69,7 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
     create
       .sequenced_assembly('4x ae2:annihilation_core', 'createdelightcore:steel_sheet', [
         cd_deploy(incompleteAnnihilationCore, [incompleteAnnihilationCore, quartzGem]),
-        cd_deploy(incompleteAnnihilationCore, [
-          incompleteAnnihilationCore,
-          'ae2:logic_processor',
-        ]),
+        cd_deploy(incompleteAnnihilationCore, [incompleteAnnihilationCore, 'ae2:logic_processor']),
         cd_deploy(incompleteAnnihilationCore, [incompleteAnnihilationCore, fluixDust]),
       ])
       .transitionalItem(incompleteAnnihilationCore)

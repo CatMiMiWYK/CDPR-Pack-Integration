@@ -10,10 +10,7 @@ if (global.hasAllMods(['ae2', 'create', 'createmetallurgy'])) {
 
     create
       .sequenced_assembly('ae2:entropy_manipulator', '#c:rods/iron', [
-        cd_deploy(incompleteEntropyManipulator, [
-          incompleteEntropyManipulator,
-          'ae2:energy_cell',
-        ]),
+        cd_deploy(incompleteEntropyManipulator, [incompleteEntropyManipulator, 'ae2:energy_cell']),
         cd_deploy(incompleteEntropyManipulator, [
           incompleteEntropyManipulator,
           'ae2:engineering_processor',

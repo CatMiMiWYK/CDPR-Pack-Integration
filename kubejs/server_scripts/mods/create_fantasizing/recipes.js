@@ -59,8 +59,17 @@ if (
         'create_fantasizing:compact_hydraulic_engine',
         'create_fantasizing:sturdy_conduit',
         [
-          cd_step_deploying('create_fantasizing:incomplete_compact_hydraulic_engine', 'create_fantasizing:incomplete_compact_hydraulic_engine', 'alexscavesup:sea_glass_shards'),
-          cd_step_filling('create_fantasizing:incomplete_compact_hydraulic_engine', 'create_fantasizing:incomplete_compact_hydraulic_engine', 'minecraft:water', 250),
+          cd_step_deploying(
+            'create_fantasizing:incomplete_compact_hydraulic_engine',
+            'create_fantasizing:incomplete_compact_hydraulic_engine',
+            'alexscavesup:sea_glass_shards'
+          ),
+          cd_step_filling(
+            'create_fantasizing:incomplete_compact_hydraulic_engine',
+            'create_fantasizing:incomplete_compact_hydraulic_engine',
+            'minecraft:water',
+            250
+          ),
         ]
       )
       .loops(8)
@@ -72,8 +81,17 @@ if (
         'create_fantasizing:compact_wind_engine',
         'create_fantasizing:sturdy_heavy_core',
         [
-          cd_step_deploying('create_fantasizing:incomplete_compact_wind_engine', 'create_fantasizing:incomplete_compact_wind_engine', '#c:gems/fluix'),
-          cd_step_filling('create_fantasizing:incomplete_compact_wind_engine', 'create_fantasizing:incomplete_compact_wind_engine', 'createdelightcore:spent_liquor', 250),
+          cd_step_deploying(
+            'create_fantasizing:incomplete_compact_wind_engine',
+            'create_fantasizing:incomplete_compact_wind_engine',
+            '#c:gems/fluix'
+          ),
+          cd_step_filling(
+            'create_fantasizing:incomplete_compact_wind_engine',
+            'create_fantasizing:incomplete_compact_wind_engine',
+            'createdelightcore:spent_liquor',
+            250
+          ),
         ]
       )
       .loops(8)

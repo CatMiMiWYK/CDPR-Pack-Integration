@@ -590,21 +590,20 @@ if (global.hasAllMods(['createdelightcore', 'create', 'vintageimprovements'])) {
           ['youkaishomecoming:otoro', '2x youkaishomecoming:otoro_nigiri'],
           ['alexscavesup:radgill', '2x createdelightcore:radgill_sushi'],
         ].forEach(([input, output]) => {
-          cd_deploy(output, ['createdelightcore:empty_riceball', input])
-            .id(id(`deploying/sushi/${itemId(output).split(':')[1]}`));
+          cd_deploy(output, ['createdelightcore:empty_riceball', input]).id(
+            id(`deploying/sushi/${itemId(output).split(':')[1]}`)
+          );
         });
 
         cd_deploy('2x culturaldelights:tropical_roll', [
-            'createdelightcore:empty_riceball',
-            Ingredient.of('#c:tropical'),
-          ])
-          .id(id('deploying/sushi/tropical_roll'));
+          'createdelightcore:empty_riceball',
+          Ingredient.of('#c:tropical'),
+        ]).id(id('deploying/sushi/tropical_roll'));
 
         cd_deploy('2x collectorsreap:clam_roll', [
-            'createdelightcore:empty_riceball',
-            Ingredient.of('#c:foods/raw_clam'),
-          ])
-          .id(id('deploying/sushi/clam_roll'));
+          'createdelightcore:empty_riceball',
+          Ingredient.of('#c:foods/raw_clam'),
+        ]).id(id('deploying/sushi/clam_roll'));
 
         [
           ['collectorsreap:uni', '2x collectorsreap:uni_roll'],
@@ -992,10 +991,7 @@ if (global.hasAllMods(['createdelightcore', 'create', 'vintageimprovements'])) {
 
         event.recipes.create
           .sequenced_assembly(filled, 'ratatouille:popsicle_mold', [
-            cd_deploy('ratatouille:popsicle_mold', [
-              'ratatouille:popsicle_mold',
-              ingredient,
-            ]),
+            cd_deploy('ratatouille:popsicle_mold', ['ratatouille:popsicle_mold', ingredient]),
             cd_deploy('ratatouille:popsicle_mold', [
               'ratatouille:popsicle_mold',
               'minecraft:stick',

@@ -2,7 +2,11 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('create_new_age:tab', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, [
       'create_new_age:electrical_connector',
       'create_new_age:heat_pipe',

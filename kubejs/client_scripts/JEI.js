@@ -21,9 +21,7 @@ cdViewerAdd('item', (e) => {
       ['ancient_purification', '78b35a'],
       ['deep_relic', '315d83'],
       ['astral_dominion', 'd08cff'],
-    ].map(([key, ribbon]) =>
-      custom_scroll([1,1,1,1], 0, 'placeholder', 1, [], 'ffffff')
-    )
+    ].map(([key, ribbon]) => custom_scroll([1, 1, 1, 1], 0, 'placeholder', 1, [], 'ffffff'))
   );
 });
 

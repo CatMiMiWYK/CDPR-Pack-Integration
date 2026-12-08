@@ -2,7 +2,11 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('ae2omnicells:ae2_omni_cells_creative_tab', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     add([
       'createdelightcore:initial_processing_of_printed_omni_link_processor',
       'createdelightcore:omni_link_processor_inscribed',

@@ -232,10 +232,10 @@ ServerEvents.recipes((e) => {
   if (cd_item_ok('createdelightcore:order_submission_port'))
     e.recipes.kubejs
       .shaped('createdelightcore:order_submission_port', ['FBA', 'CDC', 'AEA'], {
-      A: 'create:brass_sheet',
-      B: 'create:packager',
-      C: 'create:brass_funnel',
-      D: 'createdelightcore:order_deliverer_item',
+        A: 'create:brass_sheet',
+        B: 'create:packager',
+        C: 'create:brass_funnel',
+        D: 'createdelightcore:order_deliverer_item',
         E: 'lightmanscurrency:trading_core',
         F: 'createdelightcore:order_reputation_certificate',
       })
@@ -248,7 +248,6 @@ ServerEvents.recipes((e) => {
   //         "#create:table_cloths"
   //     ]
   // ).id("createdelightcore:contract_executor")
-
 
   e.recipes.create
     .item_application('createdelightcore:fission_reactor_controller', [

@@ -365,10 +365,7 @@ if (global.hasAllMods(['bakeries', 'create', 'createdelightcore'])) {
           'bakeries:round_bread_dough',
           'createdelightcore:butter',
         ]),
-        cd_deploy('bakeries:round_bread_dough', [
-          'bakeries:round_bread_dough',
-          'minecraft:sugar',
-        ]),
+        cd_deploy('bakeries:round_bread_dough', ['bakeries:round_bread_dough', 'minecraft:sugar']),
       ])
       .loops(1)
       .transitionalItem('bakeries:round_bread_dough')
@@ -403,10 +400,7 @@ if (global.hasAllMods(['bakeries', 'create', 'createdelightcore'])) {
       create
         .sequenced_assembly('bakeries:mould_cheese_cocoa_toast_dough', 'bakeries:mould', [
           cd_deploy('bakeries:mould', ['bakeries:mould', 'bakeries:round_bread_dough']),
-          cd_deploy('bakeries:mould', [
-            'bakeries:mould',
-            'trailandtales_delight:cheese_slice',
-          ]),
+          cd_deploy('bakeries:mould', ['bakeries:mould', 'trailandtales_delight:cheese_slice']),
           cd_deploy('bakeries:mould', ['bakeries:mould', 'ratatouille:cocoa_powder']),
         ])
         .loops(3)
@@ -441,16 +435,14 @@ if (global.hasAllMods(['bakeries', 'create', 'createdelightcore'])) {
       //   )
       //   .id(id('deploying/berry_bread_dough'));
       cd_deploy(
-          [Item.of('bakeries:salt_croissant_dough')],
-          ['bakeries:croissant_dough', 'vintagedelight:salt_dust']
-        )
-        .id(id('deploying/salt_croissant_dough'));
+        [Item.of('bakeries:salt_croissant_dough')],
+        ['bakeries:croissant_dough', 'vintagedelight:salt_dust']
+      ).id(id('deploying/salt_croissant_dough'));
     }
     cd_deploy(
-        [Item.of('bakeries:meat_floss_bread_roll')],
-        ['bakeries:sliced_toast', 'bakeries:meat_floss']
-      )
-      .id(id('deploying/meat_floss_bread_roll'));
+      [Item.of('bakeries:meat_floss_bread_roll')],
+      ['bakeries:sliced_toast', 'bakeries:meat_floss']
+    ).id(id('deploying/meat_floss_bread_roll'));
 
     if (global.hasMod('someassemblyrequired')) {
       create
@@ -476,10 +468,7 @@ if (global.hasAllMods(['bakeries', 'create', 'createdelightcore'])) {
             'bakeries:croissant',
             Ingredient.of('farmersdelight:tomato'),
           ]),
-          cd_deploy('bakeries:croissant', [
-            'bakeries:croissant',
-            Ingredient.of('#c:cheese'),
-          ]),
+          cd_deploy('bakeries:croissant', ['bakeries:croissant', Ingredient.of('#c:cheese')]),
         ])
         .loops(1)
         .transitionalItem('bakeries:croissant')
@@ -634,10 +623,7 @@ if (global.hasAllMods(['bakeries', 'create', 'createdelightcore'])) {
             'bakeries:cut_cake_base',
             Ingredient.of('#c:creams'),
           ]),
-          cd_deploy('bakeries:cut_cake_base', [
-            'bakeries:cut_cake_base',
-            'bakeries:cut_cake_base',
-          ]),
+          cd_deploy('bakeries:cut_cake_base', ['bakeries:cut_cake_base', 'bakeries:cut_cake_base']),
           cd_deploy('bakeries:cut_cake_base', [
             'bakeries:cut_cake_base',
             Ingredient.of('#c:creams'),

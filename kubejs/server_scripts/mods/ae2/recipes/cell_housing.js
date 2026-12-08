@@ -50,8 +50,9 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
         .transitionalItem(cfg.initial)
         .id(id(`sequenced_assembly/${cfg.unformed.split(':')[1]}_from_glass`));
 
-      cd_deploy(cfg.unformed, [cfg.initial, quartzGlassParts])
-        .id(id(`deploying/${cfg.unformed.split(':')[1]}_from_parts`));
+      cd_deploy(cfg.unformed, [cfg.initial, quartzGlassParts]).id(
+        id(`deploying/${cfg.unformed.split(':')[1]}_from_parts`)
+      );
 
       vintageimprovements
         .curving(cfg.result, cfg.unformed)
@@ -141,8 +142,9 @@ if (global.hasAllMods(['ae2', 'megacells', 'create', 'vintageimprovements'])) {
         .transitionalItem(cfg.initial)
         .id(id(`sequenced_assembly/${cfg.unformed.split(':')[1]}_from_glass`));
 
-      cd_deploy(cfg.unformed, [cfg.initial, quartzVibrantGlassParts])
-        .id(id(`deploying/${cfg.unformed.split(':')[1]}_from_parts`));
+      cd_deploy(cfg.unformed, [cfg.initial, quartzVibrantGlassParts]).id(
+        id(`deploying/${cfg.unformed.split(':')[1]}_from_parts`)
+      );
 
       vintageimprovements
         .curving(cfg.result, cfg.unformed)

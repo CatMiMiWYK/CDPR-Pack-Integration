@@ -11,7 +11,6 @@ ServerEvents.recipes((event) => {
     }
   };
 
-
   run(
     ['alexsmobsup:kangaroo_burger', 'someassemblyrequired:burger_bun', 'minecraft:carrot'],
     () => {

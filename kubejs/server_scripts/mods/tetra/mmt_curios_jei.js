@@ -14,7 +14,7 @@ const mmtCuriosScrollJei = [
   ['ancient_purification', '78b35a'],
   ['deep_relic', '315d83'],
   ['astral_dominion', 'd08cff'],
-]
+];
 
 RecipeViewerEvents.addEntries('item', (event) => {
   mmtCuriosScrollJei.forEach(([key, ribbon]) => {
@@ -29,6 +29,6 @@ RecipeViewerEvents.addEntries('item', (event) => {
           glyphs: [3, 8, 1, 4],
         },
       })
-    )
-  })
-})
+    );
+  });
+});

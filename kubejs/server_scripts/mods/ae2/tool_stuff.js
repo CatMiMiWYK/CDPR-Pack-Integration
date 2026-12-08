@@ -3,10 +3,7 @@ ServerEvents.recipes((event) => {
 
   // 聚能石英玻璃
   create
-    .mixing(Item.of('ae2:quartz_vibrant_glass', 4), [
-      '4x ae2:quartz_glass',
-      '#c:dusts/glowstone',
-    ])
+    .mixing(Item.of('ae2:quartz_vibrant_glass', 4), ['4x ae2:quartz_glass', '#c:dusts/glowstone'])
     .id('createdelightcore:quartz_vibrant_glass');
 
   // 石英玻璃
@@ -95,7 +92,7 @@ ServerEvents.recipes((event) => {
 
   // 鱼大嘿嘿
   const fishbigCent = centrifugation(event, 'extendedae:fishbig', 'minecraft:pufferfish');
-    if (fishbigCent) fishbigCent.id('createdelightcore:fishbig');
+  if (fishbigCent) fishbigCent.id('createdelightcore:fishbig');
 
   // 大宗存储组件
   event.replaceInput(
@@ -136,7 +133,10 @@ ServerEvents.recipes((event) => {
         'createdelightcore:incomplete_basic_card',
         '#c:dusts/redstone',
       ]),
-      vintageimprovements.laser_cutting('createdelightcore:incomplete_basic_card', 'createdelightcore:incomplete_basic_card'),
+      vintageimprovements.laser_cutting(
+        'createdelightcore:incomplete_basic_card',
+        'createdelightcore:incomplete_basic_card'
+      ),
     ])
     .transitionalItem('createdelightcore:incomplete_basic_card')
     .loops(1)
@@ -164,7 +164,10 @@ ServerEvents.recipes((event) => {
         'createdelightcore:incomplete_advanced_card',
         '#c:dusts/redstone',
       ]),
-      vintageimprovements.laser_cutting('createdelightcore:incomplete_advanced_card', 'createdelightcore:incomplete_advanced_card'),
+      vintageimprovements.laser_cutting(
+        'createdelightcore:incomplete_advanced_card',
+        'createdelightcore:incomplete_advanced_card'
+      ),
     ])
     .transitionalItem('createdelightcore:incomplete_advanced_card')
     .loops(1)
@@ -183,11 +186,10 @@ ServerEvents.recipes((event) => {
         'createdelightcore:incomplete_blank_pattern',
         'ae2:certus_quartz_crystal',
       ]),
-      vintageimprovements
-        .curving(
-          'createdelightcore:incomplete_blank_pattern',
-          'createdelightcore:incomplete_blank_pattern'
-        ),
+      vintageimprovements.curving(
+        'createdelightcore:incomplete_blank_pattern',
+        'createdelightcore:incomplete_blank_pattern'
+      ),
     ])
     .transitionalItem('createdelightcore:incomplete_blank_pattern')
     .loops(1)
@@ -206,11 +208,10 @@ ServerEvents.recipes((event) => {
         'createdelightcore:incomplete_blank_pattern',
         'ae2:certus_quartz_crystal',
       ]),
-      vintageimprovements
-        .curving(
-          'createdelightcore:incomplete_blank_pattern',
-          'createdelightcore:incomplete_blank_pattern'
-        ),
+      vintageimprovements.curving(
+        'createdelightcore:incomplete_blank_pattern',
+        'createdelightcore:incomplete_blank_pattern'
+      ),
     ])
     .transitionalItem('createdelightcore:incomplete_blank_pattern')
     .loops(1)
@@ -227,11 +228,10 @@ ServerEvents.recipes((event) => {
         'createdelightcore:incomplete_pattern_modifier',
         '#c:dyes/green',
       ]),
-      vintageimprovements
-        .curving(
-          'createdelightcore:incomplete_pattern_modifier',
-          'createdelightcore:incomplete_pattern_modifier'
-        ),
+      vintageimprovements.curving(
+        'createdelightcore:incomplete_pattern_modifier',
+        'createdelightcore:incomplete_pattern_modifier'
+      ),
     ])
     .transitionalItem('createdelightcore:incomplete_pattern_modifier')
     .loops(1)
@@ -250,9 +250,9 @@ ServerEvents.recipes((event) => {
         'ae2:wireless_receiver',
       ]),
       cd_deploy('createdelightcore:incomplete_wireless_terminal', [
-          'createdelightcore:incomplete_wireless_terminal',
-          '#ae2:quartz_wrench',
-        ]),
+        'createdelightcore:incomplete_wireless_terminal',
+        '#ae2:quartz_wrench',
+      ]),
     ])
     .loops(1)
     .transitionalItem('createdelightcore:incomplete_wireless_terminal')
@@ -270,9 +270,9 @@ ServerEvents.recipes((event) => {
         'ae2:wireless_receiver',
       ]),
       cd_deploy('createdelightcore:incomplete_wireless_crafting_terminal', [
-          'createdelightcore:incomplete_wireless_crafting_terminal',
-          '#ae2:quartz_wrench',
-        ]),
+        'createdelightcore:incomplete_wireless_crafting_terminal',
+        '#ae2:quartz_wrench',
+      ]),
     ])
     .loops(1)
     .transitionalItem('createdelightcore:incomplete_wireless_crafting_terminal')
@@ -293,9 +293,9 @@ ServerEvents.recipes((event) => {
           'ae2:wireless_receiver',
         ]),
         cd_deploy('createdelightcore:incomplete_wireless_pattern_access_terminal', [
-            'createdelightcore:incomplete_wireless_pattern_access_terminal',
-            '#ae2:quartz_wrench',
-          ]),
+          'createdelightcore:incomplete_wireless_pattern_access_terminal',
+          '#ae2:quartz_wrench',
+        ]),
       ]
     )
     .loops(1)
@@ -317,9 +317,9 @@ ServerEvents.recipes((event) => {
           'ae2:wireless_receiver',
         ]),
         cd_deploy('createdelightcore:incomplete_wireless_pattern_encoding_terminal', [
-            'createdelightcore:incomplete_wireless_pattern_encoding_terminal',
-            '#ae2:quartz_wrench',
-          ]),
+          'createdelightcore:incomplete_wireless_pattern_encoding_terminal',
+          '#ae2:quartz_wrench',
+        ]),
       ]
     )
     .loops(1)
@@ -328,24 +328,20 @@ ServerEvents.recipes((event) => {
   event.remove({ id: 'ae2wtlib:pattern_encoding/wireless_pattern_encoding_terminal' });
 
   create
-    .sequenced_assembly(
-      'extendedae:wireless_ex_pat',
-      'extendedae:ex_pattern_access_part',
-      [
-        cd_deploy('createdelightcore:incomplete_wireless_ex_pat', [
-          'createdelightcore:incomplete_wireless_ex_pat',
-          'ae2:dense_energy_cell',
-        ]),
-        cd_deploy('createdelightcore:incomplete_wireless_ex_pat', [
-          'createdelightcore:incomplete_wireless_ex_pat',
-          'ae2:wireless_receiver',
-        ]),
-        cd_deploy('createdelightcore:incomplete_wireless_ex_pat', [
-            'createdelightcore:incomplete_wireless_ex_pat',
-            '#ae2:quartz_wrench',
-          ]),
-      ]
-    )
+    .sequenced_assembly('extendedae:wireless_ex_pat', 'extendedae:ex_pattern_access_part', [
+      cd_deploy('createdelightcore:incomplete_wireless_ex_pat', [
+        'createdelightcore:incomplete_wireless_ex_pat',
+        'ae2:dense_energy_cell',
+      ]),
+      cd_deploy('createdelightcore:incomplete_wireless_ex_pat', [
+        'createdelightcore:incomplete_wireless_ex_pat',
+        'ae2:wireless_receiver',
+      ]),
+      cd_deploy('createdelightcore:incomplete_wireless_ex_pat', [
+        'createdelightcore:incomplete_wireless_ex_pat',
+        '#ae2:quartz_wrench',
+      ]),
+    ])
     .loops(1)
     .transitionalItem('createdelightcore:incomplete_wireless_ex_pat')
     .id('createdelightcore:wireless_ex_pat');

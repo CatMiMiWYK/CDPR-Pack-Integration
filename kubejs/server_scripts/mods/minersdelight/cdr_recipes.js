@@ -13,8 +13,11 @@ ServerEvents.recipes((e) => {
     'minersdelight:cutting/baked_squid',
     'minersdelight:vegan_hamburger',
   ]);
-  const graycottonCut = cutting(e, 'minersdelight:gossypium', ['kinetic_pixel:graycotton', CreateItem.of('kinetic_pixel:graycotton', 0.25)]);
-    if (graycottonCut) graycottonCut.id('createdelightcore:cutting/graycotton_fd');
+  const graycottonCut = cutting(e, 'minersdelight:gossypium', [
+    'kinetic_pixel:graycotton',
+    CreateItem.of('kinetic_pixel:graycotton', 0.25),
+  ]);
+  if (graycottonCut) graycottonCut.id('createdelightcore:cutting/graycotton_fd');
   kubejs
     .shapeless('minersdelight:vegan_hamburger', [
       'someassemblyrequired:burger_bun',

@@ -41,7 +41,9 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.farmersdelight
-        .cooking('meals', [
+        .cooking(
+          'meals',
+          [
             'minecraft:blaze_powder',
             '#mynethersdelight:hot_spice',
             'minecraft:nether_wart',
@@ -105,9 +107,6 @@ ServerEvents.recipes((event) => {
       )
       .id('createdelightcore:fermenting/cut_pickle_from_fermenting');
   });
-
-
-
 
   run(['create_bic_bit:raw_herring'], () => {
     e.recipes.vintagedelight
@@ -230,7 +229,6 @@ ServerEvents.recipes((event) => {
     }
   );
 
-
   run(
     [
       'createdelightcore:nut_milk_bucket',
@@ -248,8 +246,6 @@ ServerEvents.recipes((event) => {
         .replaceIngredient('vintagedelight:nut_milk_bottle', 'minecraft:glass_bottle');
     }
   );
-
-
 
   run(
     ['vintagedelight:mason_jar', 'createdelightcore:vinegar', 'vintagedelight:vinegar_mason_jar'],

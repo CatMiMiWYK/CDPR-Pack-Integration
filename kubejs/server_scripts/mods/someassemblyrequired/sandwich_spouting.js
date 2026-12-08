@@ -51,8 +51,16 @@ ServerEvents.recipes((e) => {
     sandwich_spouting('fruitsdelight:' + fruit + '_jam', 125, 'fruitsdelight:' + fruit + '_jelly');
   });
 
-  sandwich_spouting('createdelightcore:lush_confiture_jelly', 125, 'createdelightcore:lush_confiture_jelly_bottle');
+  sandwich_spouting(
+    'createdelightcore:lush_confiture_jelly',
+    125,
+    'createdelightcore:lush_confiture_jelly_bottle'
+  );
   sandwich_spouting('farmersdelight:tomato_sauce', 250, 'create_bic_bit:ketchup_bottle');
   sandwich_spouting('create_bic_bit:mayonnaise', 250, 'create_bic_bit:mayonnaise_bottle');
-  sandwich_spouting('the_bumblezone:royal_jelly_fluid_still', 250, 'the_bumblezone:royal_jelly_bottle');
+  sandwich_spouting(
+    'the_bumblezone:royal_jelly_fluid_still',
+    250,
+    'the_bumblezone:royal_jelly_bottle'
+  );
 });

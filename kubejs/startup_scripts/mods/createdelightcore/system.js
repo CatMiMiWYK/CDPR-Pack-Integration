@@ -1675,7 +1675,9 @@ Order.reputation.createCertificateNbt = function (player) {
 };
 
 Order.reputation.createCertificate = function (player) {
-  return Item.of(this.certificateItem, 1, { 'minecraft:custom_data': this.createCertificateNbt(player) });
+  return Item.of(this.certificateItem, 1, {
+    'minecraft:custom_data': this.createCertificateNbt(player),
+  });
 };
 
 Order.reputation.isOwnedCertificate = function (player, stack) {

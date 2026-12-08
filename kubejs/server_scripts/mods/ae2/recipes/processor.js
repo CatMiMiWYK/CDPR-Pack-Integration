@@ -112,8 +112,9 @@ if (global.hasAllMods(['ae2', 'create', 'vintageimprovements'])) {
         .shapeless(inscribed, [initial, 'ae2:printed_silicon'])
         .id(id(`shapeless/${inscribed.split(':')[1]}`));
 
-      cd_deploy(inscribed, [initial, 'ae2:printed_silicon'])
-        .id(id(`deploying/${inscribed.split(':')[1]}`));
+      cd_deploy(inscribed, [initial, 'ae2:printed_silicon']).id(
+        id(`deploying/${inscribed.split(':')[1]}`)
+      );
 
       vintageimprovements
         .curving(Item.of(processor.result, 2), inscribed)
@@ -276,8 +277,9 @@ if (global.hasAllMods(['ae2', 'megacells', 'create', 'vintageimprovements'])) {
       .shapeless(inscribed, [initial, 'ae2:printed_silicon'])
       .id(id('shapeless/accumulation_processor_inscribed'));
 
-    cd_deploy(inscribed, [initial, 'ae2:printed_silicon'])
-      .id(id('deploying/accumulation_processor_inscribed'));
+    cd_deploy(inscribed, [initial, 'ae2:printed_silicon']).id(
+      id('deploying/accumulation_processor_inscribed')
+    );
 
     vintageimprovements
       .curving(Item.of('megacells:accumulation_processor', 2), inscribed)

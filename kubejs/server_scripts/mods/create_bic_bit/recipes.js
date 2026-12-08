@@ -282,8 +282,9 @@ if (global.hasAllMods(['create_bic_bit', 'create', 'createdelightcore'])) {
         ])
         .id(id('mixing/raw_onion_rings'));
 
-      cd_deploy('create_deepfried:raw_donut', ['farmersdelight:wheat_dough', 'minecraft:stick'])
-        .id(id('deploying/raw_donut'));
+      cd_deploy('create_deepfried:raw_donut', ['farmersdelight:wheat_dough', 'minecraft:stick']).id(
+        id('deploying/raw_donut')
+      );
     }
   });
 }

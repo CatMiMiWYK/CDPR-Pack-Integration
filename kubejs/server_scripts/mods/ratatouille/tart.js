@@ -24,8 +24,10 @@ ServerEvents.recipes((e) => {
     .mode(1)
     .id('createdelightcore:curving/egg_tart_shell');
   baking(e, 'bakeries:raw_egg_tart', 'bakeries:egg_tart', 1, 'food', 100);
-  cd_deploy('fruitsdelight:lemon_tart', ['bakeries:egg_tart', 'fruitsdelight:lemon_slice'])
-    .id('createdelightcore:deploying/lemon_tart');
-  cd_deploy('fruitsdelight:fig_tart', ['bakeries:egg_tart', 'fruitsdelight:fig'])
-    .id('createdelightcore:deploying/fig_tart');
+  cd_deploy('fruitsdelight:lemon_tart', ['bakeries:egg_tart', 'fruitsdelight:lemon_slice']).id(
+    'createdelightcore:deploying/lemon_tart'
+  );
+  cd_deploy('fruitsdelight:fig_tart', ['bakeries:egg_tart', 'fruitsdelight:fig']).id(
+    'createdelightcore:deploying/fig_tart'
+  );
 });

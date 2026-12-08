@@ -2,7 +2,11 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('ae2:main', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     add([
       'createdelightcore:universal_press',
       'createdelightcore:bleak_electron_tube',
@@ -27,7 +31,11 @@ try {
   });
 
   StartupEvents.modifyCreativeTab('extendedae_plus:main', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, [
       'extendedae_plus:infinity_core',
       'extendedae_plus:infinity_biginteger_cell',

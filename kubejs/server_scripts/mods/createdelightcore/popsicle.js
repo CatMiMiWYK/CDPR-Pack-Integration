@@ -121,7 +121,7 @@ ServerEvents.recipes((e) => {
   if (cd_fluid_ok('create_central_kitchen:melon_juice')) {
     let iner = 'ratatouille:popsicle_mold';
     e.recipes.create
-        .sequenced_assembly('ratatouille:melon_popsicle_mold_filled', iner, [
+      .sequenced_assembly('ratatouille:melon_popsicle_mold_filled', iner, [
         e.recipes.create.filling(iner, [iner, Fluid.of('create_central_kitchen:melon_juice', 250)]),
         cd_step_deploying(iner, iner, 'minecraft:stick'),
       ])

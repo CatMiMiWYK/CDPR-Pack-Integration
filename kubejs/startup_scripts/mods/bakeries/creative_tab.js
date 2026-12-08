@@ -2,7 +2,11 @@
 // 由 CDR 创造标签移植
 try {
   StartupEvents.modifyCreativeTab('bakeries:bakeries_tab', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, [
       'bakeries:blender',
       'bakeries:cheese_cube',
@@ -56,7 +60,11 @@ try {
     add(['bakeries:mould_toast', 'bakeries:mould_cheese_cocoa_toast', 'bakeries:mould_pound_cake']);
   });
   StartupEvents.modifyCreativeTab('bakeries:bakery_semi_manufactured_product_tab', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, [
       'bakeries:salted_dough',
       'bakeries:cocoa_dough',
@@ -71,7 +79,11 @@ try {
     ]);
   });
   StartupEvents.modifyCreativeTab('bakeries:bakery_compat_tab', (e) => {
-    const add = (arr) => global.cdTabAdd(e, arr.filter((i) => global.itemStackExists(i)));
+    const add = (arr) =>
+      global.cdTabAdd(
+        e,
+        arr.filter((i) => global.itemStackExists(i))
+      );
     global.cdTabRemove(e, [
       'bakeries:yuntui_mooncake',
       'bakeries:raw_yuntui_mooncake',

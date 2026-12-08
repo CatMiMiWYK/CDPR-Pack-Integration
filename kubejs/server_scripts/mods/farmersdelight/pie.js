@@ -65,10 +65,9 @@ if (global.hasAllMods(['farmersdelight', 'create', 'createdelightcore'])) {
         .id(id('crafting/sculk_catalyst_pie_crust'));
 
       cd_deploy('silentsdelight:sculk_catalyst_pie', [
-          'silentsdelight:sculk_catalyst_pie_crust',
-          Ingredient.of('#createdelightcore:sculk_food_root'),
-        ])
-        .id(id('deploying/sculk_catalyst_pie'));
+        'silentsdelight:sculk_catalyst_pie_crust',
+        Ingredient.of('#createdelightcore:sculk_food_root'),
+      ]).id(id('deploying/sculk_catalyst_pie'));
     }
 
     [

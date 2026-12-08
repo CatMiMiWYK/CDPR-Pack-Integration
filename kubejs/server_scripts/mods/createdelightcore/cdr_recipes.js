@@ -150,7 +150,6 @@ ServerEvents.recipes((e) => {
     .secondaryFluidInput(0)
     .id('createdelightcore:pressurizing/cryo_fuel');
 
-
   metal_production_line_3(
     e,
     [
@@ -163,32 +162,50 @@ ServerEvents.recipes((e) => {
     80
   );
 
-
-
-
   // 配置模块充能配方（1.21 构造器为 category/module/requirements/charge，改走 e.custom）
   const refillModule = (module, requirements, charge, id) => {
     e.custom({
       type: 'createdelightcore:configuration_module_refill',
       category: 'misc',
       module: { item: module },
-      ingredients: requirements.map(([item, count]) => ({ ingredient: { item: item }, count: count })),
-      charge: charge
+      ingredients: requirements.map(([item, count]) => ({
+        ingredient: { item: item },
+        count: count,
+      })),
+      charge: charge,
     }).id(id);
   };
-  refillModule('createdelightcore:control_configuration_module',
-    [['createdelightcore:brass_control_component', 1]], 4,
-    'createdelightcore:control_configuration_module_refill');
-  refillModule('createdelightcore:fluid_configuration_module',
-    [['createdelightcore:copper_fluid_component', 1], ['createdelightcore:sealed_joint_component', 1]], 8,
-    'createdelightcore:fluid_configuration_module_refill');
-  refillModule('createdelightcore:kinetic_configuration_module',
-    [['createdelightcore:kinetic_transmission_component', 1]], 4,
-    'createdelightcore:kinetic_configuration_module_refill');
-  refillModule('createdelightcore:logistics_configuration_module',
-    [['createdelightcore:logic_component', 1]], 4,
-    'createdelightcore:logistics_configuration_module_refill');
-  refillModule('createdelightcore:structural_configuration_module',
-    [['createdelightcore:andesite_structure_component', 1]], 4,
-    'createdelightcore:structural_configuration_module_refill');
+  refillModule(
+    'createdelightcore:control_configuration_module',
+    [['createdelightcore:brass_control_component', 1]],
+    4,
+    'createdelightcore:control_configuration_module_refill'
+  );
+  refillModule(
+    'createdelightcore:fluid_configuration_module',
+    [
+      ['createdelightcore:copper_fluid_component', 1],
+      ['createdelightcore:sealed_joint_component', 1],
+    ],
+    8,
+    'createdelightcore:fluid_configuration_module_refill'
+  );
+  refillModule(
+    'createdelightcore:kinetic_configuration_module',
+    [['createdelightcore:kinetic_transmission_component', 1]],
+    4,
+    'createdelightcore:kinetic_configuration_module_refill'
+  );
+  refillModule(
+    'createdelightcore:logistics_configuration_module',
+    [['createdelightcore:logic_component', 1]],
+    4,
+    'createdelightcore:logistics_configuration_module_refill'
+  );
+  refillModule(
+    'createdelightcore:structural_configuration_module',
+    [['createdelightcore:andesite_structure_component', 1]],
+    4,
+    'createdelightcore:structural_configuration_module_refill'
+  );
 });

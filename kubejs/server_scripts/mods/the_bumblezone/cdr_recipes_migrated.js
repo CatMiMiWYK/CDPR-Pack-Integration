@@ -29,7 +29,6 @@ ServerEvents.recipes((event) => {
       .id('createdelightcore:mixing/royal_jelly');
   });
 
-
   run(
     [
       'the_bumblezone:royal_jelly_bottle',
@@ -45,7 +44,6 @@ ServerEvents.recipes((event) => {
         .id('createdelightcore:filling/royal_jelly_bottle');
     }
   );
-
 
   run(
     ['create:honey_bucket', 'minecraft:bucket', 'minecraft:honey_bottle', 'minecraft:glass_bottle'],
@@ -69,7 +67,9 @@ ServerEvents.recipes((event) => {
     ],
     () => {
       e.recipes.farmersdelight
-        .cooking('meals', [
+        .cooking(
+          'meals',
+          [
             'the_bumblezone:bee_bread',
             'minecraft:beetroot',
             'minecraft:potatoes',
@@ -85,9 +85,6 @@ ServerEvents.recipes((event) => {
         .id('createdelightcore:cook/bee_soup');
     }
   );
-
-
-
 
   run(
     ['create:honey', 'the_bumblezone:sugar_water_still', 'the_bumblezone:royal_jelly_fluid_still'],
