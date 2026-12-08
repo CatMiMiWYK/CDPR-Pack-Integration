@@ -346,9 +346,9 @@ StartupEvents.registry('item', (e) => {
     );
   });
   register('createdelightcore:incomplete_bullet', () => {
-    e.create('createdelightcore:incomplete_bullet').translationKey(
-      'item.createdelight.incomplete_bullet'
-    );
+    e.create('createdelightcore:incomplete_bullet')
+      .texture('minecraft:item/gunpowder')
+      .translationKey('item.createdelight.incomplete_bullet');
   });
   register('createdelightcore:incomplete_layered_magnet', () => {
     e.create(
@@ -454,7 +454,9 @@ StartupEvents.registry('item', (e) => {
       .translationKey('item.createdelight.order_reputation_certificate');
   });
   register('createdelightcore:sigma_man_sword', () => {
-    e.create('createdelightcore:sigma_man_sword', 'sword');
+    e.create('createdelightcore:sigma_man_sword')
+      .texture('minecraft:item/iron_sword')
+      .translationKey('item.createdelightcore.sigma_man_sword');
   });
   register('createdelightcore:otherworld_note', () => {
     e.create('createdelightcore:otherworld_note')
@@ -603,11 +605,6 @@ StartupEvents.registry('item', (e) => {
       .texture('minecraft:item/stick')
       .translationKey('item.createdelight.debug_info_tool');
   });
-  register('createdelightcore:incomplete_', () => {
-    e.create('createdelightcore:incomplete_', 'create:sequenced_assembly')
-      .translationKey('item.createdelight.incomplete_')
-      .texture('ae2:item/');
-  });
   register('createdelightcore:steel_sheet', () => {
     e.create('createdelightcore:steel_sheet')
       .tag('c:plates')
@@ -629,7 +626,7 @@ StartupEvents.registry('item', (e) => {
   });
   register('createdelightcore:life_matter', () => {
     e.create('createdelightcore:life_matter')
-      .texture('createdelightcore:item/life_matter')
+      .texture('minecraft:item/ghast_tear')
       .translationKey('item.createdelight.life_matter');
   });
   register('createdelightcore:quality_harvest_calibrator_tier_1', () => {
@@ -665,10 +662,14 @@ StartupEvents.registry('item', (e) => {
     );
   });
   register('createdelightcore:order_seal', () => {
-    e.create('createdelightcore:order_seal').translationKey('item.createdelight.order_seal');
+    e.create('createdelightcore:order_seal')
+      .texture('minecraft:item/name_tag')
+      .translationKey('item.createdelight.order_seal');
   });
   register('createdelightcore:order_clause', () => {
-    e.create('createdelightcore:order_clause').translationKey('item.createdelight.order_clause');
+    e.create('createdelightcore:order_clause')
+      .texture('minecraft:item/paper')
+      .translationKey('item.createdelight.order_clause');
   });
   register('createdelightcore:dread_heart', () => {
     e.create('createdelightcore:dread_heart')

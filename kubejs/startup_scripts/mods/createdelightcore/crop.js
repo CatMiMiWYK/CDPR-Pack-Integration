@@ -44,7 +44,7 @@ StartupEvents.registry('block', (e) => {
     .texture(3, 'createdelightcore:block/artemisia_argyi_stage3')
     .item((seed) => {
       seed.texture('createdelightcore:item/artemisia_argyi_seed');
-      seed.translationKey('item.createdelight.adzuki_beans_seed');
+      seed.translationKey('item.createdelight.artemisia_argyi_seed');
     })
     .renderType('cutout')
     .translationKey('block.createdelight.artemisia_argyi');
@@ -62,12 +62,12 @@ StartupEvents.registry('block', (e) => {
     .crop('kinetic_pixel:graycotton', 1)
     .crop('kinetic_pixel:graycotton', 0.5)
     .crop('createdelightcore:graycotton_seed', 0.35)
-    .texture(0, 'kinetic_pixel:block/graycotton1')
-    .texture(1, 'kinetic_pixel:block/graycotton3')
-    .texture(2, 'kinetic_pixel:block/graycotton4')
-    .texture(3, 'kinetic_pixel:block/graycotton5')
+    .texture(0, 'minersdelight:block/gossypium')
+    .texture(1, 'minersdelight:block/gossypium')
+    .texture(2, 'minersdelight:block/gossypium')
+    .texture(3, 'minersdelight:block/gossypium')
     .item((seed) => {
-      seed.texture('kinetic_pixel:item/graycottonseed');
+      seed.texture('minersdelight:block/gossypium');
       seed.translationKey('item.createdelight.graycotton_seed');
     })
     .renderType('cutout')
