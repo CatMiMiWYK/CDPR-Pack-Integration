@@ -1,6 +1,6 @@
 # 打包与发布
 
-版本以 [pack/pack.toml](../../pack/pack.toml) 为准。稳定版格式是 `vA.B.C.D`，测试版追加 `-testN`，例如 `v2.0.0.0-test4`。
+版本以 [pack/pack.toml](../../pack/pack.toml) 为准。社区版用 `vMAJOR.MINOR.PATCH-community`，当前基线 `v0.1.0-community`；测试版追加 `-testN`。MC 版本与加载器写在 Release 标题里，不塞进 tag 名。
 
 ## 准备版本
 
@@ -20,6 +20,20 @@
 | 服务端安装包 | `./devtool.sh export-server-installer server-installer.zip` | 解压后运行安装脚本下载受管文件 |
 
 本地 CurseForge 查询凭据放在 Git 忽略的 `.pw/config.local.toml` 下的 `[curseforge] api-key`，由 devtool 传给 bkmpw。CI 读取仓库 secret `STUDIO_CURSEFORGE_API_KEY`；产物发布到 GitHub Releases。
+
+## 社区版资产命名与上传
+
+本地导出的文件名是 `curseforge-export.zip`、`client-full.zip`、`server-pack.zip`、`server-installer.zip`。GitHub Release 资产名不支持 `[`、`]`、空格和中文，上传前统一改成点号分隔的 ASCII 名：
+
+```text
+Client.Create-Delight-Rebirth-Community-v0.1.0-community.zip
+Client-Full.Create-Delight-Rebirth-Community-v0.1.0-community.zip
+Server.Create-Delight-Rebirth-Community-v0.1.0-community.zip
+Server-Installer.Create-Delight-Rebirth-Community-v0.1.0-community.zip
+release-info.json
+```
+
+`release-info.json` 至少包含 `schemaVersion`、`version`、`commitId`、`minecraftVersion`、`neoforgeVersion`，数值必须与实际打包提交和 `pack.toml` 一致。上传用 `gh release upload <tag> -R <repo> <文件> --clobber`；覆盖已有资产后逐个核对大小和 SHA-256。tag 必须指向真正打包的提交，补文档后不要顺手把 tag 移到文档提交上。
 
 ## CI 与验收
 

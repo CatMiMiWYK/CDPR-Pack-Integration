@@ -6,6 +6,8 @@
 | --- | --- |
 | 游玩、开服或从源码部署实例 | [安装指南](install/README.md) |
 | 参与开发、提交配置或排查文件归属 | [开发指南](DevGuide.md) |
+| 配环境、构建四个包、验证与常见坑 | [开发手册](development/README.md) |
+| 改主菜单人物、窗口标题 | [主菜单与窗口](development/menu.md) |
 | 增删模组、处理完整性提示或升级 NeoForge | [模组与打包工具](development/pack.md) |
 | 编写配方、配置 schema、验证脚本 | [KubeJS 指南](development/kubejs.md) |
 | 从旧版移植、查询剩余事项 | [迁移流程](migration/README.md) · [当前状态](migration/status.md) |

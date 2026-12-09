@@ -28,6 +28,7 @@
 
 # Docs and project assets
 !/README.md
+!/CONTRIBUTING.md
 !/AGENTS.md
 !/LICENSE
 !/docs/
