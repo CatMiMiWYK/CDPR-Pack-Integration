@@ -1,6 +1,6 @@
-name = "Create-Delight-Project-Rebirth"
+name = "Create-Delight-Rebirth-Community"
 author = "JSI"
-version = "v2.0.0.0-test4"
+version = "v0.1.0-community"
 pack-format = "packwiz:1.1.0"
 
 [index]
