@@ -1,0 +1,9 @@
+name = "fastrecipesearch"
+filename = "fastrecipesearch-1.21.1-26.8.4-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/fastrecipesearch.jar"
+hash-format = "sha256"
+hash = "f72bf936cadc3ab647b51fb7b662ab40ce635a5b4fb88fb83964376afa71f6e9"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "oneenoughitem"
+filename = "oneenoughitem-neoforge-1.21.1-1.0.8.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/oneenoughitem.jar"
+hash-format = "sha256"
+hash = "f2bd5eeeefb7155f95d686a055d0c713da540c3ce6d2fd09fe18caea4f686583"
+mode = "url"

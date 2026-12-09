@@ -1,0 +1,9 @@
+name = "cmpackagecouriers"
+filename = "cmpackagecouriers-neoforge-2.3.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/cmpackagecouriers.jar"
+hash-format = "sha256"
+hash = "96fe86385386af42bc661f82bd189476b63ecdd3e38bfb33607bbb022759df61"
+mode = "url"

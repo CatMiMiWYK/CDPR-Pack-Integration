@@ -1,0 +1,9 @@
+name = "dragonlib"
+filename = "dragonlib-3.0.29+mc1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/dragonlib.jar"
+hash-format = "sha256"
+hash = "33a81190f76c9cbacced6c22685e4ccc3a025940c41d3abc6d29f4a558915493"
+mode = "url"

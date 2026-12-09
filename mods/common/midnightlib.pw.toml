@@ -1,0 +1,9 @@
+name = "midnightlib"
+filename = "midnightlib-neoforge-1.10.0+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/midnightlib.jar"
+hash-format = "sha256"
+hash = "16ddfdcccd3cb6b18bb20e50b3ccf1c93e1b43098ac0b547af8ff3dc42cc05a4"
+mode = "url"

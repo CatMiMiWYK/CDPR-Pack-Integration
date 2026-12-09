@@ -1,0 +1,9 @@
+name = "zfastnoise"
+filename = "zfastnoise-1.0.13+1.21.1+neoforge.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/zfastnoise.jar"
+hash-format = "sha256"
+hash = "36ee58475c46c56e76c199eebe48dc95aacaa1133512617dcc46053339c2fb5d"
+mode = "url"

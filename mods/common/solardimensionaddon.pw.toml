@@ -1,0 +1,9 @@
+name = "solardimensionaddon"
+filename = "solardimensionaddon-1.1.0-1.21.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/solardimensionaddon.jar"
+hash-format = "sha256"
+hash = "fc905cc0853f0c45711fdc4b25174b20fa9ec07566a7934f13ac01ee5a99f3b3"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "everyxhotpot"
+filename = "[一起火锅] everyxhotpot-2.0.5-1.21Neo-TeaCon2024.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/everyxhotpot.jar"
+hash-format = "sha256"
+hash = "62d17524cee8dfcd48191c26d18a41d801e0058e08106252003cc688b6250f15"
+mode = "url"

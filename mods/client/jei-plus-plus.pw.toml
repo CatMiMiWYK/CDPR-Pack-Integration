@@ -1,0 +1,9 @@
+name = "jei_plus_plus"
+filename = "jei_plus_plus-1.1.0-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/jei-plus-plus.jar"
+hash-format = "sha256"
+hash = "45bfb4cdcfcc4f751ab9552ef3be9c878288a1edeb970fc6f193515b33df462d"
+mode = "url"

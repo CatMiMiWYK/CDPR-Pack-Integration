@@ -1,0 +1,9 @@
+name = "patchouli"
+filename = "Patchouli-1.21.1-93-NEOFORGE.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/patchouli.jar"
+hash-format = "sha256"
+hash = "959af52ed6640c316c3a8469203420be4aeea11ad6603890ba83bf48f5d9f993"
+mode = "url"

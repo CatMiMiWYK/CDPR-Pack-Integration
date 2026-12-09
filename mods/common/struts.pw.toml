@@ -1,0 +1,9 @@
+name = "struts"
+filename = "struts-1.3.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/struts.jar"
+hash-format = "sha256"
+hash = "21002a8b6881a3d08da74f03f29ab23551db50d755d7e75b8b94847511d9a863"
+mode = "url"

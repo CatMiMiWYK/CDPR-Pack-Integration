@@ -1,0 +1,9 @@
+name = "azimuth"
+filename = "azimuth-1.4.10.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/azimuth.jar"
+hash-format = "sha256"
+hash = "e9f56d10a6ae56c8d02d2e9e1668c7b70d545d8e20cf4972f0710e9b01989d8a"
+mode = "url"

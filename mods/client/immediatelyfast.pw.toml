@@ -1,0 +1,9 @@
+name = "immediatelyfast"
+filename = "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/immediatelyfast.jar"
+hash-format = "sha256"
+hash = "7d7b1d7b9f71d5303e42b2fa45f222a5ab06e0ef5982abb6da5dd9cc449b3702"
+mode = "url"

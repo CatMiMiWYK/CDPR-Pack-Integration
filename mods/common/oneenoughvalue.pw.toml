@@ -1,0 +1,9 @@
+name = "oneenoughvalue"
+filename = "OneEnoughValue-1.21.1-neoforge-1.1.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/oneenoughvalue.jar"
+hash-format = "sha256"
+hash = "4b7ba6e0b95bda58aeacd83884c18d5b69265336e94f350b3cab01a8b8b8a9ca"
+mode = "url"

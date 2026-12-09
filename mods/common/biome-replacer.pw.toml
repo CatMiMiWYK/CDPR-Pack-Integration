@@ -1,0 +1,9 @@
+name = "biome_replacer"
+filename = "[群系替换器] biomereplacer-2.1-hippo-neo.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/biome-replacer.jar"
+hash-format = "sha256"
+hash = "7463ef48ebeff961753f637e0eedb0190a3351f23f0309cada3636ad07cac5f0"
+mode = "url"

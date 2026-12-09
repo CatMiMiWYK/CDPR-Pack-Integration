@@ -1,0 +1,9 @@
+name = "seasonals"
+filename = "seasonals-6.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/seasonals.jar"
+hash-format = "sha256"
+hash = "305fc72a41e38a878feb71f3380fd06e146534aa50338f1b2732901911e3d4d4"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "create_mob_spawners"
+filename = "create_mob_spawners-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/create-mob-spawners.jar"
+hash-format = "sha256"
+hash = "f85f11f4b183d45b30ead9883e7a83730aa4a2ab1179551c063f75e346d40ba7"
+mode = "url"

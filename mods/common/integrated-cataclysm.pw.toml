@@ -1,0 +1,9 @@
+name = "integrated_cataclysm"
+filename = "integrated_cataclysm-1.0.6+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/integrated-cataclysm.jar"
+hash-format = "sha256"
+hash = "18b71fc9f2cc2541e1f63dcd5862519fc433c6d7270f397e7afd4e08c56c1f1c"
+mode = "url"

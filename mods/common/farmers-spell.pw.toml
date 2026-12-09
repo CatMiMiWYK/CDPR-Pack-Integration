@@ -1,0 +1,9 @@
+name = "farmers_spell"
+filename = "farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/farmers-spell.jar"
+hash-format = "sha256"
+hash = "eb27c2e0e884b09a976cea85b00ab765c84b32fead370619cf54a1c96c70497c"
+mode = "url"

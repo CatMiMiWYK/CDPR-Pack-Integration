@@ -1,0 +1,9 @@
+name = "steam_letters"
+filename = "Steam-Letters-2.1.2-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/steam-letters.jar"
+hash-format = "sha256"
+hash = "b6e0e73362b185f891eb7c0f53b26eac2ba3f34c54893ab8e1842012bcc0a2fb"
+mode = "url"

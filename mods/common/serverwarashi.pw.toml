@@ -1,0 +1,9 @@
+name = "serverwarashi"
+filename = "serverwarashi-1.21.1-2.1.1.5.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/serverwarashi.jar"
+hash-format = "sha256"
+hash = "4c9c56802fb669fb3d8eeb99e320c6f1108949bae658b196f103b4192963dc1f"
+mode = "url"

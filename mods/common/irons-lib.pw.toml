@@ -1,0 +1,9 @@
+name = "irons_lib"
+filename = "irons_lib-1.21.1-2.4.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/irons-lib.jar"
+hash-format = "sha256"
+hash = "bb283384114f1f872b982b2abceed073e69eb345451af2b14a966a532662a3cd"
+mode = "url"

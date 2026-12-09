@@ -1,0 +1,9 @@
+name = "art_of_forging"
+filename = "art_of_forging-1.21.1-1.8.4.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/art-of-forging.jar"
+hash-format = "sha256"
+hash = "fce37786bf70d46795377dd1dcdf045662a817b94538d1c958d342174d1860bc"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "morerequirement"
+filename = "morerequirement-1.21-1.21.1-1.2.2.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/morerequirement.jar"
+hash-format = "sha256"
+hash = "6ddd4c79650cd2eed07427f7a8640249f89598ce96c6056e2e43a0c920c3d8fd"
+mode = "url"

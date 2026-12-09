@@ -1,0 +1,9 @@
+name = "configurable"
+filename = "configurable-3.5.3+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/configurable.jar"
+hash-format = "sha256"
+hash = "c1f5e1aa101b7ace79344f5b0e2a1ce542905732bec439bd5fc695e918a11f0b"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "terraingraph"
+filename = "terraingraph-1.21.1-neoforge-0.1.3.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/terraingraph.jar"
+hash-format = "sha256"
+hash = "f8cf7a983457e90433e057eb20d93e48966aeeacf33852072139286d7ee8b371"
+mode = "url"

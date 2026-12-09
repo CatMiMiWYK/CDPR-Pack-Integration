@@ -1,0 +1,9 @@
+name = "additional_attributes"
+filename = "additional_attributes-1.21.1-1.2.3.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/additional-attributes.jar"
+hash-format = "sha256"
+hash = "2d341a7949b7113804d42f867c7a8b5b29943ef61fc4f74fde21fbb79c8b3308"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "sequenced_pattern_provider"
+filename = "sequenced_pattern_provider-1.21.1-0.3.2.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/sequenced-pattern-provider.jar"
+hash-format = "sha256"
+hash = "7f6ab210a25eb5fbd1ca5688b516a23ae575f2216de23fc97c4252222bc278fd"
+mode = "url"

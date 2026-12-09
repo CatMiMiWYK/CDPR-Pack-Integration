@@ -1,0 +1,9 @@
+name = "vvaddon"
+filename = "vvaddon-1.21-3.0.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/vvaddon.jar"
+hash-format = "sha256"
+hash = "454ea1c8dedd9264001e71ca9ef991e40bf13462d5ba19e626620da0c4c1a9b1"
+mode = "url"

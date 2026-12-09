@@ -1,0 +1,9 @@
+name = "fallen_gems_affixes"
+filename = "fallen_gems_affixes-1.21.1-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/fallen-gems-affixes.jar"
+hash-format = "sha256"
+hash = "53aa6202f641ea9148da895b87e2e204d392c1413e3865d03ee737bd63b5304c"
+mode = "url"

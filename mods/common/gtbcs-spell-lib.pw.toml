@@ -1,0 +1,9 @@
+name = "gtbcs_spell_lib"
+filename = "gtbcs_spell_lib-2.2.0-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/gtbcs-spell-lib.jar"
+hash-format = "sha256"
+hash = "a2a020b85abe9e5ad2ce9e760db57e9c79aa57cf6dae56bbfd4eb0ed5d5928f9"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "smrb"
+filename = "[救救我的配方书] smrb-1.0.0.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/smrb.jar"
+hash-format = "sha256"
+hash = "91642737aad509ba39d66ed62eec56e7df47d76853913e4c862dca4421cf0dc1"
+mode = "url"

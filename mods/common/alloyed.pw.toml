@@ -1,0 +1,9 @@
+name = "alloyed"
+filename = "[合金 ／ 机械动力：合金] alloyed-3.0.6+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/alloyed.jar"
+hash-format = "sha256"
+hash = "1ef3e73948e0b3b20a259f0f650fbf6ff6eebc514f4f31f5907eec092a896ab1"
+mode = "url"

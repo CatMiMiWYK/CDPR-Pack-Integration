@@ -1,0 +1,9 @@
+name = "meed"
+filename = "meed-1.21.1-8.1.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/meed.jar"
+hash-format = "sha256"
+hash = "4beb766900095dcee753fe23050ac7dde76ebdb17706d3138197304c658b00eb"
+mode = "url"

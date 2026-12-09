@@ -1,0 +1,9 @@
+name = "northeast_china_delight"
+filename = "northeast_china_delight-4.2.1-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/northeast-china-delight.jar"
+hash-format = "sha256"
+hash = "5b7e20f8d401e0005f331cb379acd4e15bcc1c608ede0be4ac8c43980794ea6b"
+mode = "url"

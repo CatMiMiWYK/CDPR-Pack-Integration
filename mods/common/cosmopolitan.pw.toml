@@ -1,0 +1,9 @@
+name = "cosmopolitan"
+filename = "cosmopolitan-1.5.6-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-community-mods/cosmopolitan.jar"
+hash-format = "sha256"
+hash = "247899c375153530ae76ed908e98601bcbc039a4497604f83ae4c0d99871b737"
+mode = "url"
