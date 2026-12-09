@@ -2,18 +2,18 @@
 
 ## 从 Releases 下载
 
-在 [GitHub Releases](https://github.com/Jasons-impart/Create-Delight-Project-Rebirth/releases) 选择版本，再按文件名前缀下载一个 ZIP。联机时，客户端和服务端选同一版本。
+在 [GitHub Releases](https://github.com/CatMiMiWYK/Create-Delight-Rebirth-Community-neoforge1.21.1/releases) 选择版本，再按文件名前缀（`Client.` / `Client-Full.` / `Server.` / `Server-Installer.`）下载一个 ZIP。联机时，客户端和服务端选同一版本。
 
 | 文件名前缀 | 用途 |
 | --- | --- |
-| `[Client]` | 客户端安装包。将 ZIP 导入支持 CurseForge 格式的启动器，由启动器按清单下载模组。 |
-| `[Client-Full]` | 客户端全量包，已包含模组。新建匹配该版本的 Minecraft / NeoForge 实例，把压缩包内层的 `mods/`、`kubejs/` 等内容解压到实例游戏目录。 |
-| `[Server]` | 服务端全量包，已包含开服所需的模组。解压到独立目录，用 Java 21 运行随包的 `start.bat` 或 `bash ./start.sh`。 |
-| `[Server-Installer]` | 下载型服务端安装包。解压后先运行 `install-server.bat` 或 `sh install-server.sh` 下载模组，再运行 `start.bat` 或 `bash ./start.sh` 开服。 |
+| `Client.` | 客户端安装包。将 ZIP 导入支持 CurseForge 格式的启动器，由启动器按清单下载模组。 |
+| `Client-Full.` | 客户端全量包，已包含模组。新建匹配该版本的 Minecraft / NeoForge 实例，把压缩包内层的 `mods/`、`kubejs/` 等内容解压到实例游戏目录。 |
+| `Server.` | 服务端全量包，已包含开服所需的模组。解压到独立目录，用 Java 21 运行随包的 `start.bat` 或 `bash ./start.sh`。 |
+| `Server-Installer.` | 下载型服务端安装包。解压后先运行 `install-server.bat` 或 `sh install-server.sh` 下载模组，再运行 `start.bat` 或 `bash ./start.sh` 开服。 |
 
 ## 从 CurseForge 安装
 
-由于部分必需模组尚未在 CurseForge（CF）上架，本整合包暂未在该平台发布，目前无法在 CurseForge 客户端内搜索并安装。使用 CurseForge 客户端的玩家可以从上方 Releases 下载 `[Client]` ZIP，再通过「导入」选择该文件。
+由于部分必需模组尚未在 CurseForge（CF）上架，本整合包暂未在该平台发布，目前无法在 CurseForge 客户端内搜索并安装。使用 CurseForge 客户端的玩家可以从上方 Releases 下载 `Client.` ZIP，再通过「导入」选择该文件。
 
 ## 从源码部署
 
