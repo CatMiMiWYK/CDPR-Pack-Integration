@@ -13,6 +13,13 @@
 | KubeJS 脚本、数据包、资源与汉化 | `kubejs/` |
 | 移植交接、缺口清单与规范说明 | `docs/` |
 
+## 开发
+
+- 环境准备、四个包的构建、验证清单与常见坑：[开发手册](docs/development/README.md)
+- 分支、提交、模组改动与 PR 要求：[CONTRIBUTING](CONTRIBUTING.md)
+- 主菜单人物与窗口标题：[主菜单与窗口](docs/development/menu.md)
+- 全部文档入口：[文档目录](docs/README.md)
+
 ## 分支布局
 
 | 分支 | 用途 |
