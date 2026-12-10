@@ -16,22 +16,9 @@
 
 ## 人物元素
 
-仓库里目前是旧版 `player_entity_v2` 元素，字段较少：
+当前仓库与实例统一使用新版 `fancymenu_customization_player_entity`，共 5 个人物。旧版 `player_entity_v2` 只存在于历史提交，新布局不要混用两种格式。
 
-```text
-element {
-  playername = AzureCrab
-  skin_source = AzureCrab
-  showname = true
-  element_type = player_entity_v2
-  x = -43
-  y = 0
-}
-```
-
-测试实例升级到新版 FancyMenu 后，元素类型会变成 `fancymenu_customization_player_entity`，并多出 `advanced_posx` / `advanced_posy`。两种格式不要在同一份布局里混用。
-
-新版布局的人物不是用 `x` / `y` 排的，而是用退出按钮宽度做步进：
+人物不是用 `x` / `y` 排的，而是用退出按钮宽度做步进：
 
 ```text
 advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"}-{"placeholder":"elementposx","values":{"id":"mc_titlescreen_quit_button"}}*4","decimal":"true"}}
