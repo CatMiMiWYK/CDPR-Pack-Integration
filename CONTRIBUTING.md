@@ -11,12 +11,12 @@ npm install
 .\devtool.bat setup-tools
 .\devtool.bat prepare-pack
 .\devtool.bat check
-git switch -c feat/your-change port/rebuild
+git switch -c feat/your-change main
 ```
 
 ## 分支与提交
 
-- 日常改动从 `port/rebuild` 开分支，不要直接改 `main`。
+- 日常改动从 `main` 开分支，不要直接改 `main`；`upstream/cdpr` 是只读上游基线，`variant/aeronautics` 只收航空学相关改动。
 - 单模组移植用 `feat/mod-<modid>`；配置、界面、任务书用 `feat/pack-config`、`feat/fancymenu`、`feat/quests` 等。
 - 提交标题用 `type(scope): 结果`，例如 `fix(kubejs): 修正茶饮灌装配方`、`feat(menu): 主菜单增加第五个人物`。
 - 一个 PR 只做一类改动。涉及多个模组时拆开，方便回滚和审查。

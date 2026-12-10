@@ -8,20 +8,21 @@
 | --- | --- |
 | [Jasons-impart/Create-Delight-Project-Rebirth](https://github.com/Jasons-impart/Create-Delight-Project-Rebirth) | 上游基线，保留 1.20.1 Forge 的原始实现 |
 | `CDPR-Pack-Integration`（本工作仓） | 1.21.1 NeoForge 移植与打包的工作区 |
-| [CatMiMiWYK/Create-Delight-Rebirth-Community-neoforge1.21.1](https://github.com/CatMiMiWYK/Create-Delight-Rebirth-Community-neoforge1.21.1) | 社区版公开仓库，默认分支 `main` 放发布说明与文档 |
+| [CatMiMiWYK/Create-Delight-Rebirth-Community-neoforge1.21.1](https://github.com/CatMiMiWYK/Create-Delight-Rebirth-Community-neoforge1.21.1) | 社区版公开仓库，默认分支 `main` 就是 1.21.1 开发主线 |
 | [CatMiMiWYK/CDPR-External-Mods](https://github.com/CatMiMiWYK/CDPR-External-Mods) | 无法从公开源直链下载的模组 JAR，Release 资产供 packwiz 描述符引用 |
 
 分支约定：
 
 | 分支 | 内容 |
 | --- | --- |
-| `main` | 上游基线 + 社区文档，不承载移植代码 |
-| `port/rebuild` | 移植合并态，日常开发与打包都以它为准 |
-| `feat/mod-<modid>` | 单模组移植，便于单独审查 |
-| `feat/pack-config`、`feat/fancymenu`、`feat/quests` 等 | 配置、界面、任务书等公共改动 |
-| `release-v<版本>` | 已发布版本的补丁维护分支，只 cherry-pick 必要修复 |
+| `main` | 社区版 1.21.1 开发主线，PR、打包、发版都以它为准 |
+| `upstream/cdpr` | 上游 CDPR 1.20.1 Forge 基线，只读参考，不合并回 `main` |
+| `variant/aeronautics` | 航空学版，从 `main` 拉出，叠加航空学模组、配置、任务与菜单 |
+| `port/rebuild` | 历史移植合并态，只保留追溯，不再接收新改动 |
+| `feat/mod-<modid>`、`feat/pack-config` 等 | 短期功能分支，PR 回 `main` 后删除 |
+| `release-v<版本>`（可选） | 已发布版本的补丁维护分支，只 cherry-pick 必要修复 |
 
-`port/rebuild` 是 `feat/*` 分支的并集；拆分支只为审查方便，不要只改某个 `feat/*` 而忘了合并回 `port/rebuild`。
+`main` 由 `port/rebuild` 的移植成果切换而来，历史上与所有 `feat/*` 的并集逐文件一致；新改动一律从 `main` 开分支，不要再向 `port/rebuild` 提交。
 
 ## 环境准备
 
@@ -60,7 +61,7 @@ Bash 下把 `.\devtool.bat` 换成 `./devtool.sh`。`setup-tools` 安装全局 `
 ## 日常改动流程
 
 1. 在带 `needs-claim` 的 issue 下评论 `/claim`，等自动化设置负责人和 `claimed` 标签。
-2. 从 `port/rebuild` 开分支：`git switch -c feat/mod-example port/rebuild`。
+2. 从 `main` 开分支：`git switch -c feat/mod-example main`。
 3. 改描述符、配置或脚本。新增模组按[模组维护](pack.md)选择 `add-curseforge`、`add-github` 或 `add-url`，不要手写下载地址。
 4. 同步并刷新：
 
@@ -77,7 +78,7 @@ git status --short --untracked-files=all
 
 ## 构建四个包
 
-在 `port/rebuild` 上先确认版本与完整性清单，再依次导出。产物落在仓库根目录，不是 `dist/`。
+在 `main` 上先确认版本与完整性清单，再依次导出。产物落在仓库根目录，不是 `dist/`。
 
 ```powershell
 .\devtool.bat export-curseforge

@@ -2,7 +2,7 @@
 
 ## 从 Releases 下载
 
-在 [GitHub Releases](https://github.com/CatMiMiWYK/Create-Delight-Rebirth-Community-neoforge1.21.1/releases) 选择版本，再按文件名前缀（`Client.` / `Client-Full.` / `Server.` / `Server-Installer.`）下载一个 ZIP。联机时，客户端和服务端选同一版本。
+在 [GitHub Releases](https://github.com/CatMiMiWYK/Create-Delight-Rebirth-Community-neoforge1.21.1/releases) 选择版本，再按文件名前缀下载一个 ZIP。联机时，客户端和服务端选同一版本。
 
 | 文件名前缀 | 用途 |
 | --- | --- |
