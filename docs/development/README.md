@@ -20,7 +20,7 @@
 | `variant/aeronautics` | 航空学版，从 `main` 拉出，叠加航空学模组、配置、任务与菜单 |
 | `port/rebuild` | 历史移植合并态，只保留追溯，不再接收新改动 |
 | `feat/mod-<modid>`、`feat/pack-config` 等 | 短期功能分支，PR 回 `main` 后删除 |
-| `release-v<版本>`（可选） | 已发布版本的补丁维护分支，只 cherry-pick 必要修复 |
+| `release/v0.1.x`（可选） | 已发布版本的补丁维护分支，只 cherry-pick 必要修复 |
 
 `main` 由 `port/rebuild` 的移植成果切换而来，历史上与所有 `feat/*` 的并集逐文件一致；新改动一律从 `main` 开分支，不要再向 `port/rebuild` 提交。
 
