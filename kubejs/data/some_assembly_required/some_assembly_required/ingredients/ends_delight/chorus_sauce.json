@@ -1,0 +1,13 @@
+{
+	"container": {
+		"item": "minecraft:bowl"
+	},
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 8927111
+		}
+	},
+	"item": "ends_delight:chorus_sauce",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

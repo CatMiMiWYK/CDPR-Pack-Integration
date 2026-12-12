@@ -1,0 +1,7 @@
+type = last_world
+
+last_world {
+  is_server = false
+  world = E:/整合包任务书/启动器文件/versions/Create-Delight-Project-Rebirth-Aeronautics/saves/新的世界 (3)
+}
+

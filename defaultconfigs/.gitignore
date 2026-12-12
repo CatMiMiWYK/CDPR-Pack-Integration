@@ -1,2 +1,4 @@
-/*
-!/.gitignore
+# defaultconfigs 整体入库（首次启动复制到 config 的默认值）。
+*.bak
+*.bak-*
+*.tmp

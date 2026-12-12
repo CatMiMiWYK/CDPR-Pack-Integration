@@ -1,0 +1,10 @@
+
+#Dragon Wither Steel armor set (ghost guardian) settings
+[dragon_wither_steel_armor]
+	#Ghost guardian mode for the Dragon Wither Steel armor set.
+	#AUTO = guardians are summoned automatically while wearing the full set, attack enemies by default, and respawn automatically after death (default).
+	#PASSIVE = guardians are still summoned automatically and stay beside you, but they do NOT attack by default; press the Ghost Guardian Attack Toggle key (default H) to toggle attack mode.
+	#幽灵骑士生成模式：AUTO = 自动生成（穿满龙骸钢套装自动召唤、默认主动攻击、死亡后自动复活，默认）；PASSIVE = 被动模式（同样自动召唤并常驻，但守卫默认不主动攻击，按幽灵骑士攻击开关键（默认H）切换攻击/跟随）。
+	#Allowed Values: AUTO, PASSIVE (case-insensitive)
+	ghostGuardianSpawnMode = "AUTO"
+

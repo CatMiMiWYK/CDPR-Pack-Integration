@@ -1,0 +1,10 @@
+{
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 15235240
+		}
+	},
+	"item": "trailandtales_delight:cherry_cheese_slice",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

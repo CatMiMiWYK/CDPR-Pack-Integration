@@ -1,0 +1,13 @@
+{
+	"container": {
+		"item": "minecraft:glass_bottle"
+	},
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 12951243
+		}
+	},
+	"item": "fruitsdelight:chorus_jelly",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

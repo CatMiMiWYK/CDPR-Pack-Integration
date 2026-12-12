@@ -1,0 +1,16 @@
+{
+	"container": {
+		"item": "vintagedelight:mason_jar"
+	},
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 10364173
+		}
+	},
+	"fullName": {
+		"translate": "some_assembly_required.ingredient.pepper_jam"
+	},
+	"item": "vintagedelight:pepper_jam_mason_jar",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

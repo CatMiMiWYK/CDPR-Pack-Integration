@@ -1,0 +1,16 @@
+{
+	"container": {
+		"item": "minecraft:glass_bottle"
+	},
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 7179533
+		}
+	},
+	"fullName": {
+		"translate": "some_assembly_required.ingredient.relish"
+	},
+	"item": "vintagedelight:relish_bottle",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

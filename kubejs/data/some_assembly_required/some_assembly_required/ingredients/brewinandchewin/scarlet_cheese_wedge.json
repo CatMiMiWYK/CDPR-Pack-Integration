@@ -1,0 +1,10 @@
+{
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 13117496
+		}
+	},
+	"item": "brewinandchewin:scarlet_cheese_wedge",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

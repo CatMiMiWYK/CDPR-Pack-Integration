@@ -66,6 +66,16 @@
 !/minemenu/**
 !/roots/
 !/roots/**
+!/tlm_custom_pack/
+!/tlm_custom_pack/**
+!/fancymenu_data/
+!/fancymenu_data/**
+!/oei/
+!/oei/**
+!/skin_palettes/
+!/skin_palettes/**
+!/local/
+!/local/**
 !/scripts/
 !/scripts/**
 
@@ -73,8 +83,6 @@
 scripts/bin/*
 mods/*.jar
 mods/*.jar.disabled
-resourcepacks/*.zip
-shaderpacks/*.zip
 logs/
 crash-reports/
 saves/
@@ -113,3 +121,14 @@ kubejs/package.json
 artifacts/
 *.zip
 !pack/**/*.zip
+!resourcepacks/**/*.zip
+!shaderpacks/**/*.zip
+!tacz/*.zip
+!kubejs/assets/**/*.zip
+
+# 缓存与备份不随包分发。
+config/inventory-particles/cache/
+config/QuantifiedAPI/
+kubejs/_backup-*/
+*.bak
+*.bak-*

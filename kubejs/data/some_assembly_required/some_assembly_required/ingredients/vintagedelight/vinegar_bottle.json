@@ -1,0 +1,16 @@
+{
+	"container": {
+		"item": "minecraft:glass_bottle"
+	},
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 12163707
+		}
+	},
+	"fullName": {
+		"translate": "some_assembly_required.ingredient.vinegar"
+	},
+	"item": "vintagedelight:vinegar_bottle",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

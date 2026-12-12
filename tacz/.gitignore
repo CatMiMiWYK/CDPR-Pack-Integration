@@ -1,4 +1,3 @@
-/*
-!/.gitignore
-!/Create Armorer-v1.2.0+1.21.1.zip
-!/Applied Armorer-v1.1.4+1.21.1.zip
+# 枪包目录整体入库（含解包后的枪械数据与 zip 源包）。
+# 只排除 TACZ 运行时可能重建的临时文件。
+*.tmp

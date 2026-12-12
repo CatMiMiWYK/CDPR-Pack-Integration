@@ -1,0 +1,21 @@
+{
+  "biomes": [
+    {
+      "type": "BIOME_TAG",
+      "negate": false
+    },
+    {
+      "type": "BIOME_TAG",
+      "negate": false
+    },
+    {
+      "type": "BIOME_TAG",
+      "negate": false
+    },
+    {
+      "type": "BIOME_TAG",
+      "negate": true,
+      "value": "minecraft:is_badlands"
+    }
+  ]
+}

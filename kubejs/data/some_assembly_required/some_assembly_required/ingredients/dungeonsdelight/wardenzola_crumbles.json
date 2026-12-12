@@ -1,0 +1,10 @@
+{
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 948840
+		}
+	},
+	"item": "dungeonsdelight:wardenzola_crumbles",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

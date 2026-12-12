@@ -1,0 +1,16 @@
+{
+	"container": {
+		"item": "minecraft:glass_bottle"
+	},
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 9860430
+		}
+	},
+	"fullName": {
+		"translate": "some_assembly_required.ingredient.nut_mash"
+	},
+	"item": "vintagedelight:nut_mash_bottle",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

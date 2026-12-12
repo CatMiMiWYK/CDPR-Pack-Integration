@@ -1,0 +1,7 @@
+#.
+#[in Stress Units]
+#Configure the individual stress impact of mechanical blocks. Note that this cost is doubled for every speed increase it receives.
+[impact]
+	steam_mixer = 16.0
+	steam_hammer = 16.0
+	steam_saw = 16.0

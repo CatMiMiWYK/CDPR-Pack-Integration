@@ -1,0 +1,13 @@
+{
+	"container": {
+		"item": "minecraft:glass_bottle"
+	},
+	"displayItem": {
+		"item": "someassemblyrequired:spread",
+		"nbt": {
+			"Color": 11416283
+		}
+	},
+	"item": "the_bumblezone:royal_jelly_bottle",
+	"soundEvent": "someassemblyrequired:block.sandwich.add_item.moist"
+}

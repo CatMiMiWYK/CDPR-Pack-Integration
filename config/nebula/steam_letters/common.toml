@@ -1,0 +1,224 @@
+[steam]
+	#Global steam consumption multiplier for machines running on superheated steam.
+	#0.25 means such a machine only needs a quarter of the normal steam.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	superheated_steam_consumption_multiplier = 0.25
+	#Fluid id produced by steam boilers and solar boilers.
+	#Existing tank contents are never converted when this changes.
+	output_steam_fluid = "steam_letters:steam"
+	#Fluid id produced by steam boilers while a superheated steam component is installed and seething burners sit below.
+	#Must differ from output_steam_fluid, otherwise the config fails to load.
+	#Existing tank contents are never converted when this changes.
+	output_superheated_steam_fluid = "steam_letters:superheated_steam"
+	#How a boiler clears the normal steam already sitting in its output tank
+	#before it starts producing superheated steam.
+	#false: destroy that steam. true: convert it in place to the same amount of superheated steam.
+	do_overheated_steam_replace = false
+
+[bronze_basin]
+	#Fluid capacity of each tank of a bronze basin (mB).
+	#Basins have several tanks, so the total capacity is a multiple of this.
+	# Default: 16000
+	# Range: 1000 ~ 1000000
+	slot_capacity = 16000
+
+[advanced_spout]
+	#Fluid capacity of an advanced spout (mB).
+	# Default: 5000
+	# Range: 2000 ~ 1000000
+	capacity = 5000
+	#Default parallel of newly placed advanced spouts.
+	#Can still be changed per block with a wrench.
+	# Default: 8
+	# Range: 1 ~ 20
+	parallel = 8
+
+[steam_hammer]
+	#Maximum number of recipes a single steam hammer processes at once.
+	# Default: 64
+	# Range: 1 ~ 64
+	steam_hammer_parallel = 64
+	#Steam consumed per working cycle (mB).
+	# Default: 1000
+	# Range: 0 ~ 1000000
+	steam_consumption = 1000
+	#Steam buffer capacity of a steam hammer (mB).
+	# Default: 10000
+	# Range: 1000 ~ 1000000
+	steam_capacity = 10000
+
+[steam_mixer]
+	#Maximum number of recipes a single steam mixer processes at once.
+	# Default: 16
+	# Range: 1 ~ 64
+	steam_mixer_parallel = 16
+	#Steam consumed per working cycle (mB).
+	# Default: 1000
+	# Range: 0 ~ 1000000
+	steam_consumption = 1000
+	#Steam buffer capacity of a steam mixer (mB).
+	# Default: 10000
+	# Range: 1000 ~ 1000000
+	steam_capacity = 10000
+
+[steam_saw]
+	#Maximum number of recipes a single steam saw processes at once.
+	# Default: 16
+	# Range: 1 ~ 64
+	steam_saw_parallel = 16
+	#Steam consumed per finished recipe (mB).
+	# Default: 500
+	# Range: 0 ~ 1000000
+	steam_consumption = 500
+	#Steam buffer capacity of a steam saw (mB).
+	# Default: 10000
+	# Range: 1000 ~ 1000000
+	steam_capacity = 10000
+	#Working time multiplier of the steam saw (0.25 = 4 times faster than a mechanical saw).
+	# Default: 0.25
+	# Range: 0.01 ~ 100.0
+	processing_time_multiplier = 0.25
+
+[steam_boiler]
+	#Lowest heat percentage at which the boiler starts producing steam.
+	# Default: 25
+	# Range: 0 ~ 100
+	efficiency_threshold_1 = 25
+	#Heat percentage at which the boiler reaches efficiency tier 2.
+	# Default: 50
+	# Range: 0 ~ 100
+	efficiency_threshold_2 = 50
+	#Heat percentage at which the boiler reaches efficiency tier 3.
+	# Default: 75
+	# Range: 0 ~ 100
+	efficiency_threshold_3 = 75
+	#Heat percentage required for the boiler to run at full efficiency.
+	# Default: 100
+	# Range: 0 ~ 100
+	efficiency_threshold_4 = 100
+	#Steam output multiplier of efficiency tier 1.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	efficiency_1 = 0.25
+	#Steam output multiplier of efficiency tier 2.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	efficiency_2 = 0.5
+	#Steam output multiplier of efficiency tier 3.
+	# Default: 0.75
+	# Range: 0.0 ~ 1.0
+	efficiency_3 = 0.75
+	#Steam output multiplier of efficiency tier 4, i.e. the maximum boiler output.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	efficiency_4 = 1.0
+	#Heat percentage at which superheated production reaches tier 2.
+	# Default: 125
+	# Range: 100 ~ 1000
+	superheated_threshold_1 = 125
+	#Heat percentage at which superheated production reaches tier 3.
+	# Default: 150
+	# Range: 100 ~ 1000
+	superheated_threshold_2 = 150
+	#Heat percentage at which superheated production reaches tier 4, i.e. its full rate.
+	# Default: 175
+	# Range: 100 ~ 1000
+	superheated_threshold_3 = 175
+	#Superheated steam output multiplier while heat stays right above the maximum heat.
+	# Default: 0.75
+	# Range: 0.0 ~ 4.0
+	superheated_production_1 = 0.75
+	#Superheated steam output multiplier of tier 2.
+	# Default: 0.85
+	# Range: 0.0 ~ 4.0
+	superheated_production_2 = 0.85
+	#Superheated steam output multiplier of tier 3.
+	# Default: 0.95
+	# Range: 0.0 ~ 4.0
+	superheated_production_3 = 0.95
+	#Superheated steam output multiplier of tier 4, i.e. the maximum superheated output.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	superheated_production_4 = 1.0
+
+[solar_boiler]
+	#Whether or not fluids inside the solar boiler will be rendered.
+	render_fluid = true
+	#Efficiency multiplier when the boiler has direct sky light (and no weather penalty).
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	sunlight_efficiency = 1.0
+	#Efficiency multiplier when the boiler is lit by block light instead of sky light.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	artificial_light_efficiency = 0.5
+	#Minimum block light level for the artificial light path to be usable.
+	# Default: 8
+	# Range: 0 ~ 15
+	artificial_light_threshold = 8
+	#Whether the sky light path additionally requires daytime.
+	#Vanilla sky light level stays at 15 at night, so without this the boiler would produce at full speed in complete darkness.
+	require_daylight = true
+	#Weather multiplier while it is raining at the boiler.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	rain_efficiency = 0.5
+	#Weather multiplier while a thunder storm is raging at the boiler (includes snow during thunder).
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	thunder_efficiency = 0.25
+
+[steam_burner]
+	#Total time required to heat up while burning fuel, as time required for the burner to reach max heat.
+	# Default: 60.0
+	# Range: 0.0 ~ 10000.0
+	heatup_seconds = 60.0
+	#Total time to lose all heat while no fuel is burning, as time required for the burner to lose all heat.
+	# Default: 30.0
+	# Range: 0.0 ~ 10000.0
+	cooldown_seconds = 30.0
+	#Heat gain multiplier applied while the burning fuel is marked as superheated.
+	#It only applies below max heat; above max heat the normal speed is used.
+	# Default: 4.0
+	# Range: 1.0 ~ 100.0
+	superheated_heatup_multiplier = 4.0
+	#Maximum temperature a burner reaches while burning fuel, used by burners whose spec does not set one.
+	#Temperature is displayed only; it takes no part in any calculation.
+	# Default: 10000
+	# Range: 0 ~ 1000000
+	max_temperature = 10000
+	#Whether the goggles overlay shows the temperature line of burners.
+	show_temperature = false
+
+[steam_engine]
+	#Efficiency (0~1) of steam drawn directly from an adjacent boiler.
+	#4n mB is drawn out of the boiler per tick while only 3n mB reaches the engine, so a directly fed engine caps out at 75% of its stress output.
+	# Default: 0.75
+	# Range: 0.0 ~ 1.0
+	suck_efficiency = 0.75
+	#Steam consumption multiplier applied while the flywheel engine runs on superheated steam. 0.5 means it only needs half the steam of a normal-steam run.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	superheated_consumption_multiplier = 0.5
+	#Seconds required for the flywheel engine to heat up before it outputs its full stress.
+	#The demand climbs through 25%, 50% and 75% of the full load during the heat-up.
+	#0 means no heat-up at all.
+	# Default: 2.0
+	# Range: 0.0 ~ 10000.0
+	heatup_seconds = 2.0
+	#Heat-up acceleration multiplier applied while running on superheated steam.
+	# Default: 2.0
+	# Range: 1.0 ~ 100.0
+	superheated_acceleration_multiplier = 2.0
+	#Stress output multiplier applied while running on superheated steam.
+	# Default: 1.5
+	# Range: 1.0 ~ 100.0
+	superheated_output_multiplier = 1.5
+
+[boiler_steam]
+	#Steam buffer capacity, as a multiplier of 1000 mB per boiler block.
+	#0 makes the boiler unable to accept any steam.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	buffer_multiplier = 1.0

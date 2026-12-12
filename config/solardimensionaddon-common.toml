@@ -1,0 +1,3 @@
+dimension_efficiencies = ["default=1.0", "minecraft:overworld=1.0", "minecraft:the_nether=0.0", "minecraft:the_end=0.0"]
+convert_solar_output_unit = true
+

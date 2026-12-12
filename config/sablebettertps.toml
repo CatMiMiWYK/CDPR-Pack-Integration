@@ -1,0 +1,12 @@
+# Use the bundled Rapier physics library.
+nativeRapier = true
+# Save sublevels and their holding chunks transactionally.
+storageEngine = true
+# Clean up incomplete sublevel loads and removals.
+lifecycleGuard = true
+# Synchronize sublevel tracking across dimension changes.
+trackingSync = true
+# Prune sublevel entity collision trajectories and scan sparse non-air voxels.
+entityCollision = true
+# Maximum number of dependency chunk tickets.
+dependencyTicketCap = 256

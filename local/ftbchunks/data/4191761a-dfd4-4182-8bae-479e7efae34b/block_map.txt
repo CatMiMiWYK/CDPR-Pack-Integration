@@ -1,0 +1,10 @@
+#52B53D minecraft:air
+#208CB0 ae2:cable_bus
+#7386CB ae2:crystal_resonance_generator
+#B34925 ae2:growth_accelerator
+#6B5D25 quark:oak_chest
+#628628 simulated:physics_assembler
+#F390DD farmersdelight:rich_soil
+#69E799 farmersdelight:rich_soil_farmland
+#12E6C4 minecraft:snow_block
+#C6D1CE minecraft:white_concrete

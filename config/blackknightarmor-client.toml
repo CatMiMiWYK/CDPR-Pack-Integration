@@ -1,0 +1,25 @@
+
+[end_dragon_ui]
+	#End Dragon UI scale
+	scale = 0.5
+	#End Dragon UI X offset
+	offset_x = 1
+	#End Dragon UI Y offset
+	offset_y = 100
+
+[black_knight_ui]
+	#Black Knight UI scale
+	scale = 0.5
+	#Black Knight UI X offset
+	offset_x = 1
+	#Black Knight UI Y offset
+	offset_y = 100
+
+[berserk_ui]
+	#Berserk UI scale
+	scale = 0.5
+	#Berserk UI X offset
+	offset_x = 1
+	#Berserk UI Y offset
+	offset_y = 100
+

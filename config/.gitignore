@@ -1,137 +1,17 @@
-/*
-!/.gitignore
+# config 目录不再使用白名单：默认全部入库，只排除运行时缓存、玩家本地数据与备份。
+# 需要排除新的缓存目录时，在这里追加一行即可。
 
-# Top-level config files allowed for the current pack.
-!/MouseTweaks.cfg
-!/ae2-client.toml
-!/ae2-common.toml
-!/alexscavesup-client.toml
-!/alexscavesup-general.toml
-!/alexsmobsup.toml
-!/bcc-common.toml
-!/byepregen.json
-!/butchercraft-common.toml
-!/carryon-common.toml
-!/c2me.toml
-!/chat_heads.json5
-!/collectorsreap-common.toml
-!/colorfulhearts.toml
-!/createcobblestone-common.toml
-!/createlazytick-server.toml
-!/curios-common.toml
-!/dynamiccrosshair.json5
-!/eclipticseasons-common.toml
-!/fml.toml
-!/generalfeedback_config.toml
-!/imblocker.json
-!/itemborders.toml
-!/kaleidoscope_doll-common.toml
-!/netherexp-common.toml
-!/quark-common.toml
-!/refurbished_furniture.server.toml
-!/shouldersurfing-client.toml
-!/simplebackups-common.toml
-!/skinlayers.json
-!/supplementaries-client.toml
-!/supplementaries-common.toml
-!/tipsmod.json
-!/vinery.toml
-!/waystones-common.toml
-!/tacz-pre.toml
-!/corn_delight-common.toml
-!/create_bitterballen.toml
-!/create_central_kitchen-common.toml
-!/create_connected-common.toml
-!/create_jetpack-client.toml
-!/create_jetpack-common.toml
-!/create_new_age-common.toml
-!/createaddition-common.toml
-!/createdieselgenerators-common.toml
-!/create-stuff-additions.toml
-!/dungeonsdelight-client-config.toml
-!/entityculling.json
-!/fruitsdelight-common.toml
-!/watut-server.toml
-!/watut-server.toml
-!/iris_shader_folder.properties
-# !/vintageimprovements-client.toml
+# 玩家本地数据（小地图配置/路径点缓存）
+/xaero/
+# 运行时会自行重建的缓存
+/zstdnet/
+/inventory-particles/cache/
+/QuantifiedAPI/
 
-# Directory configs are allowlisted here, then filtered by nested .gitignore
-# files in each directory.
-!/alexscavesup_biome_generation/
-!/alexsmobsup/
-!/bettercombat/
-!/bountiful/
-!/drippyloadingscreen/
-/drippyloadingscreen/*
-!/drippyloadingscreen/options.txt
-!/fancymenu/
-!/ftbquests/
-!/GeneralFeedback/
-!/iceandfire/
-!/improvedmobs/
-!/jei/
-!/lightmanscurrency/
-!/NoChatReports/
-!/obscuria/
-!/pickupnotifier/
-!/servercore/
-!/the_bumblezone/
-!/trades/
-!/xaerohud.txt
-!/xaero/
-!/xaero/world-map/
-!/xaero/world-map/**
-
-# paths not present in this config tree; not allowed as-is.
-# - acceleratedrendering-client.toml
-# - attributeslib.cfg
-# - modernui/
-# - openloader/
-# - sound_physics_remastered/
-# - starterkit/
-# - ae2/ (current paths: ae2-client.toml, ae2-common.toml)
-# - alexsmobs-common.toml (current path: alexsmobsup.toml)
-# - endertrigon-common.toml
-# - ftbquests/
-# - iceandfire-client.toml (current path: iceandfire/iaf-client.json)
-# - iceandfire-common.toml (current path: iceandfire/iaf-common.json)
-# - imblocker-client.toml
-# - tacz/
-# - tacz-common.toml
-# - tips.json (current path: tipsmod.json)
-# - treechop-common.toml
-# - watut-server.toml
-# - vinery/ (current path: vinery.toml)
-# - vintageimprovements-client.toml
-# - world-gen.json
-# - youkaishomecoming-common.toml
-# - ad_astra*
-# - xbob.json
-# - farmersrespite-common.toml
-# - DistantHorizons.toml
-# - itemborders-common.toml (current path: itemborders.toml)
-# - vvaddon.toml
-# - biome_replacer.properties
-# - iris_shader_folder.properties (current paths: iris.properties, iris-excluded.json)
-# - advancements_tracker-client.toml
-# - generalfeedback-common.toml (current path: generalfeedback_config.toml)
-# - create_cyber_goggles.toml
-# - tab/
-# - createlazytick-common.toml (current paths: createlazytick-client.toml, createlazytick-server.toml)
-
-# Migrated pack defaults (NeoForge 1.21.1 global server configuration).
-!/create-server.toml
-!/createdieselgenerators-server.toml
-!/createoreexcavation-server.toml
-!/sophisticatedbackpacks-server.toml
-!/vintageimprovements-server.toml
-!/quality_food-server.toml
-!/createdelightcore-common.toml
-!/createdelight_release_info.json
-!/ftbchunks-client.snbt
-!/lightmanscurrency-common.txt
-!/lightmanscurrency-server.txt
-!/solcarrot-server.toml
-!/sollimepie-server.toml
-!/terralith.json
+# 升级/调试留下的备份
+/ftbquests.bak-*/
+*.bak
+*.bak-*
+*.cdr-port
+*.old
+*.tmp
