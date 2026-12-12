@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-11T07:04:36Z",
+  "generatedAt": "2026-12-12T14:58:42Z",
   "generatedBy": "devtool generate-integrity-manifest",
   "expectedModIds": {
     "common": [
       "abnormals_delight",
       "accessories",
+      "additional_attributes",
       "advancementplaques",
       "ae2",
       "ae2ct",
@@ -13,19 +14,33 @@
       "ae2omnicells",
       "ae2wtlib",
       "ae2wtlib_api",
+      "aero_addition",
+      "aeroengineering",
+      "aeronautics",
+      "aeronautics_bundled",
+      "aeronautics_utility_objects",
+      "aerowarptics",
+      "aeroworks",
       "alexscavesup",
       "alexsdelight",
       "alexsmobsup",
+      "alloyed",
       "always_eat",
       "amendments",
       "anvilcore",
+      "apokinetics",
       "apollib",
+      "apotheosis",
       "apothic_attributes",
       "appleskin",
       "appliedcreate",
       "architectury",
+      "art_of_forging",
       "athena",
+      "atmosphere",
       "attributefix",
+      "azimuth",
+      "badpackets",
       "bakeries",
       "balm",
       "bcc",
@@ -35,42 +50,27 @@
       "bettermineshafts",
       "betterwitchhuts",
       "biolith",
+      "biome_replacer",
       "biomespy",
+      "bits_n_bobs",
       "blueprint",
       "bookshelf",
       "bountiful",
       "brewinandchewin",
       "butchercraft",
       "byepregen",
-      "c2me",
-      "c2me_base",
-      "c2me_client_uncapvd",
-      "c2me_fixes_chunkio_threading_issues",
-      "c2me_fixes_general_threading_issues",
-      "c2me_fixes_worldgen_threading_issues",
-      "c2me_fixes_worldgen_vanilla_bugs",
-      "c2me_notickvd",
-      "c2me_opts_allocs",
-      "c2me_opts_chunkio",
-      "c2me_opts_dfc",
-      "c2me_opts_math",
-      "c2me_opts_natives_math",
-      "c2me_opts_scheduling",
-      "c2me_opts_worldgen_general",
-      "c2me_opts_worldgen_vanilla",
-      "c2me_rewrites_chunk_system",
-      "c2me_rewrites_chunkio",
-      "c2me_server_utils",
-      "c2me_threading_lighting",
       "caelus",
       "carryon",
       "casualnessdelight",
-      "cerulean",
+      "cataclysm",
+      "cavesdelight",
       "charmofundying",
       "chefsdelight",
       "citadelup",
       "cloth_config",
       "clumps",
+      "cmpackagecouriers",
+      "cmparallelpipes",
       "cmr",
       "cobweb",
       "codecui",
@@ -78,37 +78,49 @@
       "comforts",
       "compat_manager",
       "conditional_mixin",
+      "configurable",
       "constructionwand",
       "copycats",
       "corn_delight",
       "coroutil",
       "cosmeticarmorreworked",
+      "cosmopolitan",
       "cpapireforged",
       "crabbersdelight",
       "cratedelight",
       "create",
+      "create_abyss",
+      "create_aeronautics_throwable_rope_connector",
+      "create_aeronautics_toolgun",
       "create_bic_bit",
       "create_bs",
       "create_central_kitchen",
       "create_compatible_storage",
       "create_confectionery",
       "create_connected",
+      "create_cuisine",
       "create_deepfried",
       "create_dragons_plus",
       "create_enchantment_industry",
       "create_enhanced_schematicannon",
+      "create_factory_abstractions",
       "create_fantasizing",
+      "create_hand_made",
+      "create_high_seas",
       "create_integrated_farming",
       "create_jetpack",
       "create_jetpack_curios",
-      "create_mechanical_spawner",
+      "create_mob_spawners",
       "create_new_age",
       "create_pattern_schematics",
       "create_rustic_structures",
       "create_sa",
+      "create_simulated_additions",
       "create_structures_arise",
+      "create_submarine",
       "createaddition",
       "createadditionallogistics",
+      "createaerophysicsgantry",
       "createcafe",
       "createcobblestone",
       "createdeco",
@@ -116,6 +128,7 @@
       "createdieselgenerators",
       "createfactorycontroller",
       "createfastschematiccannon",
+      "createfirefightingadd",
       "createfluidstuffs",
       "createhigherlogisticspatch",
       "createlazytick",
@@ -124,7 +137,9 @@
       "createmetallurgy",
       "createoreexcavation",
       "createprism",
+      "createpropulsion",
       "createredstonelinkgui",
+      "createsolar",
       "createstockbridge",
       "createtransmission",
       "createultimine",
@@ -136,9 +151,11 @@
       "culturaldelights",
       "curios",
       "danmaku_api",
+      "dashpanels",
       "deployer",
       "dg_js",
       "displaydelight",
+      "dragonlib",
       "dramaticdoors",
       "dsbg",
       "dummmmmmy",
@@ -149,57 +166,27 @@
       "elytraslot",
       "ends_delight",
       "esl",
+      "everyxhotpot",
       "explorerscompass",
+      "exposure",
       "extendedae",
+      "extendedae_plus",
       "extra_gauges",
-      "fabric_api",
       "fabric_api_base",
-      "fabric_api_lookup_api_v1",
-      "fabric_biome_api_v1",
-      "fabric_block_api_v1",
-      "fabric_block_view_api_v2",
-      "fabric_blockrenderlayer_v1",
-      "fabric_client_tags_api_v1",
-      "fabric_command_api_v2",
-      "fabric_content_registries_v0",
-      "fabric_convention_tags_v1",
-      "fabric_convention_tags_v2",
-      "fabric_data_attachment_api_v1",
-      "fabric_data_generation_api_v1",
-      "fabric_entity_events_v1",
-      "fabric_events_interaction_v0",
-      "fabric_game_rule_api_v1",
-      "fabric_gametest_api_v1",
-      "fabric_item_api_v1",
-      "fabric_item_group_api_v1",
-      "fabric_key_binding_api_v1",
-      "fabric_lifecycle_events_v1",
-      "fabric_loot_api_v2",
-      "fabric_loot_api_v3",
-      "fabric_message_api_v1",
-      "fabric_model_loading_api_v1",
       "fabric_networking_api_v1",
-      "fabric_object_builder_api_v1",
-      "fabric_particles_v1",
-      "fabric_recipe_api_v1",
-      "fabric_registry_sync_v0",
-      "fabric_renderer_api_v1",
-      "fabric_renderer_indigo",
-      "fabric_rendering_data_attachment_v1",
-      "fabric_rendering_fluids_v1",
-      "fabric_rendering_v1",
-      "fabric_resource_conditions_api_v1",
-      "fabric_resource_loader_v0",
-      "fabric_screen_api_v1",
-      "fabric_screen_handler_api_v1",
-      "fabric_sound_api_v1",
-      "fabric_transfer_api_v1",
-      "fabric_transitive_access_wideners_v1",
+      "fallen_gems_affixes",
+      "fancytabsections",
+      "farmers_spell",
       "farmersdelight",
+      "farmersrespite",
       "fast_projectile_api",
       "ferritecore",
+      "festive_delight",
       "flightlib",
+      "fluidlogistics",
+      "fluxoftetra",
       "flywheel",
+      "forgeconfigapiport",
       "fragmentum",
       "framework",
       "fruitsdelight",
@@ -213,14 +200,18 @@
       "ftbultimine",
       "ftbxmodcompat",
       "functionalstorage",
+      "fusion",
       "fzzy_config",
       "gateways",
       "geckolib",
+      "geotetraarmor",
       "glodium",
       "greenhouseconfig",
       "greenhouseconfig_night_config",
       "greenhouseconfig_toml",
+      "gtbcs_spell_lib",
       "guideme",
+      "gunsmithlib",
       "iceandfire",
       "iceberg",
       "idas",
@@ -229,22 +220,33 @@
       "improvedmobs",
       "industrial_platform",
       "integrated_api",
+      "integrated_cataclysm",
       "integrated_stronghold",
       "integrated_villages",
       "integration",
       "interiors",
+      "inventory_particles",
+      "irons_lib",
+      "irons_spellbooks",
+      "ixeris",
+      "ixeris_dummy",
       "jade",
       "jadeaddons",
       "jupiter",
       "justenoughbreeding",
+      "kaleidoscope_cookery",
       "kaleidoscope_doll",
+      "kaleidoscope_doll_workshop",
+      "kaleidoscope_tavern",
       "kambrik",
+      "kiwi",
       "konkrete",
       "kotlinforforge",
       "kubejs",
       "kubejs_create",
       "kubejsdelight",
       "kuma_api",
+      "kuroutils",
       "l2core",
       "l2damagetracker",
       "l2harvester",
@@ -253,66 +255,103 @@
       "l2menustacker",
       "lctech",
       "ldlib2",
+      "let_it_walk",
       "lightmanscurrency",
+      "lionfishapi",
       "lithostitched",
       "lmft",
+      "loconautics",
       "lodestone",
       "lootjs",
       "lootr",
       "luncheonmeatsdelight",
+      "mafglib",
+      "maid_hand_made",
+      "malilib",
       "man_of_many_planes",
       "mbd2",
       "mechanicals",
+      "meed",
       "megacells",
       "melody",
+      "mezz_config",
+      "midnightlib",
       "minersdelight",
       "modernfix",
       "moonlight",
+      "more_mod_tetra",
       "morejs",
+      "morerequirement",
+      "mossylib",
       "mutil",
       "mynethersdelight",
       "mysterious_mountain_lib",
       "naturescompass",
       "neapolitan",
+      "nebulusbetterportals",
       "neobeefix",
+      "neruina",
       "netherexp",
       "netmusic",
       "nochatreports",
+      "northeast_china_delight",
       "northstar",
       "northstar_curios_compat",
       "observable",
+      "oelib",
+      "offroad",
+      "oneenoughitem",
+      "oneenoughvalue",
       "owo",
       "oworld2create",
       "packetfixer",
+      "patchouli",
       "percale",
       "placebo",
       "playeranimator",
       "polyeng",
       "polymorph",
       "ponder",
+      "powergrid",
       "prickle",
       "prism",
       "probejs",
       "prometheus",
       "puzzleslib",
       "quality_food",
+      "quantified",
       "quark",
       "quarkoddities",
+      "quest_enhance",
+      "railways",
+      "rainbowcompound",
       "ratatouille",
       "refurbished_furniture",
       "resourcefulconfig",
       "resourcefullib",
       "rhino",
+      "ritchiesprojectilelib",
       "runiclib",
+      "sable",
+      "sablebettertps",
       "sablecompanion",
       "schematicanon_processing_pattern",
       "searchables",
+      "seasonals",
+      "sequenced_pattern_provider",
       "servercore",
+      "serverwarashi",
+      "shadowizardlib",
       "silentsdelight",
       "simplebackups",
       "simplebedrockmodel",
       "simplehats",
+      "simplejadetetra",
+      "simulated",
+      "sliceanddice",
       "smartbrainlib",
+      "smsn",
+      "solardimensionaddon",
       "solcarrot",
       "sollimepie",
       "someassemblyrequired",
@@ -320,63 +359,94 @@
       "sophisticatedbackpackscreateintegration",
       "sophisticatedcore",
       "soul_fire_d",
+      "soup_pot_texture_expansion",
       "spark",
+      "sparsestructures",
       "spectrelib",
+      "ssrd",
+      "steam_letters",
+      "struts",
       "supermartijn642configlib",
       "supermartijn642corelib",
       "supplementaries",
       "t_and_t",
       "tacz",
+      "taczaddon",
       "tectonic",
       "tenshilib",
+      "terraingraph",
       "terralith",
       "tetra",
+      "tetra_addition",
+      "tetra_attribute_rebalancing",
+      "tetra_inherit_enchant",
+      "tetra_insight",
+      "tetra_material_overhaul",
+      "tetra_modify_core",
+      "tetra_over_honing",
+      "tetra_view",
+      "tetracelium",
+      "tetracompat",
+      "tetrajs",
+      "tetratic_combat_expanded",
+      "tetrawear",
+      "tetrawhetstone",
       "the_bumblezone",
-      "tiny_config",
       "tipsmod",
       "titanium",
+      "tlmrch",
       "torchmaster",
       "totw_modded",
+      "touhou_little_maid",
       "traderefresh",
       "trailandtales_delight",
       "trashcans",
       "travelerstitles",
-      "txnilib",
+      "traveloptics",
+      "tweakerge",
+      "tweakeroo",
+      "universalscroll",
       "uranus",
+      "veil",
       "vinery",
       "vintagedelight",
       "vintageimprovements",
+      "vsfluidlink",
+      "vvaddon",
       "w2w2",
       "watut",
       "waystones",
+      "wdutils",
       "yet_another_config_lib_v3",
       "youkaishomecoming",
       "yungsapi",
       "yungsextras",
-      "zeta"
+      "zeta",
+      "zfastnoise",
+      "zstdnet"
     ],
     "client": [
       "aci",
       "ae2jeiintegration",
       "ali",
       "betteradvancements",
-      "broknowmyemifolder",
+      "betterf3",
       "catalogue",
+      "cdprfix",
       "certain_questing_additions",
       "chat_heads",
+      "chromeware",
       "colorfulhearts",
       "commonnetworking",
       "configured",
       "controlling",
       "create_cyber_goggles",
       "createbetterfps",
-      "customskinloader",
+      "dangomusic",
       "drippyloadingscreen",
       "dynamic_fps",
       "dynamiccrosshair",
       "dynamiccrosshairapi",
-      "emi",
-      "emi_ores",
       "enchdesc",
       "enhancedbossbars",
       "entityculling",
@@ -386,11 +456,15 @@
       "fabric_rendering_data_attachment_v1",
       "fancymenu",
       "fastboot",
+      "fastrecipesearch",
       "flerovium",
       "flywheel",
       "ftbxaerocompat",
+      "futurevillagertradesvisible",
       "generalfeedback",
       "imblocker",
+      "immediatelyfast",
+      "immersive_chromeware",
       "iris",
       "iris_shader_folder",
       "irisflw",
@@ -399,17 +473,26 @@
       "jecharacters",
       "jeed",
       "jei",
+      "jei_plus_plus",
+      "justenoughthreads",
       "libbamboo",
       "mcwifipnp",
-      "mezz_config",
       "minemenu",
+      "modernui",
       "mousetweaks",
       "obscure_tooltips",
+      "org_apache_commons_commons_pool2",
+      "org_lwjgl_lwjgl_lmdb",
+      "org_lwjgl_lwjgl_zstd",
+      "org_rocksdb_rocksdbjni",
+      "org_tukaani_xz",
       "overloadedarmorbar",
       "pickupnotifier",
+      "player_animation_library",
       "ponder",
       "ponderjs",
       "presencefootsteps",
+      "redis_clients_jedis",
       "reeses_sodium_options",
       "renderjs",
       "resourcify",
@@ -417,13 +500,17 @@
       "seasonhud",
       "shouldersurfing",
       "skinlayers3d",
+      "smrb",
       "sodium",
+      "sodium_extra",
       "sodiumextras",
       "toastcontrol",
       "transition",
       "trashslot",
       "trender",
+      "vanillin",
       "visual_keybinder",
+      "voxy",
       "xaerolib",
       "xaerominimap",
       "xaeroworldmap",
@@ -432,6 +519,22 @@
     "server": []
   },
   "sources": [
+    {
+      "side": "client",
+      "metadata": "mods/client/betterf3.pw.toml",
+      "filename": "[更好的F3] BetterF3-11.0.3-NeoForge-1.21.1.jar",
+      "modIds": [
+        "betterf3"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/smrb.pw.toml",
+      "filename": "[救救我的配方书] smrb-1.0.0.jar",
+      "modIds": [
+        "smrb"
+      ]
+    },
     {
       "side": "client",
       "metadata": "mods/client/advanced-core-info.pw.toml",
@@ -466,18 +569,18 @@
     },
     {
       "side": "client",
-      "metadata": "mods/client/bro-know-my-emi-folder.pw.toml",
-      "filename": "bro-know-my-emi-folder-0.0.4+1.21.1.jar",
-      "modIds": [
-        "broknowmyemifolder"
-      ]
-    },
-    {
-      "side": "client",
       "metadata": "mods/client/catalogue.pw.toml",
       "filename": "catalogue-neoforge-1.21.1-1.11.2.jar",
       "modIds": [
         "catalogue"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/cdpr-tabfix-1.0.0.pw.toml",
+      "filename": "cdpr_tabfix-1.0.0.jar",
+      "modIds": [
+        "cdprfix"
       ]
     },
     {
@@ -494,6 +597,15 @@
       "filename": "chat_heads-0.15.7-neoforge-1.21.jar",
       "modIds": [
         "chat_heads"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/chromeware-1.4.1.pw.toml",
+      "filename": "chromeware-1.4.1.jar",
+      "modIds": [
+        "chromeware",
+        "player_animation_library"
       ]
     },
     {
@@ -538,10 +650,10 @@
     },
     {
       "side": "client",
-      "metadata": "mods/client/customskinloader.pw.toml",
-      "filename": "CustomSkinLoader_Universal-15.0.1.jar",
+      "metadata": "mods/client/dangomusic-1.7.2-1.21.1-neoforge.pw.toml",
+      "filename": "DangoMusic-1.7.2+1.21.1-neoforge.jar",
       "modIds": [
-        "customskinloader"
+        "dangomusic"
       ]
     },
     {
@@ -551,13 +663,6 @@
       "modIds": [
         "drippyloadingscreen"
       ]
-    },
-    {
-      "side": "client",
-      "metadata": "mods/client/drippy-early-loading-module.pw.toml",
-      "filename": "drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_1.21.1.jar",
-      "modIds": [],
-      "nonModFile": true
     },
     {
       "side": "client",
@@ -575,22 +680,6 @@
         "dynamiccrosshair",
         "dynamiccrosshairapi",
         "libbamboo"
-      ]
-    },
-    {
-      "side": "client",
-      "metadata": "mods/client/emi-ores.pw.toml",
-      "filename": "emi_ores-1.3+1.21.1+neoforge.jar",
-      "modIds": [
-        "emi_ores"
-      ]
-    },
-    {
-      "side": "client",
-      "metadata": "mods/client/emi.pw.toml",
-      "filename": "emi-1.1.24+1.21.1+neoforge.jar",
-      "modIds": [
-        "emi"
       ]
     },
     {
@@ -637,6 +726,14 @@
     },
     {
       "side": "client",
+      "metadata": "mods/client/fastrecipesearch.pw.toml",
+      "filename": "fastrecipesearch-1.21.1-26.8.4-neoforge.jar",
+      "modIds": [
+        "fastrecipesearch"
+      ]
+    },
+    {
+      "side": "client",
       "metadata": "mods/client/flerovium.pw.toml",
       "filename": "flerovium-neoforge-1.21.1-1.1.3-all.jar",
       "modIds": [
@@ -657,6 +754,14 @@
     },
     {
       "side": "client",
+      "metadata": "mods/client/futurevillagertradesvisible.pw.toml",
+      "filename": "futurevillagertradesvisible-0.1.0.jar",
+      "modIds": [
+        "futurevillagertradesvisible"
+      ]
+    },
+    {
+      "side": "client",
       "metadata": "mods/client/general-feedback.pw.toml",
       "filename": "generalfeedback-1.0.1.jar",
       "modIds": [
@@ -669,6 +774,22 @@
       "filename": "IMBlocker-5.6.1-neoforge+1.20.6-1.21.8.jar",
       "modIds": [
         "imblocker"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/immediatelyfast.pw.toml",
+      "filename": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+      "modIds": [
+        "immediatelyfast"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/immersive-chromeware-3.0.0.pw.toml",
+      "filename": "immersive-chromeware-3.0.0.jar",
+      "modIds": [
+        "immersive_chromeware"
       ]
     },
     {
@@ -734,11 +855,26 @@
     },
     {
       "side": "client",
-      "metadata": "mods/client/jei.pw.toml",
-      "filename": "jei-1.21.1-neoforge-19.57.0.444.jar",
+      "metadata": "mods/client/jei-plus-plus.pw.toml",
+      "filename": "jei_plus_plus-1.1.0-1.21.1.jar",
       "modIds": [
-        "jei",
-        "mezz_config"
+        "jei_plus_plus"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/jei-1.21.1-neoforge-19.76.1.484.pw.toml",
+      "filename": "jei-1.21.1-neoforge-19.76.1.484.jar",
+      "modIds": [
+        "jei"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/justenoughthreads.pw.toml",
+      "filename": "justenoughthreads-0.14.9-1.21.1.jar",
+      "modIds": [
+        "justenoughthreads"
       ]
     },
     {
@@ -760,10 +896,32 @@
     },
     {
       "side": "client",
+      "metadata": "mods/client/modernui.pw.toml",
+      "filename": "ModernUI-NeoForge-1.21.1-3.13.0.1-universal.jar",
+      "modIds": [
+        "modernui"
+      ]
+    },
+    {
+      "side": "client",
       "metadata": "mods/client/mouse-tweaks.pw.toml",
       "filename": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
       "modIds": [
         "mousetweaks"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/neo-voxy-0.4.0-nhblock714.pw.toml",
+      "filename": "neo-voxy-0.4.0-NHblock714.jar",
+      "modIds": [
+        "org_apache_commons_commons_pool2",
+        "org_lwjgl_lwjgl_lmdb",
+        "org_lwjgl_lwjgl_zstd",
+        "org_rocksdb_rocksdbjni",
+        "org_tukaani_xz",
+        "redis_clients_jedis",
+        "voxy"
       ]
     },
     {
@@ -868,6 +1026,14 @@
     },
     {
       "side": "client",
+      "metadata": "mods/client/sodium-extra.pw.toml",
+      "filename": "sodium-extra-neoforge-0.9.5+mc1.21.1.jar",
+      "modIds": [
+        "sodium_extra"
+      ]
+    },
+    {
+      "side": "client",
       "metadata": "mods/client/sodium.pw.toml",
       "filename": "sodium-neoforge-0.8.13+mc1.21.1.jar",
       "modIds": [
@@ -900,6 +1066,15 @@
       "filename": "trashslot-neoforge-1.21.1-21.1.11.jar",
       "modIds": [
         "trashslot"
+      ]
+    },
+    {
+      "side": "client",
+      "metadata": "mods/client/vanillin.pw.toml",
+      "filename": "vanillin-neoforge-1.21.1-1.1.3.jar",
+      "modIds": [
+        "flywheel",
+        "vanillin"
       ]
     },
     {
@@ -946,6 +1121,62 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/alloyed.pw.toml",
+      "filename": "[合金 ／ 机械动力：合金] alloyed-3.0.6+1.21.1-neoforge.jar",
+      "modIds": [
+        "alloyed"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/railways.pw.toml",
+      "filename": "[机械动力汽鸣铁道：重铸] railways-0.2.1+neoforge-mc1.21.1.jar",
+      "modIds": [
+        "railways"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/smsn.pw.toml",
+      "filename": "[救救我的答辩网络] smsn-neoforge-1.4.5-1.21.1.jar",
+      "modIds": [
+        "smsn"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/biome-replacer.pw.toml",
+      "filename": "[群系替换器] biomereplacer-2.1-hippo-neo.jar",
+      "modIds": [
+        "biome_replacer"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/apotheosis.pw.toml",
+      "filename": "[神化] Apotheosis-1.21.1-8.9.0.jar",
+      "modIds": [
+        "apotheosis"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/everyxhotpot.pw.toml",
+      "filename": "[一起火锅] everyxhotpot-2.0.5-1.21Neo-TeaCon2024.jar",
+      "modIds": [
+        "everyxhotpot"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/cataclysm.pw.toml",
+      "filename": "[灾变] L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "modIds": [
+        "cataclysm"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/oworld2create-refoxed.pw.toml",
       "filename": "0world2create-neoforge-1.21.1-1.0.0.jar",
       "modIds": [
@@ -962,10 +1193,18 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/accessories.pw.toml",
-      "filename": "accessories-neoforge-1.1.0-beta.53+1.21.1.jar",
+      "metadata": "mods/common/accessories-neoforge-1.1.0-beta.54-1.21.1.pw.toml",
+      "filename": "accessories-neoforge-1.1.0-beta.54+1.21.1.jar",
       "modIds": [
         "accessories"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/additional-attributes.pw.toml",
+      "filename": "additional_attributes-1.21.1-1.2.3.jar",
+      "modIds": [
+        "additional_attributes"
       ]
     },
     {
@@ -1011,6 +1250,38 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/aero-addition-1.0.2.pw.toml",
+      "filename": "aero_addition-1.0.2.jar",
+      "modIds": [
+        "aero_addition"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/aeroengine-1.3.0.pw.toml",
+      "filename": "AeroEngine-1.3.0.jar",
+      "modIds": [
+        "aeroengineering"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/aerowarptics-1.3.0.pw.toml",
+      "filename": "aerowarptics-1.3.0.jar",
+      "modIds": [
+        "aerowarptics"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/aeroworks-1.5.0.pw.toml",
+      "filename": "aeroworks-1.5.0.jar",
+      "modIds": [
+        "aeroworks"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/alexs-caves-up.pw.toml",
       "filename": "alexscavesup-0.1.1.jar",
       "modIds": [
@@ -1043,8 +1314,8 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/amendments.pw.toml",
-      "filename": "amendments-1.21-2.1.10-neoforge.jar",
+      "metadata": "mods/common/amendments-1.21-2.2.7-neoforge.pw.toml",
+      "filename": "amendments-1.21-2.2.7-neoforge.jar",
       "modIds": [
         "amendments"
       ]
@@ -1055,6 +1326,14 @@
       "filename": "anvilcore-10.1 Release-neoforge-1.21.1.jar",
       "modIds": [
         "anvilcore"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/apokinetics.pw.toml",
+      "filename": "apokinetics-1.0.12.jar",
+      "modIds": [
+        "apokinetics"
       ]
     },
     {
@@ -1099,10 +1378,42 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/art-of-forging.pw.toml",
+      "filename": "art_of_forging-1.21.1-1.8.4.jar",
+      "modIds": [
+        "art_of_forging"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/attributefix.pw.toml",
       "filename": "attributefix-neoforge-1.21.1-21.1.3.jar",
       "modIds": [
         "attributefix"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/azimuth.pw.toml",
+      "filename": "azimuth-1.4.10.jar",
+      "modIds": [
+        "azimuth"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/badpackets-neo-0.8.2.pw.toml",
+      "filename": "badpackets-neo-0.8.2.jar",
+      "modIds": [
+        "badpackets"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/universalscroll.pw.toml",
+      "filename": "bais-treasure-box-1.21-1.0.0.jar",
+      "modIds": [
+        "universalscroll"
       ]
     },
     {
@@ -1135,8 +1446,7 @@
       "metadata": "mods/common/better-combat-by-daedelus.pw.toml",
       "filename": "bettercombat-neoforge-2.4.0+1.21.1.jar",
       "modIds": [
-        "bettercombat",
-        "tiny_config"
+        "bettercombat"
       ]
     },
     {
@@ -1153,6 +1463,15 @@
       "filename": "biomespy-neoforge-1.21.1-1.3.3.jar",
       "modIds": [
         "biomespy"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/bits-n-bobs.pw.toml",
+      "filename": "bits_n_bobs-2.3.5.jar",
+      "modIds": [
+        "bits_n_bobs",
+        "sablecompanion"
       ]
     },
     {
@@ -1208,33 +1527,6 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/c2me.pw.toml",
-      "filename": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.122.jar",
-      "modIds": [
-        "c2me",
-        "c2me_base",
-        "c2me_client_uncapvd",
-        "c2me_fixes_chunkio_threading_issues",
-        "c2me_fixes_general_threading_issues",
-        "c2me_fixes_worldgen_threading_issues",
-        "c2me_fixes_worldgen_vanilla_bugs",
-        "c2me_notickvd",
-        "c2me_opts_allocs",
-        "c2me_opts_chunkio",
-        "c2me_opts_dfc",
-        "c2me_opts_math",
-        "c2me_opts_natives_math",
-        "c2me_opts_scheduling",
-        "c2me_opts_worldgen_general",
-        "c2me_opts_worldgen_vanilla",
-        "c2me_rewrites_chunk_system",
-        "c2me_rewrites_chunkio",
-        "c2me_server_utils",
-        "c2me_threading_lighting"
-      ]
-    },
-    {
-      "side": "common",
       "metadata": "mods/common/caelus.pw.toml",
       "filename": "caelus-neoforge-7.0.1+1.21.1.jar",
       "modIds": [
@@ -1259,10 +1551,10 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/cerulean.pw.toml",
-      "filename": "cerulean-neoforge-1.0.0-1.21.1.jar",
+      "metadata": "mods/common/cavesdelight.pw.toml",
+      "filename": "cavesdelight-1.3.1-neoforge-1.21.1.jar",
       "modIds": [
-        "cerulean"
+        "cavesdelight"
       ]
     },
     {
@@ -1308,6 +1600,23 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/cmpackagecouriers.pw.toml",
+      "filename": "cmpackagecouriers-neoforge-2.3.1.jar",
+      "modIds": [
+        "cmpackagecouriers",
+        "create_factory_abstractions"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/cmparallelpipes.pw.toml",
+      "filename": "cmparallelpipes-neoforge-2.0.2.jar",
+      "modIds": [
+        "cmparallelpipes"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/cobweb.pw.toml",
       "filename": "cobweb-neoforge-1.21-1.4.0.jar",
       "modIds": [
@@ -1329,6 +1638,14 @@
       "modIds": [
         "comforts",
         "spectrelib"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/configurable.pw.toml",
+      "filename": "configurable-3.5.3+1.21.1-neoforge.jar",
+      "modIds": [
+        "configurable"
       ]
     },
     {
@@ -1373,6 +1690,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/cosmopolitan.pw.toml",
+      "filename": "cosmopolitan-1.5.6-neoforge-1.21.1.jar",
+      "modIds": [
+        "cosmopolitan"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/custom-portal-api-reforged.pw.toml",
       "filename": "cpapireforged-neo-1.21.1-1.2.2.jar",
       "modIds": [
@@ -1405,6 +1730,30 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/create-aeronautics-throwable-rope-connector-0.4.3.pw.toml",
+      "filename": "create_aeronautics_throwable_rope_connector-0.4.3.jar",
+      "modIds": [
+        "create_aeronautics_throwable_rope_connector"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/create-aeronautics-toolgun-0.3.9.pw.toml",
+      "filename": "create_aeronautics_toolgun-0.3.9.jar",
+      "modIds": [
+        "create_aeronautics_toolgun"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/create-aeronautics-transmission-linkage-0.2.9.pw.toml",
+      "filename": "create_aeronautics_transmission_linkage-0.2.9.jar",
+      "modIds": [
+        "aeronautics_utility_objects"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/create-bitterballen.pw.toml",
       "filename": "create_bitterballen+1.21.1-1.0.4.jar",
       "modIds": [
@@ -1426,6 +1775,15 @@
       "modIds": [
         "create_connected",
         "sablecompanion"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/create-cuisine-1.0.0-mc1.21.1-neoforge.pw.toml",
+      "filename": "create_cuisine-1.0.0-mc1.21.1-neoforge.jar",
+      "modIds": [
+        "create_cuisine",
+        "l2core"
       ]
     },
     {
@@ -1454,6 +1812,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/create-hand-made-0.7.0-beta.pw.toml",
+      "filename": "create_hand_made-0.7.0-beta.jar",
+      "modIds": [
+        "create_hand_made"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/create-curios-jetpack.pw.toml",
       "filename": "create_jetpack_curios-1.2.0-neoforge-1.21.1.jar",
       "modIds": [
@@ -1471,10 +1837,10 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/create-mechanical-spawner.pw.toml",
-      "filename": "create_mechanical_spawner-1.21.1-1.3.2-6.0.10.jar",
+      "metadata": "mods/common/create-mob-spawners.pw.toml",
+      "filename": "create_mob_spawners-1.1.0.jar",
       "modIds": [
-        "create_mechanical_spawner"
+        "create_mob_spawners"
       ]
     },
     {
@@ -1503,12 +1869,43 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/create-simulated-additions-0.2.3-neoforge-1.21.1.pw.toml",
+      "filename": "create_simulated_additions-0.2.3-neoforge-1.21.1.jar",
+      "modIds": [
+        "create_simulated_additions"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/create-submarine-3.4.8.pw.toml",
+      "filename": "create_submarine-3.4.8.jar",
+      "modIds": [
+        "create_abyss",
+        "create_high_seas",
+        "create_submarine",
+        "fusion",
+        "sablecompanion"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/create.pw.toml",
       "filename": "create-1.21.1-6.0.10.jar",
       "modIds": [
         "create",
         "flywheel",
         "ponder"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/create-aeronautics-bundled-1.21.1-1.3.2.pw.toml",
+      "filename": "create-aeronautics-bundled-1.21.1-1.3.2.jar",
+      "modIds": [
+        "aeronautics",
+        "aeronautics_bundled",
+        "offroad",
+        "simulated"
       ]
     },
     {
@@ -1595,6 +1992,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/createaerophysicsgantry-1.1.2.pw.toml",
+      "filename": "createaerophysicsgantry-1.1.2.jar",
+      "modIds": [
+        "createaerophysicsgantry"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/create-cafe.pw.toml",
       "filename": "createcafe-1.4.3.jar",
       "modIds": [
@@ -1619,8 +2024,8 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/create-delight-core.pw.toml",
-      "filename": "createdelightcore-2.0.0.7+1.21.1.jar",
+      "metadata": "mods/common/createdelightcore-2.0.1.13.pw.toml",
+      "filename": "createdelightcore-2.0.1.13.jar",
       "modIds": [
         "createdelightcore"
       ]
@@ -1658,6 +2063,14 @@
       "filename": "CreateFastSchematicCannon-2.6.1-neoforge-1.21.1.jar",
       "modIds": [
         "createfastschematiccannon"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/createfirefightingadd-0.2.9-beta.pw.toml",
+      "filename": "createfirefightingadd-0.2.9-beta.jar",
+      "modIds": [
+        "createfirefightingadd"
       ]
     },
     {
@@ -1710,10 +2123,26 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/createpropulsion-1.1.5.pw.toml",
+      "filename": "createpropulsion-1.1.5.jar",
+      "modIds": [
+        "createpropulsion"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/createredstonelinkgui.pw.toml",
       "filename": "createredstonelinkgui-1.21.1-1.9.2.jar",
       "modIds": [
         "createredstonelinkgui"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/createsolar.pw.toml",
+      "filename": "createsolar-1.2.7.jar",
+      "modIds": [
+        "createsolar"
       ]
     },
     {
@@ -1791,6 +2220,17 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/dashpanels-2.1-neoforge1.21.1.pw.toml",
+      "filename": "dashpanels-2.1+neoforge1.21.1.jar",
+      "modIds": [
+        "dashpanels",
+        "fancytabsections",
+        "sablecompanion",
+        "wdutils"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/deployer.pw.toml",
       "filename": "deployer-0.1.3.jar",
       "modIds": [
@@ -1812,6 +2252,16 @@
       "filename": "displaydelight-1.7.0.jar",
       "modIds": [
         "displaydelight"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/dragonlib.pw.toml",
+      "filename": "dragonlib-3.0.29+mc1.21.1-neoforge.jar",
+      "modIds": [
+        "architectury",
+        "dragonlib",
+        "forgeconfigapiport"
       ]
     },
     {
@@ -1888,6 +2338,22 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/exposure-neoforge-1.21.1-1.9.21.pw.toml",
+      "filename": "exposure-neoforge-1.21.1-1.9.21.jar",
+      "modIds": [
+        "exposure"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/extendedae-plus.pw.toml",
+      "filename": "extendedae_plus-1.6.4.1.jar",
+      "modIds": [
+        "extendedae_plus"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/ex-pattern-provider.pw.toml",
       "filename": "ExtendedAE-1.21-2.2.37-neoforge.jar",
       "modIds": [
@@ -1905,6 +2371,22 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/fallen-gems-affixes.pw.toml",
+      "filename": "fallen_gems_affixes-1.21.1-1.0.0.jar",
+      "modIds": [
+        "fallen_gems_affixes"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/farmers-spell.pw.toml",
+      "filename": "farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar",
+      "modIds": [
+        "farmers_spell"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/farmers-delight.pw.toml",
       "filename": "FarmersDelight-1.21.1-1.3.2.jar",
       "modIds": [
@@ -1913,10 +2395,42 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/farmersrespite.pw.toml",
+      "filename": "farmersrespite-1.21.1-3.0.1.jar",
+      "modIds": [
+        "farmersrespite"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/ferritecore.pw.toml",
       "filename": "ferritecore-7.0.3-neoforge.jar",
       "modIds": [
         "ferritecore"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/festive-delight.pw.toml",
+      "filename": "festive_delight-2.0.0-neoforge-1.21.1.jar",
+      "modIds": [
+        "festive_delight"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/fluidlogistics.pw.toml",
+      "filename": "fluidlogistics-1.3.2-mc1.21.1.jar",
+      "modIds": [
+        "fluidlogistics"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/fluxoftetra.pw.toml",
+      "filename": "fluxoftetra-1.21-1.21.1-6.9.0-1.0.3-fix.jar",
+      "modIds": [
+        "fluxoftetra"
       ]
     },
     {
@@ -1948,8 +2462,8 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/ftb-chunks-forge.pw.toml",
-      "filename": "ftb-chunks-neoforge-2101.1.22.jar",
+      "metadata": "mods/common/ftb-chunks-neoforge-2101.1.24.pw.toml",
+      "filename": "ftb-chunks-neoforge-2101.1.24.jar",
       "modIds": [
         "ftbchunks"
       ]
@@ -1972,16 +2486,16 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/ftb-library-forge.pw.toml",
-      "filename": "ftb-library-neoforge-2101.1.36.jar",
+      "metadata": "mods/common/ftb-library-neoforge-2101.1.39.pw.toml",
+      "filename": "ftb-library-neoforge-2101.1.39.jar",
       "modIds": [
         "ftblibrary"
       ]
     },
     {
       "side": "common",
-      "metadata": "mods/common/ftb-quests-forge.pw.toml",
-      "filename": "ftb-quests-neoforge-2101.1.36.jar",
+      "metadata": "mods/common/ftb-quests-neoforge-2101.1.38.pw.toml",
+      "filename": "ftb-quests-neoforge-2101.1.38.jar",
       "modIds": [
         "ftbquests"
       ]
@@ -2012,8 +2526,8 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/ftb-xmod-compat.pw.toml",
-      "filename": "ftb-xmod-compat-neoforge-21.1.12.jar",
+      "metadata": "mods/common/ftb-xmod-compat-neoforge-21.1.14.pw.toml",
+      "filename": "ftb-xmod-compat-neoforge-21.1.14.jar",
       "modIds": [
         "ftbxmodcompat"
       ]
@@ -2052,6 +2566,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/geotetraarmor.pw.toml",
+      "filename": "geotetraarmor-1.21-1.21.1-6.9.0-1.0.4-fix.jar",
+      "modIds": [
+        "geotetraarmor"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/glodium.pw.toml",
       "filename": "Glodium-1.21-2.2-neoforge.jar",
       "modIds": [
@@ -2060,10 +2582,28 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/gtbcs-spell-lib.pw.toml",
+      "filename": "gtbcs_spell_lib-2.2.0-1.21.1.jar",
+      "modIds": [
+        "gtbcs_spell_lib"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/guideme.pw.toml",
       "filename": "guideme-21.1.19.jar",
       "modIds": [
         "guideme"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/gunsmithlib-neoforge-1.21.1-tacz1.2.0-hotfix-7.2.0.pw.toml",
+      "filename": "gunsmithlib-neoforge-1.21.1-tacz1.2.0_hotfix-7.2.0.jar",
+      "modIds": [
+        "gunsmithlib",
+        "kuroutils",
+        "ritchiesprojectilelib"
       ]
     },
     {
@@ -2140,6 +2680,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/integrated-cataclysm.pw.toml",
+      "filename": "integrated_cataclysm-1.0.6+1.21.1-neoforge.jar",
+      "modIds": [
+        "integrated_cataclysm"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/integrated-stronghold.pw.toml",
       "filename": "integrated_stronghold-1.1.4+1.21.1-neoforge.jar",
       "modIds": [
@@ -2160,6 +2708,39 @@
       "filename": "interiors-0.6.1 v2.jar",
       "modIds": [
         "interiors"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/inventoryparticles-4.0.0-1.21.1-neoforge.pw.toml",
+      "filename": "InventoryParticles-4.0.0+1.21.1+neoforge.jar",
+      "modIds": [
+        "inventory_particles"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/irons-lib.pw.toml",
+      "filename": "irons_lib-1.21.1-2.4.0.jar",
+      "modIds": [
+        "irons_lib"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/irons-spellbooks.pw.toml",
+      "filename": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "modIds": [
+        "irons_spellbooks"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/ixeris-dummy.pw.toml",
+      "filename": "Ixeris-4.6.11-1.21.1-neoforge.jar",
+      "modIds": [
+        "ixeris",
+        "ixeris_dummy"
       ]
     },
     {
@@ -2205,10 +2786,42 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/kaleidoscope-texture-expansion-2.8.0-1.21.1.pw.toml",
+      "filename": "Kaleidoscope Texture Expansion-2.8.0-1.21.1.jar",
+      "modIds": [
+        "soup_pot_texture_expansion"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/kaleidoscope-doll-workshop-1.0.5-neoforge-mc1.21.1.pw.toml",
+      "filename": "kaleidoscope_doll_workshop-1.0.5-neoforge+mc1.21.1.jar",
+      "modIds": [
+        "kaleidoscope_doll_workshop"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/kaleidoscopecookery-1.5.1-neoforge-mc1.21.1.pw.toml",
+      "filename": "kaleidoscopecookery-1.5.1-neoforge+mc1.21.1.jar",
+      "modIds": [
+        "kaleidoscope_cookery"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/kaleidoscope-doll.pw.toml",
       "filename": "kaleidoscopedoll-1.4.1-neoforge+mc1.21.1.jar",
       "modIds": [
         "kaleidoscope_doll"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/kaleidoscopetavern-1.2.0-neoforge-mc1.21.1.pw.toml",
+      "filename": "kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar",
+      "modIds": [
+        "kaleidoscope_tavern"
       ]
     },
     {
@@ -2218,6 +2831,15 @@
       "modIds": [
         "kambrik",
         "percale"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/kiwi.pw.toml",
+      "filename": "Kiwi-1.21.1-NeoForge-15.8.7.jar",
+      "modIds": [
+        "fabric_api_base",
+        "kiwi"
       ]
     },
     {
@@ -2279,6 +2901,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/let-it-walk-1.0.0.pw.toml",
+      "filename": "let_it_walk-1.0.0.jar",
+      "modIds": [
+        "let_it_walk"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/lets-do-vinery.pw.toml",
       "filename": "letsdo-vinery-neoforge-1.5.4.jar",
       "modIds": [
@@ -2291,6 +2921,21 @@
       "filename": "lightmanscurrency-1.21-2.3.0.5.jar",
       "modIds": [
         "lightmanscurrency"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/lightspeed-1.21.1-2.0.16.pw.toml",
+      "filename": "lightspeed-1.21.1-2.0.16.jar",
+      "modIds": [],
+      "nonRuntimeMod": true
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/lionfishapi.pw.toml",
+      "filename": "lionfishapi-3.1.jar",
+      "modIds": [
+        "lionfishapi"
       ]
     },
     {
@@ -2308,6 +2953,14 @@
       "filename": "lmft-1.1.1+1.21.9-neoforge.jar",
       "modIds": [
         "lmft"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/loconautics-0.1.3beta.pw.toml",
+      "filename": "loconautics-0.1.3BETA.jar",
+      "modIds": [
+        "loconautics"
       ]
     },
     {
@@ -2344,6 +2997,25 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/mafglib-0.4.3-mc1.21.1.pw.toml",
+      "filename": "mafglib-0.4.3+mc1.21.1.jar",
+      "modIds": [
+        "fabric_api_base",
+        "fabric_networking_api_v1",
+        "mafglib",
+        "malilib"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/maid-hand-made-1.0.4-mc1.21.1-neoforge.pw.toml",
+      "filename": "maid_hand_made-1.0.4-mc1.21.1-neoforge.jar",
+      "modIds": [
+        "maid_hand_made"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/man-of-many-planes.pw.toml",
       "filename": "man_of_many_planes-0.2.2+1.21.1-neoforge.jar",
       "modIds": [
@@ -2362,6 +3034,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/meed.pw.toml",
+      "filename": "meed-1.21.1-8.1.0.jar",
+      "modIds": [
+        "meed"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/mega-cells.pw.toml",
       "filename": "megacells-4.11.0.jar",
       "modIds": [
@@ -2374,6 +3054,22 @@
       "filename": "melody_neoforge_1.0.10_MC_1.21.jar",
       "modIds": [
         "melody"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/mezz-config-1.21.1-neoforge-0.7.3-standalone.pw.toml",
+      "filename": "mezz_config-1.21.1-neoforge-0.7.3-standalone.jar",
+      "modIds": [
+        "mezz_config"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/midnightlib.pw.toml",
+      "filename": "midnightlib-neoforge-1.10.0+1.21.1.jar",
+      "modIds": [
+        "midnightlib"
       ]
     },
     {
@@ -2403,10 +3099,34 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/more-mod-tetra.pw.toml",
+      "filename": "more_mod_tetra-1.21-1.21.1-2.4.22.jar",
+      "modIds": [
+        "more_mod_tetra"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/morejs.pw.toml",
       "filename": "morejs-neoforge-1.21.1-0.16.0.jar",
       "modIds": [
         "morejs"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/morerequirement.pw.toml",
+      "filename": "morerequirement-1.21-1.21.1-1.2.2.jar",
+      "modIds": [
+        "morerequirement"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/mossylib-2.0.0-1.21.1-neoforge.pw.toml",
+      "filename": "MossyLib-2.0.0+1.21.1+neoforge.jar",
+      "modIds": [
+        "mossylib"
       ]
     },
     {
@@ -2420,7 +3140,7 @@
     {
       "side": "common",
       "metadata": "mods/common/mutil.pw.toml",
-      "filename": "mutil-1.21.1-6.3.1.jar",
+      "filename": "mutil-1.21.1-7.0.0.jar",
       "modIds": [
         "mutil"
       ]
@@ -2459,6 +3179,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/nebulusbetterportals.pw.toml",
+      "filename": "nebulusbetterportals-1.0.8-neoforge-1.21.1.jar",
+      "modIds": [
+        "nebulusbetterportals"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/neo-bee-fix.pw.toml",
       "filename": "neobeefix-1.21.1-2.0.1.jar",
       "modIds": [
@@ -2483,6 +3211,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/neruina.pw.toml",
+      "filename": "neruina-3.3.5+1.21.1-neoforge.jar",
+      "modIds": [
+        "neruina"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/net-music.pw.toml",
       "filename": "netmusic-1.5.2-neoforge+mc1.21.1.jar",
       "modIds": [
@@ -2495,6 +3231,14 @@
       "filename": "NoChatReports-NEOFORGE-1.21.1-v2.9.1.jar",
       "modIds": [
         "nochatreports"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/northeast-china-delight.pw.toml",
+      "filename": "northeast_china_delight-4.2.1-1.21.1.jar",
+      "modIds": [
+        "northeast_china_delight"
       ]
     },
     {
@@ -2523,8 +3267,32 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/owo-lib.pw.toml",
-      "filename": "owo-lib-neoforge-0.12.15.5-beta.1+1.21.jar",
+      "metadata": "mods/common/oelib.pw.toml",
+      "filename": "OELib-neoforge-1.21.1-0.2.3.jar",
+      "modIds": [
+        "oelib"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/oneenoughitem.pw.toml",
+      "filename": "oneenoughitem-neoforge-1.21.1-1.0.8.jar",
+      "modIds": [
+        "oneenoughitem"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/oneenoughvalue.pw.toml",
+      "filename": "OneEnoughValue-1.21.1-neoforge-1.1.1.jar",
+      "modIds": [
+        "oneenoughvalue"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/owo-lib-neoforge-0.12.15.6-beta.1-1.21.pw.toml",
+      "filename": "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
       "modIds": [
         "fabric_api_base",
         "owo"
@@ -2536,6 +3304,14 @@
       "filename": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
       "modIds": [
         "packetfixer"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/patchouli.pw.toml",
+      "filename": "Patchouli-1.21.1-93-NEOFORGE.jar",
+      "modIds": [
+        "patchouli"
       ]
     },
     {
@@ -2568,6 +3344,15 @@
       "filename": "polymorph-neoforge-1.2.0+1.21.1.jar",
       "modIds": [
         "polymorph"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/powergrid-mc1.21.1-0.6.2.pw.toml",
+      "filename": "powergrid-mc1.21.1-0.6.2.jar",
+      "modIds": [
+        "powergrid",
+        "sablecompanion"
       ]
     },
     {
@@ -2620,6 +3405,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/quantified.pw.toml",
+      "filename": "quantified api-omni-2.2.4.jar",
+      "modIds": [
+        "quantified"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/quark.pw.toml",
       "filename": "Quark-4.1-485.jar",
       "modIds": [
@@ -2633,6 +3426,22 @@
       "filename": "QuarkOddities-1.21.1.jar",
       "modIds": [
         "quarkoddities"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/quest-enhance-1.21.1-neoforge-3.14.pw.toml",
+      "filename": "quest_enhance-1.21.1-neoforge-3.14.jar",
+      "modIds": [
+        "quest_enhance"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/rainbowcompound-1.21.1-1.3.5.d.pw.toml",
+      "filename": "rainbowcompound-1.21.1-1.3.5.d.jar",
+      "modIds": [
+        "rainbowcompound"
       ]
     },
     {
@@ -2669,6 +3478,24 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/sable-neoforge-1.21.1-2.0.6.pw.toml",
+      "filename": "sable-neoforge-1.21.1-2.0.6.jar",
+      "modIds": [
+        "sable",
+        "sablecompanion",
+        "veil"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/sablebettertps-1.21.1-1.0.1.0.pw.toml",
+      "filename": "sablebettertps-1.21.1-1.0.1.0.jar",
+      "modIds": [
+        "sablebettertps"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/schematicannon-processing-pattern.pw.toml",
       "filename": "schematicanon_processing_pattern-1.0-neoforge-1.21.1.jar",
       "modIds": [
@@ -2685,10 +3512,42 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/seasonals.pw.toml",
+      "filename": "seasonals-6.0.0.jar",
+      "modIds": [
+        "seasonals"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/sequenced-pattern-provider.pw.toml",
+      "filename": "sequenced_pattern_provider-1.21.1-0.3.2.jar",
+      "modIds": [
+        "sequenced_pattern_provider"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/servercore.pw.toml",
       "filename": "servercore-neoforge-1.5.19+1.21.1.jar",
       "modIds": [
         "servercore"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/serverwarashi.pw.toml",
+      "filename": "serverwarashi-1.21.1-2.1.1.5.jar",
+      "modIds": [
+        "serverwarashi"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/shadowizardlib.pw.toml",
+      "filename": "shadowizardlib-1.3.3.jar",
+      "modIds": [
+        "shadowizardlib"
       ]
     },
     {
@@ -2713,6 +3572,33 @@
       "filename": "simplehats-neoforge-1.21.1-0.4.0.jar",
       "modIds": [
         "simplehats"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/simple-jade-tetra.pw.toml",
+      "filename": "simplejadetetra-1.21-1.21.1-6.9.0-1.0.0.jar",
+      "modIds": [
+        "simplejadetetra"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/sliceanddice-4.3.4-neoforge.pw.toml",
+      "filename": "sliceanddice-4.3.4-neoforge.jar",
+      "modIds": [
+        "atmosphere",
+        "ponder",
+        "sablecompanion",
+        "sliceanddice"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/solardimensionaddon.pw.toml",
+      "filename": "solardimensionaddon-1.1.0-1.21.jar",
+      "modIds": [
+        "solardimensionaddon"
       ]
     },
     {
@@ -2781,6 +3667,39 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/sparsestructures.pw.toml",
+      "filename": "sparsestructures-neoforge-1.21.1-3.0.jar",
+      "modIds": [
+        "sparsestructures"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/ssrd-1.8.8-1.21.1.pw.toml",
+      "filename": "SSRD-1.8.8-1.21.1.jar",
+      "modIds": [
+        "ssrd"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/steam-letters.pw.toml",
+      "filename": "Steam-Letters-2.1.2-1.21.1-neoforge.jar",
+      "modIds": [
+        "steam_letters"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/struts.pw.toml",
+      "filename": "struts-1.3.1.jar",
+      "modIds": [
+        "sablecompanion",
+        "struts"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/supermartijn642s-config-lib.pw.toml",
       "filename": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
       "modIds": [
@@ -2814,11 +3733,19 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/tacz-1-21-1.pw.toml",
-      "filename": "tacz-neoforge-1.21.1-1.1.8-hotfix-r6.jar",
+      "metadata": "mods/common/tacz-neoforge-1.21.1-1.2.0-hotfix2.pw.toml",
+      "filename": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
       "modIds": [
         "simplebedrockmodel",
         "tacz"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/taczaddon-1.2.0-hotfix-neoforge-1.21.1.pw.toml",
+      "filename": "taczaddon-1.2.0-hotfix-neoforge-1.21.1.jar",
+      "modIds": [
+        "taczaddon"
       ]
     },
     {
@@ -2840,6 +3767,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/terraingraph.pw.toml",
+      "filename": "terraingraph-1.21.1-neoforge-0.1.3.jar",
+      "modIds": [
+        "terraingraph"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/terralith.pw.toml",
       "filename": "Terralith_1.21.x_v2.6.2.jar",
       "modIds": [
@@ -2848,10 +3783,122 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/tetra-addition.pw.toml",
+      "filename": "tetra_addition-1.21-1.21.1-6.9.0-1.1.jar",
+      "modIds": [
+        "tetra_addition"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetra-attribute-rebalancing.pw.toml",
+      "filename": "tetra_attribute_rebalancing-1.21-1.21.1-6.9.0-1.0.0-PrecisionFix.jar",
+      "modIds": [
+        "tetra_attribute_rebalancing"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetra-inherit-enchant.pw.toml",
+      "filename": "tetra_inherit_enchant-1.21-1.21.1-6.9.0-1.0.0.jar",
+      "modIds": [
+        "tetra_inherit_enchant"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetra-insight.pw.toml",
+      "filename": "tetra_insight-1.21-1.21.1-0.1.6.jar",
+      "modIds": [
+        "tetra_insight"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetra-material-overhaul.pw.toml",
+      "filename": "tetra_material_overhaul-1.21-1.21.1-6.9.0-1.0.1.jar",
+      "modIds": [
+        "tetra_material_overhaul"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetra-modify-core.pw.toml",
+      "filename": "tetra_modify_core-1.21-1.21.1-6.9.0-1.0.10.jar",
+      "modIds": [
+        "tetra_modify_core"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetra-over-honing.pw.toml",
+      "filename": "tetra_over_honing-1.21-1.21.1-6.9.0-1.0.1-fix.jar",
+      "modIds": [
+        "tetra_over_honing"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetra-view.pw.toml",
+      "filename": "tetra_view-1.21-1.21.1-6.9.0-1.0.2.jar",
+      "modIds": [
+        "tetra_view"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/tetra.pw.toml",
-      "filename": "tetra-1.21.1-6.13.0.jar",
+      "filename": "tetra-1.21.1-7.0.0.jar",
       "modIds": [
         "tetra"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetracelium.pw.toml",
+      "filename": "tetracelium-1.21-1.21.1-1.3.1.jar",
+      "modIds": [
+        "tetracelium"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetracompat.pw.toml",
+      "filename": "tetracompat-1.21-1.21.1-1.0.0.jar",
+      "modIds": [
+        "tetracompat"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetrajs.pw.toml",
+      "filename": "tetrajs-1.21-1.21.1-2001-6.9.0-1.0.2.jar",
+      "modIds": [
+        "tetrajs"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetratic-combat-expanded.pw.toml",
+      "filename": "tetratic_combat_expanded-1.21-1.21.1-2.8.3.jar",
+      "modIds": [
+        "tetratic_combat_expanded"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetrawear.pw.toml",
+      "filename": "tetrawear-1.21-1.21.1-1.0.0.jar",
+      "modIds": [
+        "tetrawear"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tetrawhetstone.pw.toml",
+      "filename": "tetrawhetstone-1.21-1.21.1-1.1.0.jar",
+      "modIds": [
+        "tetrawhetstone"
       ]
     },
     {
@@ -2882,6 +3929,14 @@
     },
     {
       "side": "common",
+      "metadata": "mods/common/tlmrch-1.0.0.pw.toml",
+      "filename": "tlmrch-1.0.0.jar",
+      "modIds": [
+        "tlmrch"
+      ]
+    },
+    {
+      "side": "common",
       "metadata": "mods/common/torchmaster.pw.toml",
       "filename": "torchmaster-neoforge-1.21.1-21.1.12.jar",
       "modIds": [
@@ -2894,6 +3949,14 @@
       "filename": "totw_modded-neoforge-1.21-1.0.9.jar",
       "modIds": [
         "totw_modded"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/touhoulittlemaid-1.5.3-neoforge-mc1.21.1.pw.toml",
+      "filename": "touhoulittlemaid-1.5.3-neoforge+mc1.21.1.jar",
+      "modIds": [
+        "touhou_little_maid"
       ]
     },
     {
@@ -2922,53 +3985,19 @@
     },
     {
       "side": "common",
-      "metadata": "mods/common/txnilib.pw.toml",
-      "filename": "txnilib-neoforge-1.0.24-1.21.1.jar",
+      "metadata": "mods/common/traveloptics.pw.toml",
+      "filename": "traveloptics-1.21.1-7.2.0.jar",
       "modIds": [
-        "fabric_api",
-        "fabric_api_base",
-        "fabric_api_lookup_api_v1",
-        "fabric_biome_api_v1",
-        "fabric_block_api_v1",
-        "fabric_block_view_api_v2",
-        "fabric_blockrenderlayer_v1",
-        "fabric_client_tags_api_v1",
-        "fabric_command_api_v2",
-        "fabric_content_registries_v0",
-        "fabric_convention_tags_v1",
-        "fabric_convention_tags_v2",
-        "fabric_data_attachment_api_v1",
-        "fabric_data_generation_api_v1",
-        "fabric_entity_events_v1",
-        "fabric_events_interaction_v0",
-        "fabric_game_rule_api_v1",
-        "fabric_gametest_api_v1",
-        "fabric_item_api_v1",
-        "fabric_item_group_api_v1",
-        "fabric_key_binding_api_v1",
-        "fabric_lifecycle_events_v1",
-        "fabric_loot_api_v2",
-        "fabric_loot_api_v3",
-        "fabric_message_api_v1",
-        "fabric_model_loading_api_v1",
-        "fabric_networking_api_v1",
-        "fabric_object_builder_api_v1",
-        "fabric_particles_v1",
-        "fabric_recipe_api_v1",
-        "fabric_registry_sync_v0",
-        "fabric_renderer_api_v1",
-        "fabric_renderer_indigo",
-        "fabric_rendering_data_attachment_v1",
-        "fabric_rendering_fluids_v1",
-        "fabric_rendering_v1",
-        "fabric_resource_conditions_api_v1",
-        "fabric_resource_loader_v0",
-        "fabric_screen_api_v1",
-        "fabric_screen_handler_api_v1",
-        "fabric_sound_api_v1",
-        "fabric_transfer_api_v1",
-        "fabric_transitive_access_wideners_v1",
-        "txnilib"
+        "traveloptics"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/tweakerge-0.4.3-mc1.21.1.pw.toml",
+      "filename": "tweakerge-0.4.3+mc1.21.1.jar",
+      "modIds": [
+        "tweakerge",
+        "tweakeroo"
       ]
     },
     {
@@ -2994,6 +4023,22 @@
       "filename": "vintageimprovements-1.21.1-0.0.0.7.jar",
       "modIds": [
         "vintageimprovements"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/vs-sable-hoseconnectors-0.2.2-1.21.1.pw.toml",
+      "filename": "VS-Sable-HoseConnectors-0.2.2-1.21.1.jar",
+      "modIds": [
+        "vsfluidlink"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/vvaddon.pw.toml",
+      "filename": "vvaddon-1.21-3.0.1.jar",
+      "modIds": [
+        "vvaddon"
       ]
     },
     {
@@ -3092,6 +4137,22 @@
       "filename": "Zeta-1.1-40.jar",
       "modIds": [
         "zeta"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/zfastnoise.pw.toml",
+      "filename": "zfastnoise-1.0.13+1.21.1+neoforge.jar",
+      "modIds": [
+        "zfastnoise"
+      ]
+    },
+    {
+      "side": "common",
+      "metadata": "mods/common/zstdnet.pw.toml",
+      "filename": "zstdnet-1.21.1-neoforge-1.5.0.jar",
+      "modIds": [
+        "zstdnet"
       ]
     }
   ]

@@ -5,9 +5,9 @@
 	# Range: > 0
 	modpackProjectID = 0
 	#The name of the modpack
-	modpackName = "Create-Delight-Project-Rebirth"
+	modpackName = "Create-Delight-Project-Rebirth-Aeronautics"
 	#The version of the modpack
-	modpackVersion = "v2.0.0.0-test4"
+	modpackVersion = "v0.1.0"
 	#Use the metadata.json to determine the modpack version
 	#ONLY ENABLE THIS IF YOU KNOW WHAT YOU ARE DOING
 	useMetadata = false

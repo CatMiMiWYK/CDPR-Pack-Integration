@@ -1,6 +1,6 @@
 name = "Create-Delight-Rebirth-Aeronautics"
 author = "JSI"
-version = "v0.1.0-aeronautics"
+version = "v0.1.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
