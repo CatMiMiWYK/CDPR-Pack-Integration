@@ -1,0 +1,9 @@
+name = "create_hand_made-0.7.0-beta"
+filename = "create_hand_made-0.7.0-beta.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/create_hand_made-0.7.0-beta.jar"
+hash-format = "sha512"
+hash = "d6f8e8b50d733e0b4cdeb609a723be73938dbea5d05acd34f7a73e81df81fdf3ed31042b94b1415e83a9606b402031e0ca78a03d9ffe564081943b542d0e73a9"
+mode = "url"

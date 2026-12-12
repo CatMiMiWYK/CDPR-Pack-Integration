@@ -1004,7 +1004,7 @@ if (global.hasAllMods(['createdelightcore', 'create', 'vintageimprovements'])) {
         event.recipes.ratatouille.freezing(solid, filled).id(id(`freezing/${path}_mold_filled`));
 
         event.recipes.ratatouille
-          .demolding([popsicle, 'ratatouille:popsicle_mold'], solid)
+          .demolding([popsicle, 'ratatouille:popsicle_mold'], [solid])
           .id(id(`demolding/${path}`));
       });
     }

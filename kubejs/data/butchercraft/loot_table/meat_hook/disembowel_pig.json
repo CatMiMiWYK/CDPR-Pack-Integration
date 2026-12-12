@@ -32,7 +32,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "northeastchinadelight:pig_liver"
+          "name": "northeast_china_delight:pig_liver"
         }
       ],
       "rolls": 1.0
@@ -69,7 +69,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "northeastchinadelight:pork_intestine"
+          "name": "northeast_china_delight:pork_intestine"
         }
       ],
       "functions": [

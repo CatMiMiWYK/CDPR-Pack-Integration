@@ -10,19 +10,9 @@ forcedJeiItems.forEach((id) => {
 
 cdViewerAdd('item', (e) => {
   e.add(forcedJeiItems);
-  e.add(
-    [
-      ['storm_combat', '62d9ff'],
-      ['hive_guard', 'f4bf45'],
-      ['path_emblems', 'b78cff'],
-      ['lunar_arcane', '9aa8ff'],
-      ['mars_guard', 'c85b48'],
-      ['magnetic_precision', 'e64f9b'],
-      ['ancient_purification', '78b35a'],
-      ['deep_relic', '315d83'],
-      ['astral_dominion', 'd08cff'],
-    ].map(([key, ribbon]) => custom_scroll([1, 1, 1, 1], 0, 'placeholder', 1, [], 'ffffff'))
-  );
+  // 原来这里用 custom_scroll 加 9 个卷轴，参数全是占位符（key='placeholder'），
+  // 而且 custom_scroll 定义在 startup 作用域，客户端脚本直接调用会 ReferenceError。
+  // 这 9 个卷轴已由 startup_scripts\ported\creative_tab\tetra.js 用真实 key 加进 Tetra 创造页。
 });
 
 cdViewerAdd('fluid', (e) => {

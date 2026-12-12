@@ -1,23 +1,12 @@
 {
-  "parent": "create:base/processing_unwrapped",
-  "hidden": false,
   "keys": [
-    {
-      "name": "energy_needed",
-      "role": "other",
-      "type": "int",
-      "optional": 0,
-      "alternative_names": [
-        "energyNeeded"
-      ]
-    }
+    { "name": "ingredients", "role": "input", "type": { "type": "list", "component": "ingredient" } },
+    { "name": "results", "role": "output", "type": { "type": "list", "component": "item_stack" } },
+    { "name": "energy_needed", "role": "input", "type": "int", "function_names": ["energyNeeded"], "optional": 0 }
   ],
+  "unique": ["results"],
   "constructors": [
-    {
-      "keys": ["results", "ingredients", "energy_needed"]
-    }
-  ],
-  "merge": {
-    "keys": true
-  }
+    { "keys": ["ingredients", "results", "energy_needed"] },
+    { "keys": ["ingredients", "results"] }
+  ]
 }

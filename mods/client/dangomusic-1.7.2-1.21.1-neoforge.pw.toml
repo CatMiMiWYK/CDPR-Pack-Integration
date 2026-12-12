@@ -1,0 +1,9 @@
+name = "DangoMusic-1.7.2+1.21.1-neoforge"
+filename = "DangoMusic-1.7.2+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/DangoMusic-1.7.2+1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "9e0bd49135603541a029bead71af7eda175afd1f791097bc0a9734c2843dc702bf903957ebeed6bdcf365bac10b3e39a3d7bac2fe7ea68d2ca5a654d545ecbdd"
+mode = "url"

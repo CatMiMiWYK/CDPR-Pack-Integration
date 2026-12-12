@@ -1,0 +1,9 @@
+name = "ftb-chunks-neoforge-2101.1.24"
+filename = "ftb-chunks-neoforge-2101.1.24.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/ftb-chunks-neoforge-2101.1.24.jar"
+hash-format = "sha512"
+hash = "32863489f1cfc3d2e34a440e35cbf304e94cefa97b3575936439324f97f17a927115595c168b0343dc1f5db105c0717091a089a6c018dc25440e76494bbee2f0"
+mode = "url"

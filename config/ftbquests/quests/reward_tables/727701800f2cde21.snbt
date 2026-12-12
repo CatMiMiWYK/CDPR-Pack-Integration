@@ -1,0 +1,61 @@
+{
+	id: "727701800F2CDE21"
+	loot_size: 1
+	order_index: 21
+	rewards: [
+		{
+			count: 4
+			id: "77B609978BC7A075"
+			item: {
+				count: 1
+				id: "cosmopolitan:glimmering_gulime"
+			}
+			random_bonus: 8
+		}
+		{
+			count: 4
+			id: "521575B8896FE548"
+			item: {
+				count: 1
+				id: "cosmopolitan:chorus_gulime"
+			}
+			random_bonus: 8
+		}
+		{
+			count: 4
+			id: "5D796905DA2799B7"
+			item: {
+				count: 1
+				id: "cosmopolitan:taiga_gulime"
+			}
+			random_bonus: 8
+		}
+		{
+			count: 4
+			id: "168AD7D9530340FB"
+			item: {
+				count: 1
+				id: "cosmopolitan:underground_gulime"
+			}
+			random_bonus: 8
+		}
+		{
+			count: 4
+			id: "5B27380595EC1DF9"
+			item: {
+				count: 1
+				id: "cosmopolitan:strawberry_gulime"
+			}
+			random_bonus: 8
+		}
+		{
+			count: 4
+			id: "78E82022001215F4"
+			item: {
+				count: 1
+				id: "cosmopolitan:gulime"
+			}
+			random_bonus: 8
+		}
+	]
+}

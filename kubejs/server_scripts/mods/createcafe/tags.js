@@ -87,3 +87,12 @@ if (global.hasMod('createcafe')) {
     );
   });
 }
+
+// 2026-12-12 从影子脚本 mods/Create Cafe/_cdr_delta.js 合并过来的独有条目（其标签段已停用）
+ServerEvents.tags('block', (event) => {
+  event.add('minecraft:crops', []);
+  event.add('c:syrup_block', []);
+});
+ServerEvents.tags('fluid', (event) => {
+  event.add('c:syrup', []);
+});

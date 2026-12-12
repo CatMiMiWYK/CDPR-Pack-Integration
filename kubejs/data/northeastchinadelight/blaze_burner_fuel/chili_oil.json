@@ -1,5 +1,5 @@
 {
-    "fluid": "northeastchinadelight:chili_oil",
+    "fluid": "northeast_china_delight:chili_oil",
     "burnTime": 5,
     "superHeat": false,
     "amountConsumedPerTick": 1

@@ -1,0 +1,9 @@
+name = "tlmPPRct"
+filename = "createfirefightingadd-0.2.9-beta.jar"
+side = "common"
+
+[download]
+url = "https://cdn.modrinth.com/data/tlmPPRct/versions/tow8U2e7/createfirefightingadd-0.2.9-beta.jar"
+hash-format = "sha512"
+hash = "21cb15b0e0a8eaa3cfcb6f1b20eca1271a06a8545f96fa892215ad1146b8e245815fd91714b12e011fe97a2e5ef492454564da3d8d9b07e89d0ad2c89bf57c03"
+mode = "url"

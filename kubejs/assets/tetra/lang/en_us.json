@@ -393,6 +393,5 @@
   "tetra/schematic/sword/more_mod_tetra/strife_forged/wakizashi_strife_forged.slot1": "Dreadsteel Ingot",
   "tetra.holo.and_requirement": "§7§nALL of the following§r§7",
   "tetra.holo.not_requirement": "§nNOT§r (%s)",
-  "tetra.holo.or_requirement": "§7§nANY of the following§r§7",
-  "item.tetra.pale_steel_needle": "Pale Steel Needle"
+  "tetra.holo.or_requirement": "§7§nANY of the following§r§7"
 }

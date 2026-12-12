@@ -1,0 +1,9 @@
+name = "create_cuisine-1.0.0-mc1.21.1-neoforge"
+filename = "create_cuisine-1.0.0-mc1.21.1-neoforge.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/create_cuisine-1.0.0-mc1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "99ce01a2793474dfa86ba54ee418b699b320d2cdd037634586813638b696a2da2ce28cb5adf90a87ca8fd0c87f56e2a64676f046488d7759451ca93ee703ba1d"
+mode = "url"

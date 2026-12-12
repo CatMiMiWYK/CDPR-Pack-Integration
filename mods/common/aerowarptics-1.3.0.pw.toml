@@ -1,0 +1,9 @@
+name = "aerowarptics-1.3.0"
+filename = "aerowarptics-1.3.0.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/aerowarptics-1.3.0.jar"
+hash-format = "sha512"
+hash = "dc9a733b1026830a6932f3aa930b3fb2e02b70b77514a7a3ea0772f2c4f4fbe356129feaef8158fe350e2f289c29eabc1a1ce48cf6eff1477e2a9635e33ad7c6"
+mode = "url"

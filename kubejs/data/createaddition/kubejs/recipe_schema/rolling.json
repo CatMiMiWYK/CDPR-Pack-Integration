@@ -1,9 +1,10 @@
 {
-  "parent": "create:base/processing_unwrapped",
-  "hidden": false,
+  "keys": [
+    { "name": "results", "role": "output", "type": { "type": "list", "component": "item_stack" } },
+    { "name": "ingredients", "role": "input", "type": { "type": "list", "component": "ingredient" } }
+  ],
+  "unique": ["results"],
   "constructors": [
-    {
-      "keys": ["results", "ingredients"]
-    }
+    { "keys": ["results", "ingredients"] }
   ]
 }

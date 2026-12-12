@@ -1,6 +1,5 @@
 {
-  "carvers": {
-  },
+  "carvers": {},
   "downfall": 0.5,
   "effects": {
     "ambient_sound": "alexscavesup:abyssal_chasm_ambience",
@@ -65,14 +64,13 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
+      "alexscavesup:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel"
     ],
     [],
-    [
-    ],
+    [],
     [
       "alexscavesup:tube_worm",
       "alexscavesup:mussel",
@@ -92,10 +90,7 @@
       "alexscavesup:fill_in_bubbles_with_water"
     ]
   ],
-  "spawn_costs": {
-    "alexscavesup:gossamer_worm": { "charge": 0.25, "energy_budget": 1.0 },
-    "alexscavesup:hullbreaker": { "charge": 0.5, "energy_budget": 1.0 }
-  },
+  "spawn_costs": {},
   "spawners": {
     "ambient": [],
     "axolotls": [],
@@ -122,12 +117,6 @@
       }
     ],
     "underground_water_creature": [
-      {
-        "type": "alexscavesup:gossamer_worm",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 100
-      },
       {
         "type": "alexscavesup:hullbreaker",
         "maxCount": 1,

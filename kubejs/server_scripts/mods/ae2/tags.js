@@ -78,3 +78,12 @@ if (global.hasMod('ae2')) {
     }
   });
 }
+
+// 2026-12-12 从影子脚本 mods/ae2/_cdr_delta.js 合并过来的独有条目（其标签段已停用）
+ServerEvents.tags('block', (event) => {
+  event.add('ae2:growth_acceleratable', [
+    'minecraft:crimson_fungus',
+    'minecraft:warped_fungus',
+    'youkaishomecoming:tea',
+  ]);
+});

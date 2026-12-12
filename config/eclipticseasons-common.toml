@@ -32,7 +32,7 @@
 	#Smooths out humidity changes between different areas or time periods.
 	CropHumidityTransition = true
 	#Bone meal may fail under unsuitable growing conditions.
-	RestrictBoneMeal = true
+	RestrictBoneMeal = false
 	#Force all plants to follow growth rules, even those without specific mod tags.
 	ForceCompatMode = false
 	#The duration required for the Prayer Ritual (relative to one Solar Term).

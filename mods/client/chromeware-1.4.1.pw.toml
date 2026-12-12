@@ -1,0 +1,9 @@
+name = "chromeware-1.4.1"
+filename = "chromeware-1.4.1.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/chromeware-1.4.1.jar"
+hash-format = "sha512"
+hash = "ddeccf9396fab875b03f194ce5b0e0fb7ab569e97aacbd69f0436b43452eb8906e36b23438207b55ec9d56aff93600db0034ace798c9c5628f2cf0c0fba0279b"
+mode = "url"

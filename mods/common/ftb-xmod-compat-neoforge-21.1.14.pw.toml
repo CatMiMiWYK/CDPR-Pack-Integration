@@ -1,0 +1,9 @@
+name = "ftb-xmod-compat-neoforge-21.1.14"
+filename = "ftb-xmod-compat-neoforge-21.1.14.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/ftb-xmod-compat-neoforge-21.1.14.jar"
+hash-format = "sha512"
+hash = "bdd3c37a4748ae4c27153af584e69edcb4df52d40c2fbdead35dc1b8a9697f612945c37e147ba71a7edc9dd1d0a161cee1bb2b791e6c7cd1e83d8f8cf2eb678a"
+mode = "url"

@@ -138,3 +138,11 @@ if (global.hasMod('createdelightcore')) {
     event.add('c:egg_yolk', eggYolks);
   });
 }
+
+// 2026-12-12 从影子脚本 mods/Create Delight/_cdr_delta.js 合并过来的独有条目（其标签段已停用）
+ServerEvents.tags('item', (event) => {
+  event.add('c:ingots', ['createdelightcore:forged_steel_ingot']);
+  event.add('c:plates', []);
+  event.add('c:plates/forged_steel', []);
+  event.add('c:ingots/forged_steel', ['createdelightcore:forged_steel_ingot']);
+});

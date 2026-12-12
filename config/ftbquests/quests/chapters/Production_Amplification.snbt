@@ -1,27 +1,26 @@
 {
-	always_invisible: true
 	autofocus_id: "696A502F48B90A6E"
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
-	filename: "Production_Amplification"
-	group: "445171CC29E98940"
-	icon: "minecraft:paper"
+	filename: "production_amplification"
+	group: "7A00000000000006"
+	icon: {
+		id: "minecraft:paper"
+	}
 	id: "380C3F9A1B590C90"
+	images: [ ]
 	order_index: 0
+	quest_enhance_decorative_lines: [ ]
+	quest_enhance_hidden_dependency_lines: [ ]
 	quest_links: [ ]
 	quests: [
 		{
-			description: [
-				"本章并非必须完成的内容"
-				"旨在介绍整合包添加的常用&e基础材料&r增产方式的流程，以帮助搭建基础材料增产产线"
-				"（即通过更多工序，来提高相同原料消耗下的产量）"
-			]
 			id: "696A502F48B90A6E"
+			quest_enhance_disable_scroll_paging: false
 			shape: "hexagon"
 			size: 3.0d
 			tasks: [{
 				id: "7D75C5D7AE7DC679"
-				title: "增产及再生"
 				type: "checkmark"
 			}]
 			x: 7.5d
@@ -29,42 +28,46 @@
 		}
 		{
 			dependencies: ["4290279E12E3E104"]
-			description: ["量产以上材料中的一种就可以开始大量生产纸啦。"]
 			disable_toast: true
-			icon: "minecraft:bamboo"
+			icon: {
+				id: "minecraft:bamboo"
+			}
 			id: "73B0EDFE6627F286"
-			min_required_tasks: 1
+			quest_enhance_disable_scroll_paging: false
 			tasks: [
 				{
-					id: "6E2F11B28D889BB2"
-					item: {
-						Count: 1
-						id: "itemfilters:tag"
-						tag: {
-							value: "forge:papers_raw_material"
-						}
-					}
-					title: "粗纤维物品"
+					id: "3BDA9E48D4D4A208"
+					item: { count: 1, id: "minecraft:bamboo" }
 					type: "item"
 				}
 				{
-					id: "3BDA9E48D4D4A208"
-					item: "minecraft:bamboo"
+					id: "3200929618ACFFE0"
+					item: { count: 1, id: "createdieselgenerators:wood_chip" }
+					type: "item"
+				}
+				{
+					id: "2AD06DEE9246941F"
+					item: { count: 1, id: "farmersdelight:straw" }
+					type: "item"
+				}
+				{
+					id: "6BC67854AEE20F55"
+					item: { count: 1, id: "farmersdelight:tree_bark" }
 					type: "item"
 				}
 			]
-			title: "竹子/树皮/木屑/草杆"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
-			description: ["整合包中纸的直接合成材料由甘蔗改为了竹子或树皮\\n这条产线可实现以&e一根竹子为原料造纸20张或一个树皮/木屑/草杆造纸10张&r"]
-			icon: "minecraft:paper"
+			icon: {
+				id: "minecraft:paper"
+			}
 			id: "4290279E12E3E104"
+			quest_enhance_disable_scroll_paging: false
 			size: 1.5d
 			tasks: [{
 				id: "7975E64E2E111876"
-				title: "纸"
 				type: "checkmark"
 			}]
 			x: 4.5d
@@ -72,63 +75,59 @@
 		}
 		{
 			dependencies: ["73B0EDFE6627F286"]
-			description: [
-				"将竹子和水在&e加热条件下混合搅拌&r，即可生成未发酵的纸浆。"
-				"树皮/草杆/木屑无需加热，和水&e直接混合搅拌&r便可生成待发酵的纸浆。"
-			]
-			icon: "createdelight:unfermented_paper_pulp_bucket"
 			id: "43F6BF796F22AAA4"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "6BDD2808FD34EBFE"
-				item: "createdelight:unfermented_paper_pulp_bucket"
+				item: { count: 1, id: "createdelightcore:unfermented_paper_pulp_bucket" }
 				type: "item"
 			}]
-			title: "待发酵的纸浆"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["43F6BF796F22AAA4"]
-			description: ["将待发酵的纸浆&e装入盖上盖板的工作盆&r，静待十秒，待发酵的纸浆会变为纸浆。"]
-			icon: "createdelight:paper_pulp_bucket"
 			id: "567401BBABA2F521"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "0476DD778CFF0198"
-				item: "createdelight:paper_pulp_bucket"
+				item: { count: 1, id: "createdelightcore:paper_pulp_bucket" }
 				type: "item"
 			}]
-			title: "纸浆"
 			x: 4.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["204821A79F00A472"]
-			description: ["将未完成的纸在&e动力辊压机下辊压&r即可完成造纸。"]
 			id: "1D67B2FB94BBC108"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				count: 128
 				id: "2117AAA0B14AD4B7"
-				item: "minecraft:paper"
+				item: {
+					count: 1
+					id: "minecraft:paper"
+				}
 				type: "item"
 			}]
 			tasks: [{
 				count: 128L
 				id: "253AE23AD596B3AE"
-				item: "minecraft:paper"
+				item: { count: 1, id: "minecraft:paper" }
 				type: "item"
 			}]
 			x: 4.5d
 			y: 7.5d
 		}
 		{
-			description: [""]
-			icon: "minecraft:leather"
+			icon: {
+				id: "minecraft:leather"
+			}
 			id: "06C244AEF0521053"
+			quest_enhance_disable_scroll_paging: false
 			size: 1.5d
-			subtitle: "这条产线可实现以&e一个仙人掌/菠萝苗/腐肉/粗布以及少量海带&r为原料制皮革两张"
 			tasks: [{
 				id: "40E317D6E625386E"
-				title: "皮革"
 				type: "checkmark"
 			}]
 			x: 7.5d
@@ -136,14 +135,11 @@
 		}
 		{
 			dependencies: ["567401BBABA2F521"]
-			description: [
-				"将纸浆加入工作盆中，&e使用压缩机在加热条件&r下处理即可生成未完成的纸。"
-				"此外，压缩机中还会产生水，记得及时排出，否则会阻碍机器的运行。"
-			]
 			id: "204821A79F00A472"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "4E7DC54ED521E193"
-				item: "createdelight:incomplete_paper"
+				item: { count: 1, id: "createdelightcore:incomplete_paper" }
 				type: "item"
 			}]
 			x: 4.5d
@@ -151,12 +147,11 @@
 		}
 		{
 			dependencies: ["7DB6E13EE8EF2082"]
-			description: ["将海带放入工作盆中，&e使用压缩机在加热条件&r下处理即可生成黏液。"]
-			icon: "createdelightcore:slime_bucket"
 			id: "2F4B0A78F86BB9D1"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "76D768F54377CC59"
-				item: "createdelightcore:slime_bucket"
+				item: { count: 1, id: "createdelightcore:slime_bucket" }
 				type: "item"
 			}]
 			x: 8.5d
@@ -164,23 +159,34 @@
 		}
 		{
 			dependencies: ["06C244AEF0521053"]
-			description: ["量产以上四种材料均可实现大量制皮革。"]
 			disable_toast: true
-			icon: "minecraft:cactus"
+			icon: {
+				id: "minecraft:cactus"
+			}
 			id: "5F7A132E1CFCEED3"
-			tasks: [{
-				id: "62522B721B4D3B1F"
-				item: {
-					Count: 1
-					id: "itemfilters:tag"
-					tag: {
-						value: "createdelight:leather_ingredient"
-					}
+			quest_enhance_disable_scroll_paging: false
+			tasks: [
+				{
+					id: "62522B721B4D3B1F"
+					item: { count: 1, id: "minecraft:cactus" }
+					type: "item"
 				}
-				title: "Any #createdelight:leather_ingredient"
-				type: "item"
-			}]
-			title: "仙人掌/菠萝苗/腐肉/粗布"
+				{
+					id: "3899E7311CFA89D4"
+					item: { count: 1, id: "fruitsdelight:pineapple_sapling" }
+					type: "item"
+				}
+				{
+					id: "235F910E396674B4"
+					item: { count: 1, id: "minecraft:rotten_flesh" }
+					type: "item"
+				}
+				{
+					id: "2783A56E8384FAAC"
+					item: { count: 1, id: "farmersdelight:canvas" }
+					type: "item"
+				}
+			]
 			x: 6.5d
 			y: 1.5d
 		}
@@ -189,11 +195,11 @@
 				"2F4B0A78F86BB9D1"
 				"5F7A132E1CFCEED3"
 			]
-			description: ["将四种材料中的任意一种和黏液一同加入工作盆中，&e使用压缩机在加热条件&r下处理即可生成未完成的皮革。"]
 			id: "7BC0279C33CBC043"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "399C0324166379C4"
-				item: "createdelight:unfinished_leather"
+				item: { count: 1, id: "createdelightcore:unfinished_leather" }
 				type: "item"
 			}]
 			x: 7.5d
@@ -201,19 +207,22 @@
 		}
 		{
 			dependencies: ["7BC0279C33CBC043"]
-			description: ["将未完成的皮革在&e使用鼓风机进行冷冻&r即可完成制皮革。"]
 			id: "6A53F67B1A396606"
+			quest_enhance_disable_scroll_paging: false
 			rewards: [{
 				count: 32
 				id: "3B4D8AF2B2759B0F"
-				item: "minecraft:leather"
+				item: {
+					count: 1
+					id: "minecraft:leather"
+				}
 				type: "item"
 			}]
 			tasks: [{
 				consume_items: false
 				count: 32L
 				id: "58EC8F17A20201BD"
-				item: { Count: 196, id: "minecraft:leather" }
+				item: { count: 1, id: "minecraft:leather" }
 				type: "item"
 			}]
 			x: 7.5d
@@ -223,9 +232,10 @@
 			dependencies: ["06C244AEF0521053"]
 			disable_toast: true
 			id: "7DB6E13EE8EF2082"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "78E72C0CC160411B"
-				item: "minecraft:kelp"
+				item: { count: 1, id: "minecraft:kelp" }
 				type: "item"
 			}]
 			x: 7.5d
@@ -234,22 +244,23 @@
 		{
 			dependencies: ["3CB8FDF09F47FD4F"]
 			id: "4458E27C5252B296"
+			quest_enhance_disable_scroll_paging: false
 			size: 1.5d
 			tasks: [{
 				id: "6DFC07744EB495D2"
-				item: "create_new_age:magnetite_block"
+				item: { count: 1, id: "create_new_age:magnetite_block" }
 				type: "item"
 			}]
-			title: "磁铁再生"
 			x: 11.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4458E27C5252B296"]
 			id: "7B70E01AFD2682DF"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "58ED58AA2DE0EE84"
-				item: "minecraft:iron_nugget"
+				item: { count: 1, id: "minecraft:iron_nugget" }
 				type: "item"
 			}]
 			x: 11.0d
@@ -258,9 +269,10 @@
 		{
 			dependencies: ["4458E27C5252B296"]
 			id: "67745081E83C9431"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "23D9612B406CCC0F"
-				item: "create_new_age:magnetite_block"
+				item: { count: 1, id: "create_new_age:magnetite_block" }
 				type: "item"
 			}]
 			x: 10.0d
@@ -269,9 +281,10 @@
 		{
 			dependencies: ["4458E27C5252B296"]
 			id: "70ECE9227BC282F8"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "6BC5E1F4FDAF8DE5"
-				item: "minecraft:deepslate"
+				item: { count: 1, id: "minecraft:deepslate" }
 				type: "item"
 			}]
 			x: 12.0d
@@ -284,9 +297,10 @@
 				"67745081E83C9431"
 			]
 			id: "022B6494C59BA440"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "493F5B3144D2A520"
-				item: "alexscaves:galena"
+				item: { count: 1, id: "alexscavesup:galena" }
 				type: "item"
 			}]
 			x: 11.0d
@@ -299,9 +313,10 @@
 				"6D3C402FFD2589A4"
 			]
 			id: "66B9F063DCC82118"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "69D5CBDED0ABC5AC"
-				item: "alexscaves:energized_galena_neutral"
+				item: { count: 1, id: "alexscavesup:energized_galena_neutral" }
 				type: "item"
 			}]
 			x: 11.0d
@@ -310,9 +325,10 @@
 		{
 			dependencies: ["022B6494C59BA440"]
 			id: "394CADE1D352FDFE"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "7221DEE65BAA4939"
-				item: "alexscaves:energized_galena_scarlet"
+				item: { count: 1, id: "alexscavesup:energized_galena_scarlet" }
 				type: "item"
 			}]
 			x: 10.0d
@@ -321,9 +337,10 @@
 		{
 			dependencies: ["022B6494C59BA440"]
 			id: "6D3C402FFD2589A4"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "0402B4D2746DCBAA"
-				item: "alexscaves:energized_galena_azure"
+				item: { count: 1, id: "alexscavesup:energized_galena_azure" }
 				type: "item"
 			}]
 			x: 12.0d
@@ -332,9 +349,10 @@
 		{
 			dependencies: ["66B9F063DCC82118"]
 			id: "0D13653994741380"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "5C54750DA5464D59"
-				item: "minecraft:iron_block"
+				item: { count: 1, id: "minecraft:iron_block" }
 				type: "item"
 			}]
 			x: 10.0d
@@ -346,14 +364,14 @@
 				"66B9F063DCC82118"
 			]
 			id: "500DE3AE5B0CD3B2"
+			quest_enhance_disable_scroll_paging: false
 			tasks: [{
 				id: "7D4696529891FBE0"
-				item: "create_new_age:magnetite_block"
+				item: { count: 1, id: "create_new_age:magnetite_block" }
 				type: "item"
 			}]
 			x: 12.0d
 			y: 6.0d
 		}
 	]
-	title: "增产小技巧"
 }

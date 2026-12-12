@@ -141,7 +141,7 @@ if (global.hasAllMods(['alexscavesup', 'create', 'create_new_age', 'vintageimpro
     const id = (path) => `createdelightcore:alexscavesup/magnetic_cave/${path}`;
 
     create_new_age
-      .energising('alexscavesup:energized_galena_neutral', 'alexscavesup:galena', 20000)
+      .energising('alexscavesup:galena', 'alexscavesup:energized_galena_neutral', 20000)
       .id(id('energising/energized_galena_neutral'));
 
     create

@@ -1,0 +1,9 @@
+name = "3Ihyt5WL"
+filename = "taczaddon-1.2.0-hotfix-neoforge-1.21.1.jar"
+side = "common"
+
+[download]
+url = "https://cdn.modrinth.com/data/3Ihyt5WL/versions/PRLossw6/taczaddon-1.2.0-hotfix-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "5e9b6d0f60e3cefd3622cd4790033d338e0ec6d765258be4c133aa8a7012b297ba3c0750338334bc019915008d48074942b2c81c40a61172b7b4284a0c6b5a5f"
+mode = "url"

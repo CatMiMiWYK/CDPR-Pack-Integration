@@ -41,7 +41,7 @@
             "max": 1.0,
             "min": 0.0
           },
-          "function": "minecraft:looting_enchant"
+          "function": "minecraft:enchanted_count_increase"
         }
       ],
       "rolls": 1.0
@@ -51,7 +51,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "northeastchinadelight:pork_fat"
+          "name": "northeast_china_delight:pork_fat"
         }
       ],
       "functions": [
@@ -70,7 +70,7 @@
             "max": 1.0,
             "min": 0.0
           },
-          "function": "minecraft:looting_enchant"
+          "function": "minecraft:enchanted_count_increase"
         }
       ],
       "rolls": 1.0
@@ -99,7 +99,7 @@
             "max": 1.0,
             "min": 0.0
           },
-          "function": "minecraft:looting_enchant"
+          "function": "minecraft:enchanted_count_increase"
         }
       ],
       "rolls": 1.0

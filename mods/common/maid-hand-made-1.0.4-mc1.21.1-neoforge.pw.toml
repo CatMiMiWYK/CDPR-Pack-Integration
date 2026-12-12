@@ -1,0 +1,9 @@
+name = "maid_hand_made-1.0.4-mc1.21.1-neoforge"
+filename = "maid_hand_made-1.0.4-mc1.21.1-neoforge.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/maid_hand_made-1.0.4-mc1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "a3b264f34a4a62e58fadf2ee76f82f9a14119294334802dff3cdfb3613dfef1fe122e453280b76bd95bdf76fd150d4328eb22eef77292e2b9d10b19df7e52a02"
+mode = "url"

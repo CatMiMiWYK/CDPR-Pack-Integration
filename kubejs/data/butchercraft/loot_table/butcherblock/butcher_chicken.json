@@ -92,7 +92,7 @@
             "max": 1.0,
             "min": 0.0
           },
-          "function": "minecraft:looting_enchant"
+          "function": "minecraft:enchanted_count_increase"
         }
       ],
       "rolls": 1.0
@@ -121,7 +121,7 @@
             "max": 1.0,
             "min": 0.0
           },
-          "function": "minecraft:looting_enchant"
+          "function": "minecraft:enchanted_count_increase"
         }
       ],
       "rolls": 1.0
@@ -131,7 +131,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "northeastchinadelight:chicken_frame"
+          "name": "northeast_china_delight:chicken_frame"
         }
       ],
       "rolls": 1.0

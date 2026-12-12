@@ -1,0 +1,9 @@
+name = "ftb-quests-neoforge-2101.1.38"
+filename = "ftb-quests-neoforge-2101.1.38.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/ftb-quests-neoforge-2101.1.38.jar"
+hash-format = "sha512"
+hash = "fc97e8f2848b72ca04eba930a5382a9839faf860c1f943eeb698b4859cd5fa9a9533b900f06855b878cf8b7f1c2c10a9c3db37194e5dcb3ed3e2df342538009d"
+mode = "url"

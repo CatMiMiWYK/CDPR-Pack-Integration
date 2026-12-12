@@ -21,15 +21,16 @@ B:allow_game_intro_skip = 'true';
 S:game_intro_animation_name = '';
 F:game_intro_volume = '1.0';
 S:custom_game_intro_skip_text = '';
+B:game_intro_ignore_animation_loops = 'true';
 
 
 ##[window]
 
-B:show_custom_window_icon = 'false';
+B:show_custom_window_icon = 'true';
 S:custom_window_icon_macos = '';
-S:custom_window_icon_32 = '';
-S:custom_window_title = '';
-S:custom_window_icon_16 = '';
+S:custom_window_icon_32 = 'config/fancymenu/window_icon_32.png';
+S:custom_window_title = 'Create-Delight-Project-Rebirth-Community-Aeronautics';
+S:custom_window_icon_16 = 'config/fancymenu/window_icon_16.png';
 
 
 ##[multiplayer_screen]
@@ -73,7 +74,7 @@ B:enable_ui_blur = 'false';
 F:ui_blur_intensity = '3.0';
 B:use_minecraft_font = 'false';
 B:play_ui_click_sounds = 'true';
-B:smooth_font_multiline_rendering = 'false';
+B:smooth_font_multiline_rendering = 'true';
 
 
 ##[debug_overlay]
@@ -111,6 +112,7 @@ S:global_button_background_inactive = '';
 B:global_button_background_nine_slice = 'false';
 S:global_button_label_hover_color = '';
 F:global_slider_label_scale = '1.0';
+S:global_button_click_sound_channel = 'master';
 S:global_button_label_base_color = '';
 S:global_button_click_sound = '';
 S:global_slider_label_base_color = '';
@@ -137,7 +139,9 @@ B:global_slider_label_underline_on_hover = 'false';
 B:global_slider_handle_nine_slice = 'false';
 I:global_button_background_nine_slice_border_left = '5';
 B:global_button_background_transparent = 'false';
+B:show_achievement_toasts = 'true';
 B:seamless_world_loading = 'true';
+F:global_button_click_sound_volume = '1.0';
 B:global_slider_background_transparent = 'false';
 S:global_slider_handle_normal = '';
 I:global_slider_background_nine_slice_border_right = '5';
@@ -150,6 +154,6 @@ S:global_menu_background_texture = '';
 
 B:mcp_server_enabled = 'false';
 B:dev_pip_window_debug = 'false';
-B:dev_force_mcef_missing = 'false';
 B:dev_force_watermedia_missing = 'false';
+B:dev_force_rinku_missing = 'false';
 I:mcp_server_port = '48561';

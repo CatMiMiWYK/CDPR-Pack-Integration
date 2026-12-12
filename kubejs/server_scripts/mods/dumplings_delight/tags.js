@@ -33,6 +33,13 @@ if (global.hasMod('dumplings_delight')) {
       ].filter((id) => global.itemExists(id))
     );
 
+    // 补 CDR festival_delicacies 的洋葱归并（1.21 用 c:crops/onion 替代 forge:vegetables/onion）
+    event.add(
+      'c:crops/onion',
+      ['festival_delicacies:greenonion', 'dumplings_delight:greenonion'].filter((id) =>
+        global.itemExists(id)
+      )
+    );
     event.add(
       'c:foods/pufferfish',
       ['minecraft:pufferfish', 'crabbersdelight:pufferfish_slice'].filter((id) =>

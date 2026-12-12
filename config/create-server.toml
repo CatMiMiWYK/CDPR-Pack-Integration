@@ -551,8 +551,8 @@
 	maxBogeyCount = 20
 	#.
 	#Maximum length of track that can be placed as one batch or turn.
-	# Default: 32
-	# Range: 16 ~ 128
+	# Default: 128
+	# Range: 16 ~ 1024
 	maxTrackPlacementLength = 32
 	#.
 	#.

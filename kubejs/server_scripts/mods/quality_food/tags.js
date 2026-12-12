@@ -121,6 +121,9 @@ if (global.hasMod('quality_food')) {
         'mynethersdelight:powdery_cane',
         'mynethersdelight:powdery_cannon',
         'mynethersdelight:bullet_pepper',
+        'culturaldelights:corn',
+        'culturaldelights:corn_upper',
+        'farmersdelight:tomatoes',
       ])
     );
     event.add(
@@ -138,6 +141,25 @@ if (global.hasMod('quality_food')) {
       'quality_food:material_whitelist',
       existingItems([
         'create:dough',
+        'butchercraft:chicken_carcass',
+        'butchercraft:cow_carcass',
+        'butchercraft:goat_carcass',
+        'butchercraft:pig_carcass',
+        'butchercraft:sheep_carcass',
+        'butchercraft:black_rabbit_carcass',
+        'butchercraft:brown_rabbit_carcass',
+        'butchercraft:gold_rabbit_carcass',
+        'butchercraft:salt_rabbit_carcass',
+        'butchercraft:splotched_rabbit_carcass',
+        'butchercraft:white_rabbit_carcass',
+        'farmersrespite:coffee_berries',
+        'farmersrespite:green_tea_leaves',
+        'farmersrespite:yellow_tea_leaves',
+        'farmersrespite:black_tea_leaves',
+        'ratatouille:cake_mold_filled',
+        'ratatouille:cake_mold_baked',
+        'createdelightcore:red_velvet_cake_mold_filled',
+        'createdelightcore:red_velvet_cake_mold_baked',
         'farmersdelight:brown_mushroom_colony',
         'farmersrespite:coffee_beans',
         'farmersdelight:red_mushroom_colony',
@@ -236,6 +258,30 @@ if (global.hasMod('quality_food')) {
         'collectorsreap:lime_popsicle',
         'collectorsreap:urchin',
         'brewinandchewin:unripe_scarlet_cheese_wheel',
+      ])
+    );
+
+    // 品质核心的觉醒物质与三级校准器（原来只在自动提取的副本里写过，合并到正本）
+    event.add('createdelightcore:life_matter', existingItems(['createdelightcore:life_matter']));
+    event.add(
+      'createdelightcore:quality_harvest_calibrators/tier_1',
+      existingItems(['createdelightcore:quality_harvest_calibrator_tier_1'])
+    );
+    event.add(
+      'createdelightcore:quality_harvest_calibrators/tier_2',
+      existingItems(['createdelightcore:quality_harvest_calibrator_tier_2'])
+    );
+    event.add(
+      'createdelightcore:quality_harvest_calibrators/tier_3',
+      existingItems(['createdelightcore:quality_harvest_calibrator_tier_3'])
+    );
+    // CDR 的汇总标签（jar 内为空，控制器读它判断是否装有校准器）
+    event.add(
+      'createdelightcore:quality_harvest_calibrators',
+      existingItems([
+        'createdelightcore:quality_harvest_calibrator_tier_1',
+        'createdelightcore:quality_harvest_calibrator_tier_2',
+        'createdelightcore:quality_harvest_calibrator_tier_3',
       ])
     );
   });

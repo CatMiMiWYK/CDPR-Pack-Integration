@@ -1,0 +1,9 @@
+name = "tptzZZl3"
+filename = "createaerophysicsgantry-1.1.2.jar"
+side = "common"
+
+[download]
+url = "https://cdn.modrinth.com/data/tptzZZl3/versions/3XQqPCsE/createaerophysicsgantry-1.1.2.jar"
+hash-format = "sha512"
+hash = "304d615649871a67be36998078266757a04d2d44e94bf2e68f327619a3767c716c1475370898b31fa52e70fc2746854ebbc11e35963e094950b15486a19e61d9"
+mode = "url"

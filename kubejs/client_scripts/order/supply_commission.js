@@ -27,6 +27,7 @@ ItemEvents.modifyTooltips((e) => {
 
 cdViewerInformation('item', (e) => {
   global.Order.supplyCatalog.forEach((entry) => {
+    if (!cdItemExists(entry.item)) return;
     e.addItem(entry.item, Text.translate('jei.createdelight.supply_commission.catalog'));
   });
   e.addItem(

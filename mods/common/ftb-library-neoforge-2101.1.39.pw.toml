@@ -1,0 +1,9 @@
+name = "ftb-library-neoforge-2101.1.39"
+filename = "ftb-library-neoforge-2101.1.39.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/ftb-library-neoforge-2101.1.39.jar"
+hash-format = "sha512"
+hash = "e28a5c032395b96ce696800ca7689315074110e572186d8ba08bdf326e0ff43f6fcce942c35a3fe60637dc2bf2077f04b3e222892e60016fe545339dcc7529aa"
+mode = "url"

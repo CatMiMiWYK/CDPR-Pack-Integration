@@ -7,61 +7,53 @@
           "type": "minecraft:item",
           "name": "vinery:red_grape_seeds",
           "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 7
-              }
+          "functions": {
+            "function": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3,
+              "max": 7
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "vinery:white_grape_seeds",
           "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 7
-              }
+          "functions": {
+            "function": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3,
+              "max": 7
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "vinery:red_grape",
           "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 8,
-                "max": 18
-              }
+          "functions": {
+            "function": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 8,
+              "max": 18
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "vinery:white_grape",
           "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 8,
-                "max": 18
-              }
+          "functions": {
+            "function": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 8,
+              "max": 18
             }
-          ]
+          }
         }
       ]
     },
@@ -70,38 +62,29 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "vinery:basket",
-          "weight": 8
-        },
-        {
-          "type": "minecraft:item",
           "name": "createcafe:empty_boba_cup",
           "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6,
-                "max": 12
-              }
+          "functions": {
+            "function": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 6,
+              "max": 12
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "createcafe:iced_coffee_cup",
           "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
+          "functions": {
+            "function": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3,
+              "max": 6
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
@@ -146,5 +129,5 @@
       ]
     }
   ],
-  "functions": []
+  "functions": null
 }

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "createdelightcore:item/logic_component"
+  },
+  "parent": "minecraft:item/generated"
+}

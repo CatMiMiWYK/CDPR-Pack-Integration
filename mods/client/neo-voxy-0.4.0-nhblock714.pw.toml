@@ -1,0 +1,9 @@
+name = "neo-voxy-0.4.0-NHblock714"
+filename = "neo-voxy-0.4.0-NHblock714.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/neo-voxy-0.4.0-NHblock714.jar"
+hash-format = "sha512"
+hash = "d044b7dfcf036079cee01afa7989089b1092823c3d2d82f44e6362fa82bce9dbaf61bd41a0e81c442bee9a7d2f2b2c4fe5e97144357d8c88b3cb46d3aa6bbc92"
+mode = "url"

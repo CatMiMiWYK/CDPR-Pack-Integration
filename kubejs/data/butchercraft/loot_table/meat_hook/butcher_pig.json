@@ -22,7 +22,7 @@
         "entries": [
           {
             "type": "minecraft:item",
-            "name": "northeastchinadelight:pork_ribs"
+            "name": "northeast_china_delight:pork_ribs"
           }
         ],
         "functions": [
@@ -54,7 +54,7 @@
               "max": 1.0,
               "min": 0.0
             },
-            "function": "minecraft:looting_enchant"
+            "function": "minecraft:enchanted_count_increase"
           }
         ],
         "rolls": 1.0
@@ -79,7 +79,7 @@
               "max": 1.0,
               "min": 0.0
             },
-            "function": "minecraft:looting_enchant"
+            "function": "minecraft:enchanted_count_increase"
           }
         ],
         "rolls": 1.0
@@ -140,7 +140,7 @@
         "entries": [
           {
             "type": "minecraft:item",
-            "name": "northeastchinadelight:pork_hock"
+            "name": "northeast_china_delight:pork_hock"
           }
         ],
         "functions": [
@@ -157,7 +157,7 @@
         "entries": [
           {
             "type": "minecraft:item",
-            "name": "northeastchinadelight:oil_edge"
+            "name": "northeast_china_delight:oil_edge"
           }
         ],
         "functions": [

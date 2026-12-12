@@ -1,6 +1,6 @@
-name = "Create-Delight-Rebirth-Community"
+name = "Create-Delight-Rebirth-Aeronautics"
 author = "JSI"
-version = "v0.1.0-community"
+version = "v0.1.0-aeronautics"
 pack-format = "packwiz:1.1.0"
 
 [index]
@@ -10,4 +10,4 @@ hash = "fa55bfcd960d60d6aa932dd1b6cea555f38f206462aa50acef03f59f6a38f66c"
 
 [versions]
 minecraft = "1.21.1"
-neoforge = "21.1.251"
+neoforge = "21.1.265"

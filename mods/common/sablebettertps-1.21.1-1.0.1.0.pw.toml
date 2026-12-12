@@ -1,0 +1,9 @@
+name = "sablebettertps-1.21.1-1.0.1.0"
+filename = "sablebettertps-1.21.1-1.0.1.0.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/sablebettertps-1.21.1-1.0.1.0.jar"
+hash-format = "sha512"
+hash = "761bfac2418d0f192da5b7f672905d234e07bf88ccf0f211367e49522a1d03f31338ba5a6b430d03280886432aff95362c1128b3d156134bc33d8fe5d141463c"
+mode = "url"

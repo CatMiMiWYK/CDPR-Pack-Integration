@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "createdelightcore:item/life_matter"
+  },
+  "parent": "minecraft:item/generated"
+}

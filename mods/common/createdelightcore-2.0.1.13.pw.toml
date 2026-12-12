@@ -1,0 +1,9 @@
+name = "createdelightcore-2.0.1.13"
+filename = "createdelightcore-2.0.1.13.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/createdelightcore-2.0.1.13.jar"
+hash-format = "sha512"
+hash = "0128a0989eae94fb72064d51510876605135cc872695f80644128e2c74f8e67471c73c361b6ab1781b528ef196183248e6ed4cd2705f082faecfc1957ef358ad"
+mode = "url"

@@ -1,0 +1,9 @@
+name = "quest_enhance-1.21.1-neoforge-3.14"
+filename = "quest_enhance-1.21.1-neoforge-3.14.jar"
+side = "common"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/quest_enhance-1.21.1-neoforge-3.14.jar"
+hash-format = "sha512"
+hash = "5aee5f8f5fabe02018815579b7806965ea3a131b5646ffdcc1887a4856c065dfb04dbdabdd2371bcd154b79965bb07c5b91694f81e55fc2a7033c6390c801f09"
+mode = "url"

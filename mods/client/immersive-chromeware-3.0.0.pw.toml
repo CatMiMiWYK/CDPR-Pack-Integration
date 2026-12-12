@@ -1,0 +1,9 @@
+name = "immersive-chromeware-3.0.0"
+filename = "immersive-chromeware-3.0.0.jar"
+side = "client"
+
+[download]
+url = "https://github.com/CatMiMiWYK/CDPR-External-Mods/releases/download/v1.21.1-aeronautics-mods/immersive-chromeware-3.0.0.jar"
+hash-format = "sha512"
+hash = "4d134dcb5a884c2f726e56cb8a81f7da710b99f16f8692184a00e7fc8179d7c7c2ecc2f9e344cae90fae9813a79f742a2dfdf70c38d76894fddf9d1e9d38449c"
+mode = "url"

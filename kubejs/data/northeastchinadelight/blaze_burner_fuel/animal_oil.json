@@ -1,5 +1,5 @@
 {
-    "fluid": "northeastchinadelight:animal_oil",
+    "fluid": "northeast_china_delight:animal_oil",
     "burnTime": 5,
     "superHeat": false,
     "amountConsumedPerTick": 1

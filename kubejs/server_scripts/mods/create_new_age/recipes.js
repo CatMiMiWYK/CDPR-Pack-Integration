@@ -45,14 +45,14 @@ if (
     ]);
 
     event.forEachRecipe({ type: 'createaddition:charging', mod: 'createaddition' }, (recipe) => {
-      const energy = recipe.json.get('energy').asDouble;
+      const energy = recipe.json.get('energy').asInt;
       const input = recipe.json.get('ingredients').asJsonArray.get(0).asJsonObject;
       const itemId = input.get('item').asString;
-      const count = input.has('count') ? input.get('count').asDouble : 1;
+      const count = input.has('count') ? input.get('count').asInt : 1;
       const output = recipe.getOriginalRecipeResult();
 
       create_new_age
-        .energising(output, Ingredient.of(itemId, count), energy)
+        .energising(Ingredient.of(itemId, count), output, energy)
         .id(id(`energising/${output.getId().split(':')[1]}`));
     });
     event.remove({ type: 'createaddition:charging' });

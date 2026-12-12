@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "createdelightcore:item/copper_fluid_component"
+  },
+  "parent": "minecraft:item/generated"
+}

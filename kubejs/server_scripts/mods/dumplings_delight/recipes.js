@@ -176,5 +176,16 @@ if (global.hasAllMods(['dumplings_delight', 'farmersdelight'])) {
       'minecraft:carrot',
       'minecraft:dried_kelp',
     ]);
+    // 补 CDR 的醋瓶替换：dumpling_medley 用 vintagedelight 醋瓶
+    if (
+      global.itemExists('vintagedelight:vinegar_bottle') &&
+      !event.findRecipeIds('dumplings_delight:dumpling_medley').isEmpty()
+    ) {
+      event.replaceInput(
+        { id: 'dumplings_delight:dumpling_medley' },
+        'dumplings_delight:vinegar',
+        'vintagedelight:vinegar_bottle'
+      );
+    }
   });
 }

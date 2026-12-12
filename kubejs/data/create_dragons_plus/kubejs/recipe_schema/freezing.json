@@ -1,9 +1,12 @@
 {
-  "parent": "create:base/processing_unwrapped",
-  "hidden": false,
+  "keys": [
+    { "name": "results", "role": "output", "type": { "type": "list", "component": "create:processing_output" } },
+    { "name": "ingredients", "role": "input", "type": { "type": "list", "component": { "type": "either", "left": "ingredient", "right": "create:sized_fluid_ingredient" } } },
+    { "name": "processing_time", "role": "input", "type": "ticks", "optional": 100, "function_names": ["processingTime"] }
+  ],
+  "unique": ["results"],
   "constructors": [
-    {
-      "keys": ["results", "ingredients"]
-    }
+    { "keys": ["results", "ingredients"] },
+    { "keys": ["results", "ingredients", "processing_time"] }
   ]
 }

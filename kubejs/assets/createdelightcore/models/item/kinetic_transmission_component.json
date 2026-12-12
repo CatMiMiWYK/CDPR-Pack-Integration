@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "createdelightcore:item/kinetic_transmission_component"
+  },
+  "parent": "minecraft:item/generated"
+}

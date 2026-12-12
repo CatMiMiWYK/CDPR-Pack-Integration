@@ -50,7 +50,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "northeastchinadelight:soy_sauce",
+          "name": "northeast_china_delight:soy_sauce",
           "weight": 8,
           "functions": [
             {
