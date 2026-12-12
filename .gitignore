@@ -25,6 +25,7 @@
 !/.packwizignore
 !/pack/
 !/pack/**
+!/options.txt
 
 # Docs and project assets
 !/README.md
